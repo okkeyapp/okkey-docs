@@ -55,8 +55,12 @@ The menu has the workspace switch, vaults, folders, and sign-out. The "Folder se
 
 | Setting | What it does |
 | --- | --- |
-| "Biometric unlock" | Opens the vault with the device biometrics. Button "Set up biometrics", then "Reconfigure biometrics". |
+| "Biometric unlock" | Opens the vault with the device biometrics. Needs a passkey or authenticator that supports the PRF extension. If the device or browser does not support PRF, biometrics cannot be turned on: "This device or browser does not support biometric unlock with the required authenticator extension. Use a PIN or master password instead". PIN and master password still work. Button "Set up biometrics", then "Reconfigure biometrics". |
 | "PIN code" | 6 digits. Window "Set PIN code": entry, "Confirm PIN", "Save". The code is stored only on this device. |
+
+After this update, biometrics set up earlier is turned off. Set it up again.
+
+When the locked popup opens (and after "Lock"), the extension asks for biometrics once: "Waiting for biometrics…". If you cancel confirmation or biometrics fail, the vault stays locked; "PIN code" and "Master password" are available. Retry with "Use biometrics".
 
 ## Save a login
 

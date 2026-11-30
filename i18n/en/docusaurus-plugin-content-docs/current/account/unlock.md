@@ -40,10 +40,16 @@ The "Unlock" item. The address is `?popup=settings|deviceUnlock`.
 
 | Setting | What it does |
 | --- | --- |
-| "Biometric unlock" | Opens the vault with the device biometrics. If the system does not provide biometrics, the switch is unavailable. "Set up biometrics" turns it on, and "Reconfigure biometrics" sets it again. |
+| "Biometric unlock" | Opens the vault with the device biometrics. Needs a passkey or authenticator that supports the PRF extension. If the system does not provide biometrics, the switch is unavailable. If the device or browser does not support PRF, biometrics cannot be turned on: "This device or browser does not support biometric unlock with the required authenticator extension. Use a PIN or master password instead". "Set up biometrics" turns it on, and "Reconfigure biometrics" sets it again. |
 | "PIN code" | The "Set PIN code" window: 6 digits and "Confirm PIN". The code is stored only on this device. The buttons are "Next", "Back", and "Save". |
 
 Biometrics need a secure context, HTTPS or localhost. If the device has none: "No biometrics on this device (Touch ID, Face ID, or Windows Hello)".
+
+The key that opens the vault with biometrics is derived from the authenticator each time and is not saved on the device.
+
+After this update, biometrics set up earlier is turned off. Set it up again.
+
+Biometric unlock also works in the browser extension popup. If you cancel confirmation, the vault stays locked; PIN and master password are still available.
 
 ## Recovery key required {#recovery-key-required}
 

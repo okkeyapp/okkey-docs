@@ -76,7 +76,24 @@ An Enterprise package or image needs a new enough Okkey. Update core first when 
 
 ## Proxy nginx {#proxy-nginx}
 
-Starting with 1.0.0-beta.4 the proxy image uses nginx 1.30.8. That fixes CVE-2026-123007 and CVE-2026-123633 (HTTP/2, remote code execution). If you run the Okkey proxy, update to 1.0.0-beta.4: pull the new images and restart as described in [Steps with Docker Compose](#steps). If you put your own nginx in front of Okkey with HTTP/2 enabled, update it to nginx 1.30.7+ or 1.31.9+. Official nginx advisories: [nginx.org/en/security_advisories.html](https://nginx.org/en/security_advisories.html).
+Starting with 1.0.0-beta.4 the proxy image uses nginx 1.30.8. That fixes CVE-2026-123007 and CVE-2026-123633 (HTTP/2, remote code execution). Pulling the core images (`api`, `web`, `worker`) with `docker compose pull` does not update the proxy: the proxy image is built on your machine.
+
+If you run the Okkey proxy, update to 1.0.0-beta.4: copy the `proxy` directory from git tag `v1.0.0-beta.4` and rebuild the image. Keep the certificate files in `~/okkey/proxy/certs`.
+
+```bash
+git clone --depth 1 --branch v1.0.0-beta.4 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
+cp -a /tmp/okkey-src/deploy/docker/proxy ~/okkey/proxy
+```
+
+Then, from the install directory:
+
+```bash
+cd ~/okkey
+docker compose -p okkey -f docker-compose.prod.yml -f proxy/docker-compose.proxy.yml \
+  --env-file .env up -d --build proxy
+```
+
+If the project name is not `okkey`, use the lowercase directory name. If you put your own nginx in front of Okkey with HTTP/2 enabled, update it to nginx 1.30.7+ or 1.31.9+. Official nginx advisories: [nginx.org/en/security_advisories.html](https://nginx.org/en/security_advisories.html).
 
 ## What the API does on start
 

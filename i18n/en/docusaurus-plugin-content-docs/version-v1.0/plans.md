@@ -36,7 +36,7 @@ The Enterprise card in Change plan also lists "Unlimited storage". Self-hosted a
 
 The workspace moves to the Free plan. Your data stays available. Shared vaults and members work within the Free plan limits: one shared vault and up to 10 additional members. Enterprise features (advanced capsule settings, custom roles and profiles, trusted devices and contacts, monitoring) stop receiving updates. You cannot create or change Enterprise features; you can still view and delete what is already there.
 
-For the last 30 days before expiry, a reminder appears in Change plan. The 30, 7, and 1 day reminder emails go to the owner only when SMTP is set through the environment variables `EMAIL_SMTP_HOST` and `EMAIL_FROM`. Mail settings from the setup wizard or from Settings, Mail are not used for these emails yet. The owner renews with a new license file - see [Change plan](./workspace/plan.md) and [Enterprise](./install/enterprise.md).
+For the last 30 days before expiry, a reminder appears in Change plan. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail - the same path as one-time codes and invitations. The owner renews with a new license file - see [Change plan](./workspace/plan.md) and [Enterprise](./install/enterprise.md).
 
 ## How to check
 

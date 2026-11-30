@@ -10,7 +10,7 @@ An upgrade is the same on Free and on Enterprise. For Okkey (core) you can use t
 
 Keep `~/okkey/.env` and the Docker volumes. Running the installer again does not change `OKKEY_IMAGE_TAG` in an existing `.env`. Edit the tag yourself.
 
-The commands below assume the directory `~/okkey` and the project `okkey`. For another directory, `cd` there and use its lowercase name in `-p`.
+The commands below assume the directory `~/okkey` and the project `okkey`. If you set `OKKEY_INSTALL_DIR`, `cd` there and use its lowercase name in `-p`.
 
 ## Update feeds {#update-feeds}
 
@@ -51,7 +51,7 @@ For the release this install page is pinned to, `<tag>` is `1.0.0-beta.3` and th
 
 In this release the main Enterprise upgrade path is Docker Compose.
 
-The public `docker-compose.prod.yml` from okkey keeps the same `api`, `web`, `worker`, and `update-agent` services. The Enterprise module replaces the `api`, `web`, and `worker` images through `OKKEY_API_IMAGE`, `OKKEY_WEB_IMAGE`, and `OKKEY_WORKER_IMAGE`. The `update-agent` service also takes its image from `OKKEY_API_IMAGE`. The tag comes from `OKKEY_ENTERPRISE_IMAGE_TAG`, or from `OKKEY_IMAGE_TAG` when that is empty. The names `enterprise-api`, `enterprise-web`, and `enterprise-worker` appear only as keys inside an Enterprise offline package; there are no separate Compose services with those names.
+The public `docker-compose.prod.yml` from okkey keeps the same `api`, `web`, `worker`, and `update-agent` services. The Enterprise module replaces the `api`, `web`, and `worker` images through `OKKEY_API_IMAGE`, `OKKEY_WEB_IMAGE`, and `OKKEY_WORKER_IMAGE`. The `update-agent` service also takes its image from `OKKEY_API_IMAGE`. The tag comes from `OKKEY_ENTERPRISE_IMAGE_TAG`, or from `OKKEY_IMAGE_TAG` when that is empty. The names `enterprise-api`, `enterprise-web`, and `enterprise-worker` appear only as keys inside an Enterprise offline package; there are no separate Compose services with those names. The `update-agent` service works with the Okkey install directory on the host - the directory that holds Compose and `.env`; that directory is mounted into the agent, and verification keys and offline packages must stay there.
 
 When the module is already installed:
 
@@ -93,6 +93,8 @@ The title is "System update". The text is: "Review online feed updates, or uploa
 The window is split into online update and offline package upload. After a successful local check, an offline package starts applying automatically. The Okkey row and, when the module is installed, the Enterprise row show the current version and, when the install reports a commit, a short SHA in parentheses, for example `1.0.0-beta.3 (6e6ee86)`.
 
 For Okkey in this release the window covers the core online feed and a core offline package. For Enterprise the main upgrade path is [Compose](#steps).
+
+The update agent works with the Okkey install directory on the host - the directory that holds `docker-compose.prod.yml` and `.env` (default `~/okkey`, or the path from `OKKEY_INSTALL_DIR`). That directory is mounted into the `update-agent` service. Keep signature files and verification keys, and offline update packages, inside this install directory.
 
 ### Online update
 

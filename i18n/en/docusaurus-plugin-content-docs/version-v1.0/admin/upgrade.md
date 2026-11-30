@@ -81,8 +81,9 @@ Starting with 1.0.0-beta.4 the proxy image uses nginx 1.30.8. That fixes CVE-202
 If you run the Okkey proxy, update to 1.0.0-beta.4: copy the `proxy` directory from git tag `v1.0.0-beta.4` and rebuild the image. Keep the certificate files in `~/okkey/proxy/certs`.
 
 ```bash
+rm -rf /tmp/okkey-src
 git clone --depth 1 --branch v1.0.0-beta.4 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
-cp -a /tmp/okkey-src/deploy/docker/proxy ~/okkey/proxy
+cp -a /tmp/okkey-src/deploy/docker/proxy/. ~/okkey/proxy/
 ```
 
 Then, from the install directory:

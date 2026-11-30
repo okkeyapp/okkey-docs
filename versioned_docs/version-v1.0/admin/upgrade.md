@@ -81,8 +81,9 @@ docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 Если вы запускаете прокси Okkey, обновитесь до 1.0.0-beta.4: скопируйте каталог `proxy` с git-тега `v1.0.0-beta.4` и пересоберите образ. Файлы сертификатов в `~/okkey/proxy/certs` сохраните.
 
 ```bash
+rm -rf /tmp/okkey-src
 git clone --depth 1 --branch v1.0.0-beta.4 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
-cp -a /tmp/okkey-src/deploy/docker/proxy ~/okkey/proxy
+cp -a /tmp/okkey-src/deploy/docker/proxy/. ~/okkey/proxy/
 ```
 
 Затем из каталога установки:

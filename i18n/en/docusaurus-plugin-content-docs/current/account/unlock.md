@@ -18,6 +18,8 @@ A wrong password: "Incorrect master password". A wrong PIN: "Incorrect PIN". Too
 
 The master password does not open the vault without a connection to the server: "Master password unlock needs a connection to your Okkey server." PIN and biometrics still work offline if you turned them on.
 
+In the web app the vault key lives only in page memory. After you reload the page (F5) or open it again, the web vault is locked and shows "Vault is locked". Unlock it with a PIN (if enabled), biometrics (if enabled), or the master password (needs a connection to the server). In the browser extension the vault stays unlocked while the browser is open: closing and reopening the popup does not lock it. The vault locks when you close the browser.
+
 While the password is shorter than 12 characters, a hint after sign-in can say you may keep using it. "Change master password" goes to the change, and "Dismiss" hides the hint.
 
 ## Security {#security}
@@ -54,7 +56,8 @@ The key is then shown once: "Copy" or "Download PDF", then "Continue". "Continue
 1. Lock the vault by idle time or open the lock screen. "Vault is locked" lets you in with the master password.
 2. In "Security" set "Device idle timeout" to "1 minutes" and wait. The vault locks on its own.
 3. In "Unlock" set a 6-digit PIN. The next "Vault is locked" screen opens on the PIN. "Use master password" brings back the password field.
-4. Without saving a recovery key, open the vault. "Create recovery key" appears. "Continue" stays unavailable until the key is copied or downloaded.
+4. Unlock the vault in the web app. Reload the page (F5). "Vault is locked" appears. Unlock it with the PIN if a PIN is enabled.
+5. Without saving a recovery key, open the vault. "Create recovery key" appears. "Continue" stays unavailable until the key is copied or downloaded.
 
 ## Next steps
 

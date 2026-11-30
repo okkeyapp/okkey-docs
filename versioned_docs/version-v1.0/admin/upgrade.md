@@ -10,7 +10,7 @@ plans: [free, enterprise]
 
 Файл `~/okkey/.env` и тома Docker сохраняйте. Повторный запуск установщика не меняет `OKKEY_IMAGE_TAG` в уже существующем `.env`. Тег правьте сами.
 
-Команды ниже - для каталога `~/okkey` и проекта `okkey`. Если вы задали `OKKEY_INSTALL_DIR`, перейдите в этот каталог и подставьте имя каталога в нижнем регистре в `-p`.
+Команды ниже - для каталога `~/okkey` и проекта `okkey`. Для другого каталога установки перейдите в него (в `.env` этот путь записан в `OKKEY_HOST_INSTALL_DIR`) и подставьте в `-p` имя каталога в нижнем регистре (в `.env` оно хранится в `OKKEY_COMPOSE_PROJECT`).
 
 ## Ленты обновлений {#ленты-обновлений}
 
@@ -51,7 +51,7 @@ docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 
 В этом выпуске основной путь обновления Enterprise - Docker Compose.
 
-Публичный `docker-compose.prod.yml` из okkey держит те же сервисы `api`, `web`, `worker` и `update-agent`. Модуль Enterprise подменяет образы `api`, `web` и `worker` через `OKKEY_API_IMAGE`, `OKKEY_WEB_IMAGE` и `OKKEY_WORKER_IMAGE`. Сервис `update-agent` тоже берёт образ из `OKKEY_API_IMAGE`. Тег берётся из `OKKEY_ENTERPRISE_IMAGE_TAG`, а если он пуст - из `OKKEY_IMAGE_TAG`. Имена `enterprise-api`, `enterprise-web` и `enterprise-worker` встречаются только как ключи внутри офлайн-пакета Enterprise; отдельных сервисов Compose с такими именами нет. Сервис `update-agent` работает с каталогом установки Okkey на хосте - тем, где лежат Compose и `.env`; этот каталог смонтирован в агент, а ключи проверки и офлайн-пакеты должны оставаться в нём.
+Публичный `docker-compose.prod.yml` из okkey держит те же сервисы `api`, `web`, `worker` и `update-agent`. Модуль Enterprise подменяет образы `api`, `web` и `worker` через `OKKEY_API_IMAGE`, `OKKEY_WEB_IMAGE` и `OKKEY_WORKER_IMAGE`. Сервис `update-agent` тоже берёт образ из `OKKEY_API_IMAGE`. Тег берётся из `OKKEY_ENTERPRISE_IMAGE_TAG`, а если он пуст - из `OKKEY_IMAGE_TAG`. Имена `enterprise-api`, `enterprise-web` и `enterprise-worker` встречаются только как ключи внутри офлайн-пакета Enterprise; отдельных сервисов Compose с такими именами нет. Сервис `update-agent` работает с каталогом установки Okkey на хосте (в `.env` это `OKKEY_HOST_INSTALL_DIR`, по умолчанию `~/okkey`), где лежат файл Compose и `.env`. Этот каталог смонтирован в агент: в нём должны оставаться `.env` с доверенными ключами проверки и, для изолированной установки, материалы cosign в подкаталоге `cosign-offline`.
 
 Когда модуль уже установлен:
 
@@ -94,7 +94,7 @@ API и воркер при старте применяют SQL-файлы из `
 
 Для Okkey в этом выпуске окно подходит и для онлайн-ленты ядра, и для офлайн-пакета ядра. Для Enterprise основной путь обновления - [Compose](#шаги).
 
-Агент обновлений работает с каталогом установки Okkey на хосте - тем, где лежат `docker-compose.prod.yml` и `.env` (по умолчанию `~/okkey`, или каталог из `OKKEY_INSTALL_DIR`). Этот каталог смонтирован в сервис `update-agent`. Файлы подписи и ключи проверки, а также офлайн-пакеты обновления, держите внутри этого каталога.
+Агент обновлений работает с каталогом установки Okkey на хосте - тем, где лежат `docker-compose.prod.yml` и `.env` (по умолчанию `~/okkey`; в `.env` путь хранится в `OKKEY_HOST_INSTALL_DIR`, а имя проекта - в `OKKEY_COMPOSE_PROJECT`). Этот каталог смонтирован в сервис `update-agent`, поэтому в нём должны оставаться `.env` с доверенными ключами проверки и, для изолированной установки, материалы cosign в `cosign-offline`. Офлайн-пакеты (`.okpkg`, `.okbundle`) загружаются через окно «Обновление системы» с любого пути.
 
 ### Онлайн-обновление
 

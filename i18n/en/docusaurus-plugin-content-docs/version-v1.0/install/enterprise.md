@@ -42,9 +42,9 @@ Only the workspace owner uploads the file, in the same "Change plan" section. Th
 
 "Public app URL" (set on the "Server" step of the first-run wizard or in "Settings", "Mail", the same value as `PUBLIC_APP_URL`) must match the address the license was issued for. A license is not issued or accepted for `localhost`.
 
-Renewal is a new file, uploaded again by the owner. For the last 30 days before expiry, a reminder appears in the plan section. The 30, 7, and 1 day reminder emails go to the owner only when SMTP is set through the environment variables `EMAIL_SMTP_HOST` and `EMAIL_FROM`. Mail settings from the setup wizard or from Settings, Mail are not used for these emails yet. Without that SMTP in the environment, only the in-app reminder remains.
+Renewal is a new file, uploaded again by the owner. For the last 30 days before expiry, a reminder appears in the plan section. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail - the same path as one-time codes and invitations. While mail is inactive, only the in-app reminder remains.
 
-Until a license file is installed, an Okkey employee can still enable Enterprise features at install time, as before.
+Enterprise features turn on only after the owner uploads a valid license file. Without a file, or if the file is not accepted, Free plan limits apply and those features stay off. After an Okkey employee has already connected the plan, the owner sees the "Enterprise license" title in Change plan, the instance fingerprint, and can upload a file even when there is no license yet; "Monitoring" is already in the sidebar. If the license has expired, you cannot create or change Enterprise features; you can still view and delete what is already there; "Monitoring" stays in the sidebar. More detail is under [When the license ends](#when-the-license-ends).
 
 Screen details are on [Change plan](../workspace/plan.md).
 
@@ -62,7 +62,10 @@ The same text is on [Plans](../plans.md#when-the-enterprise-license-ends).
 
 ## How to check
 
-While the plan is Free, the sidebar has no "Monitoring", and Change plan shows the "Enterprise" card and "Send a request". After the plan is turned on, the block title is "Current plan: Enterprise".
+1. On an install that is Free only, the sidebar has no "Monitoring", and Change plan shows the "Enterprise" card and "Send a request".
+2. After an Okkey employee has connected Enterprise, but before a valid license file (or if the file is not accepted), the owner sees the "Enterprise license" title in Change plan and the status "No signed license yet. Enterprise modules stay off until a verified license token is installed." or "Signed license is invalid - Enterprise modules stay off until a valid token is installed." Then the instance fingerprint, the hint "Copy the fingerprint and paste it on the license portal to issue a token. Then upload the license file below.", and the buttons "Copy fingerprint" and "Upload license file". Enterprise features are still off, Free plan limits apply; the sidebar has "Monitoring".
+3. If the license has expired: the same block with the "Enterprise license" title and the status "Signed license has expired - Enterprise create and edit are soft-locked. Existing data stays readable and deletable." You cannot create or change Enterprise features; you can still view and delete; "Monitoring" stays in the sidebar.
+4. After a valid file is uploaded: Change plan shows "Signed license is active." and the title "Current plan: Enterprise"; the sidebar has "Monitoring".
 
 ## Next steps
 

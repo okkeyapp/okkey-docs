@@ -76,7 +76,25 @@ docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 
 ## Прокси nginx {#прокси-nginx}
 
-Начиная с 1.0.0-beta.4 образ прокси использует nginx 1.30.8. Это закрывает CVE-2026-123007 и CVE-2026-123633 (HTTP/2, удалённое исполнение кода). Если вы запускаете прокси Okkey, обновитесь до 1.0.0-beta.4: скачайте новые образы и перезапустите стек, как в разделе [Шаги через Docker Compose](#шаги). Если перед Okkey стоит свой nginx с включённым HTTP/2, обновите его до nginx 1.30.7+ или 1.31.9+. Официальные уведомления nginx: [nginx.org/en/security_advisories.html](https://nginx.org/en/security_advisories.html).
+Начиная с 1.0.0-beta.4 образ прокси использует nginx 1.30.8. Это закрывает CVE-2026-123007 и CVE-2026-123633 (HTTP/2, удалённое исполнение кода). Скачивание образов ядра (`api`, `web`, `worker`) через `docker compose pull` прокси не обновляет: образ прокси собирается на вашей машине.
+
+Если вы запускаете прокси Okkey, обновитесь до 1.0.0-beta.4: скопируйте каталог `proxy` с git-тега `v1.0.0-beta.4` и пересоберите образ. Файлы сертификатов в `~/okkey/proxy/certs` сохраните.
+
+```bash
+rm -rf /tmp/okkey-src
+git clone --depth 1 --branch v1.0.0-beta.4 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
+cp -a /tmp/okkey-src/deploy/docker/proxy/. ~/okkey/proxy/
+```
+
+Затем из каталога установки:
+
+```bash
+cd ~/okkey
+docker compose -p okkey -f docker-compose.prod.yml -f proxy/docker-compose.proxy.yml \
+  --env-file .env up -d --build proxy
+```
+
+Если имя проекта не `okkey`, подставьте имя каталога в нижнем регистре. Если перед Okkey стоит свой nginx с включённым HTTP/2, обновите его до nginx 1.30.7+ или 1.31.9+. Официальные уведомления nginx: [nginx.org/en/security_advisories.html](https://nginx.org/en/security_advisories.html).
 
 ## Что API делает при старте
 

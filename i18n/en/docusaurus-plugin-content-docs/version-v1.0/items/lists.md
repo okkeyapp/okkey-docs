@@ -39,7 +39,7 @@ Clearing the scope is the red button on the chip. It removes the vault, folder, 
 | "All items" | Not deleted and not archived. |
 | "Favorites" | The same, plus items marked favorite. Archive and trash do not land here. |
 | "Archived" | Archive, not deletion. |
-| "Recently deleted" | Items marked deleted. They stay here until the [retention](../workspace/index.md#items) period ends. |
+| "Recently deleted" | Items marked deleted. They stay here until the [retention](../workspace/index.md#items) period ends or until they are permanently deleted or the trash is emptied. |
 
 Scopes in the same menu:
 

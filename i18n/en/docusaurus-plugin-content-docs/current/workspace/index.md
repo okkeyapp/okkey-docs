@@ -56,7 +56,7 @@ Trash retention and the rules for files in items. Learn more in [Items](../items
 
 | Setting | What it does | How to set it |
 | --- | --- | --- |
-| "Deleted items retention" | After this period, deleted items are removed from the server. The default is 30 days. | A list: "1 day", "3 days", "7 days", "14 days", "30 days". |
+| "Deleted items retention" | After this period, deleted items are removed from the server. Until that period ends, in the web app you can restore an item or delete it permanently, including with "Empty trash". The default is 30 days. | A list: "1 day", "3 days", "7 days", "14 days", "30 days". |
 | "Allow files in items" | Allows the "File" field and the "Secure files" category. On by default. | A switch. On self-hosted the setting is on Free and on Enterprise. |
 | "Allowed upload file formats" | A list of extensions. The default is `jpg`, `png`, `pdf`, `zip`, `rar`. | Shown while the files switch is on. An empty list does not limit extensions. |
 | "Maximum file size" | The size limit of one file in an item. The default is 2. | A number from 1 to 1024. The field text is "Maximum file size in an item from 1 to 1024 MB". |

@@ -29,7 +29,7 @@ After unlock, search, "Lock", and "Create item" are available. Editing an item o
 
 The menu has the workspace switch, vaults, folders, and sign-out. The "Folder settings" button opens the "Folders" window: create, edit, order, and nesting. See [Folders](../items/folders.md).
 
-"Archive" and "Delete" run inside the extension. After archive the extension shows "Moved to archive". After delete it shows "Deleted".
+"Archive" and "Delete" run inside the extension. After archive the extension shows "Moved to archive". After delete it shows "Deleted". "Delete permanently" and "Empty trash" exist only in the web app.
 
 ## Device settings
 

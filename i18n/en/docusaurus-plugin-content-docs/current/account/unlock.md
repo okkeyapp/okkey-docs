@@ -18,7 +18,7 @@ A wrong password: "Incorrect master password". A wrong PIN: "Incorrect PIN". Too
 
 The master password does not open the vault without a connection to the server: "Master password unlock needs a connection to your Okkey server." PIN and biometrics still work offline if you turned them on.
 
-After unlock in the browser extension with no server connection, see [No server connection](../apps/extension.md#offline).
+For what the browser extension shows after unlock without a server connection, see [No server connection](../apps/extension.md#offline).
 
 In the web app the vault key lives only in page memory. After you reload the page (F5) or open it again, the web vault is locked and shows "Vault is locked". Unlock it with a PIN (if enabled), biometrics (if enabled), or the master password (needs a connection to the server). In the browser extension the vault stays unlocked while the browser is open: closing and reopening the popup does not lock it. The vault locks when you close the browser.
 

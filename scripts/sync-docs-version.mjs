@@ -62,21 +62,36 @@ let failed = false;
 
 // A configured locale must ship its own pages: without them Docusaurus
 // silently serves the Russian default-locale page under the locale prefix.
-const enCurrent = path.join(root, 'i18n/en/docusaurus-plugin-content-docs/current');
-for (const locale of TRANSLATED_LOCALES.filter((l) => l !== 'en')) {
-  const rel = `i18n/${locale}/docusaurus-plugin-content-docs/current`;
-  const dir = path.join(root, rel);
-  if (!fs.existsSync(dir)) continue;
+// Compare each locale's current and version-v1.0 file lists with English.
+const enCurrentRel = 'i18n/en/docusaurus-plugin-content-docs/current';
+const enVersionRel = `i18n/en/docusaurus-plugin-content-docs/version-${VERSION}`;
+const enCurrent = path.join(root, enCurrentRel);
+const enVersion = path.join(root, enVersionRel);
+const enCurrentFiles = listFiles(enCurrent);
+const enVersionFiles = listFiles(enVersion);
+
+function compareFileList(rel, dir, want, wantLabel) {
+  if (!fs.existsSync(dir)) {
+    failed = true;
+    console.error(`${rel} is missing: every configured locale needs its pages.`);
+    return;
+  }
   const have = new Set(listFiles(dir));
-  const want = listFiles(enCurrent);
   const missing = want.filter((f) => !have.has(f));
   const extra = [...have].filter((f) => !want.includes(f));
   if (missing.length || extra.length) {
     failed = true;
-    console.error(`${rel} does not match the file list of i18n/en/.../current:`);
+    console.error(`${rel} does not match the file list of ${wantLabel}:`);
     for (const f of missing) console.error(`  missing: ${f}`);
     for (const f of extra) console.error(`  extra: ${f}`);
   }
+}
+
+for (const locale of TRANSLATED_LOCALES.filter((l) => l !== 'en')) {
+  const currentRel = `i18n/${locale}/docusaurus-plugin-content-docs/current`;
+  const versionRel = `i18n/${locale}/docusaurus-plugin-content-docs/version-${VERSION}`;
+  compareFileList(currentRel, path.join(root, currentRel), enCurrentFiles, enCurrentRel);
+  compareFileList(versionRel, path.join(root, versionRel), enVersionFiles, enVersionRel);
 }
 
 for (const [srcRel, dstRel] of PAIRS) {

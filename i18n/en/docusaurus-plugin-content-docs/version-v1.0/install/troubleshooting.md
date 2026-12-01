@@ -67,6 +67,10 @@ cd ~/okkey
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d --force-recreate api worker
 ```
 
+## Setup code is blocked
+
+After 10 wrong attempts the one-time code on `/setup` is blocked. Restart the API service to unblock it. On a normal install the same installer code works again after the restart: its hash is kept in the `.env` file. A new code appears in the API logs only if that hash is missing from `.env`. See [First-time setup](../getting-started/first-setup.md).
+
 ## The sign-in code is not in the mailbox
 
 While mail is not configured on this server, the confirmation code is in the worker logs. Run `docker compose logs worker`. Or sign in with your master password. How to turn SMTP on is on [Email](./email.md).

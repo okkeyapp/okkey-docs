@@ -131,23 +131,7 @@ For access from other machines, put the [proxy](./domain-tls.md) in front. The i
 
 ## First-run wizard
 
-After install, a setup wizard opens. On the "Server" step you fill in "Public app URL" - it is needed for mail, invitations, and the license (the same address as `PUBLIC_APP_URL`). There is no open registration: new people join only by invitation.
-
-## First sign-in without mail
-
-While the database has no users, the first account is created without a message. Open the address the installer printed.
-
-1. On "Welcome to Okkey", enter an email and choose "Sign in".
-2. That first account does not need a code. "Register with Okkey" opens.
-3. Continue with [first-time setup](../getting-started/first-setup.md).
-
-While mail is not configured on this server, the confirmation code is in the worker logs. Run:
-
-```bash
-docker compose logs worker
-```
-
-Or sign in with your master password. Mail becomes active only after a successful test message in Settings, Mail. How that looks is on [Email](./email.md).
+After install, open `/setup` ("First-run setup"). The one-time setup code is printed by the installer. On the "Server" step set "Public app URL" - it is needed for mail, invitations, and the license (the same address as `PUBLIC_APP_URL`). Continue with [first-time setup](../getting-started/first-setup.md). You can skip mail in the wizard and configure it later on [Email](./email.md).
 
 ## How to check
 

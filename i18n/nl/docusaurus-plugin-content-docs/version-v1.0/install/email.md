@@ -8,9 +8,13 @@ plans: [free, enterprise]
 
 E-mail wordt gebruikt voor inlogcodes, uitnodigingen per e-mail en de abonnementsaanvraag. Uitnodigingslinks hebben geen e-mail nodig. Deze pagina geldt voor Free en voor Enterprise op uw machine.
 
-Het eerste account op een lege database heeft geen bericht nodig. Zie [Eerste installatie](../getting-started/first-setup.md).
+In de wizard van de eerste installatie kunt u de stap "E-mail" overslaan. Zie [Eerste installatie](../getting-started/first-setup.md).
 
 E-mail is pas actief nadat een testbericht is geslaagd. Tot die tijd worden inlogcodes niet per e-mail verzonden.
+
+## Sjablonen in de wizard
+
+SMTP-sjablonen zijn er alleen in de stap "E-mail" van de wizard: "Aangepaste SMTP", Gmail, Outlook / Microsoft 365, Amazon SES, Mailgun, SendGrid, Postmark. De sjablonen gebruiken poort 587 en STARTTLS. Bij SendGrid is het veld "Gebruikersnaam" vooraf ingevuld met `apikey`. Onder "Instellingen", "E-mail" zijn er geen sjablonen - u vult de velden met de hand in.
 
 ## Tot e-mail actief is
 
@@ -41,7 +45,7 @@ Boven de velden staat de status. Actieve e-mail: "E-mail is actief: inlogcodes e
 | Veld | Label |
 | --- | --- |
 | "SMTP-host" | "Hostnaam of IP-adres van de SMTP-server die wordt gebruikt om e-mails te verzenden." |
-| "Poort" | "SMTP-poort (1–65535). Gebruikelijke waarden zijn 587 of 465." Een waarde die geen geheel getal in dat bereik is: "Poort moet een geheel getal zijn van 1 tot 65535". |
+| "Poort" | "SMTP-poort (1-65535). Gebruikelijke waarden zijn 587 of 465." Een waarde die geen geheel getal in dat bereik is: "Poort moet een geheel getal zijn van 1 tot 65535". |
 | "Versleuteling" | "Geen", "STARTTLS" of "TLS". Het bijschrift is "Hoe de verbinding met de SMTP-server wordt versleuteld." |
 | "Gebruikersnaam" | "Gebruikersnaam voor SMTP-authenticatie, indien de server er een vereist." |
 | "Wachtwoord" | "SMTP-wachtwoord voor authenticatie bij de mailserver." Als er al een wachtwoord is opgeslagen, wordt het veld vervangen door de knop "Wijzig wachtwoord" en het pictogram "Opgeslagen wachtwoord wissen". Een nieuw wachtwoord gebruikt "Vul een nieuw wachtwoord in". |
@@ -50,7 +54,7 @@ Boven de velden staat de status. Actieve e-mail: "E-mail is actief: inlogcodes e
 
 Er is geen aparte knop "Opslaan". "Test e-mail verzenden" controleert de server en slaat de velden op. Terwijl het bericht wordt verzonden, telt het label af: "Bezig met verzenden… \{seconds\}", vanaf 30. Succes: de toast "Test-e-mail verzonden; e-mail is actief". Het bericht gaat naar het e-mailadres van de persoon die heeft geklikt. Het onderwerp is "Okkey SMTP test". De status wordt actief.
 
-Als het bericht niet vertrekt, is de waarschuwing "Test mislukt". De tekst is: "Het bericht is niet verzonden. U kunt de instellingen opslaan zonder e-mail te activeren — e-mailinlogcodes blijven uitgeschakeld totdat een test is geslaagd." "Toch opslaan" verschijnt ernaast. De toast is "E-mailinstellingen van server opgeslagen". E-mail blijft inactief. Een mislukte opslag zegt "Kan de e-mailinstellingen van de server niet opslaan". Een mislukte verzending zegt "Kon de test-e-mail niet verzenden". Geen antwoord binnen 30 seconden: "Kon niet binnen 30 seconden verbinding maken met SMTP. Controleer de host, de poort en de versleuteling."
+Als het bericht niet vertrekt, is de waarschuwing "Test mislukt". De tekst is: "Het bericht is niet verzonden. U kunt de instellingen opslaan zonder e-mail te activeren - e-mailinlogcodes blijven uitgeschakeld totdat een test is geslaagd." "Toch opslaan" verschijnt ernaast. De toast is "E-mailinstellingen van server opgeslagen". E-mail blijft inactief. Een mislukte opslag zegt "Kan de e-mailinstellingen van de server niet opslaan". Een mislukte verzending zegt "Kon de test-e-mail niet verzenden". Geen antwoord binnen 30 seconden: "Kon niet binnen 30 seconden verbinding maken met SMTP. Controleer de host, de poort en de versleuteling."
 
 De test heeft een host en een afzenderadres nodig. Het wachtwoord in de database is verzegeld met `SESSION_SECRET`. Het serverantwoord geeft het wachtwoord zelf niet terug.
 

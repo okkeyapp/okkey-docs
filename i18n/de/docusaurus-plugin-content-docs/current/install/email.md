@@ -8,9 +8,13 @@ plans: [free, enterprise]
 
 E-Mail wird für Anmeldecodes, Einladungen per E-Mail und die Tarifanfrage verwendet. Einladungslinks brauchen keine E-Mail. Diese Seite gilt für Free und für Enterprise auf Ihrer Maschine.
 
-Das erste Konto in einer leeren Datenbank braucht keine Nachricht. Siehe [Erste Einrichtung](../getting-started/first-setup.md).
+Im Assistenten zur Ersteinrichtung können Sie den Schritt "E-Mail" überspringen. Siehe [Erste Einrichtung](../getting-started/first-setup.md).
 
 E-Mail ist erst aktiv, nachdem eine Testnachricht erfolgreich war. Bis dahin werden Anmeldecodes nicht per E-Mail gesendet.
+
+## Vorlagen im Assistenten
+
+SMTP-Vorlagen gibt es nur im Schritt "E-Mail" des Assistenten: "Eigenes SMTP", Gmail, Outlook / Microsoft 365, Amazon SES, Mailgun, SendGrid, Postmark. Die Vorlagen verwenden Port 587 und STARTTLS. Bei SendGrid ist das Feld "Benutzername" mit `apikey` vorausgefüllt. In "Einstellungen", "E-Mail" gibt es keine Vorlagen - Sie tragen die Felder von Hand ein.
 
 ## Bis E-Mail aktiv ist
 
@@ -41,7 +45,7 @@ Die Überschrift ist "E-Mail". Die Unterschrift lautet "Konfigurieren Sie ausgeh
 | Feld | Bezeichnung |
 | --- | --- |
 | "SMTP-Host" | "Hostname oder IP des SMTP-Servers zum Versenden von E-Mails." |
-| "Port" | "SMTP-Port (1–65535). Übliche Werte sind 587 oder 465." Ein Wert, der keine Ganzzahl in diesem Bereich ist: "Port muss eine Ganzzahl von 1 bis 65535 sein". |
+| "Port" | "SMTP-Port (1-65535). Übliche Werte sind 587 oder 465." Ein Wert, der keine Ganzzahl in diesem Bereich ist: "Port muss eine Ganzzahl von 1 bis 65535 sein". |
 | "Verschlüsselung" | "Keine", "STARTTLS" oder "TLS". Die Unterschrift lautet "Wie die Verbindung zum SMTP-Server verschlüsselt wird." |
 | "Benutzername" | "SMTP-Authentifizierungsbenutzername, falls der Server einen erfordert." |
 | "Passwort" | "SMTP-Passwort zur Authentifizierung beim Mailserver." Wenn bereits ein Passwort gespeichert ist, wird das Feld durch die Schaltfläche "Passwort ändern" und das Symbol "Gespeichertes Passwort löschen" ersetzt. Ein neues Passwort verwendet "Neues Passwort eingeben". |
@@ -50,7 +54,7 @@ Die Überschrift ist "E-Mail". Die Unterschrift lautet "Konfigurieren Sie ausgeh
 
 Es gibt keine separate Schaltfläche "Speichern". "Test-E-Mail senden" prüft den Server und speichert die Felder. Während die Nachricht gesendet wird, zählt die Bezeichnung herunter: "Wird gesendet… \{seconds\}", von 30. Erfolg: der Toast "Test-E-Mail gesendet; E-Mail ist aktiv". Die Nachricht geht an die E-Mail der Person, die geklickt hat. Der Betreff ist "Okkey SMTP test". Der Status wird aktiv.
 
-Wenn die Nachricht nicht ausgeht, lautet der Alarm "Test fehlgeschlagen". Der Text lautet: "Die Nachricht wurde nicht gesendet. Sie können die Einstellungen speichern, ohne E-Mail zu aktivieren — Anmeldecodes per E-Mail bleiben aus, bis ein Test erfolgreich ist." Daneben erscheint "Trotzdem speichern". Der Toast lautet "Server-E-Mail-Einstellungen gespeichert". E-Mail bleibt inaktiv. Ein fehlgeschlagenes Speichern sagt "Server-E-Mail-Einstellungen konnten nicht gespeichert werden". Ein fehlgeschlagenes Senden sagt "Test-E-Mail konnte nicht gesendet werden". Keine Antwort innerhalb von 30 Sekunden: "Verbindung zum SMTP innerhalb von 30 Sekunden nicht möglich. Prüfen Sie Host, Port und Verschlüsselung."
+Wenn die Nachricht nicht ausgeht, lautet der Alarm "Test fehlgeschlagen". Der Text lautet: "Die Nachricht wurde nicht gesendet. Sie können die Einstellungen speichern, ohne E-Mail zu aktivieren - Anmeldecodes per E-Mail bleiben aus, bis ein Test erfolgreich ist." Daneben erscheint "Trotzdem speichern". Der Toast lautet "Server-E-Mail-Einstellungen gespeichert". E-Mail bleibt inaktiv. Ein fehlgeschlagenes Speichern sagt "Server-E-Mail-Einstellungen konnten nicht gespeichert werden". Ein fehlgeschlagenes Senden sagt "Test-E-Mail konnte nicht gesendet werden". Keine Antwort innerhalb von 30 Sekunden: "Verbindung zum SMTP innerhalb von 30 Sekunden nicht möglich. Prüfen Sie Host, Port und Verschlüsselung."
 
 Der Test braucht einen Host und eine Absenderadresse. Das Passwort in der Datenbank ist mit `SESSION_SECRET` versiegelt. Die Serverantwort gibt das Passwort selbst nicht zurück.
 

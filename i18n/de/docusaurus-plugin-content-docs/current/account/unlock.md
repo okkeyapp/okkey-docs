@@ -60,7 +60,7 @@ Der Schlüssel wird dann einmal gezeigt: "Kopieren" oder "PDF herunterladen", da
 ## So prüfen Sie es
 
 1. Sperren Sie den Tresor durch Leerlaufzeit oder öffnen Sie den Sperrbildschirm. "Tresor ist gesperrt" lässt Sie mit dem Master-Passwort hinein.
-2. Setzen Sie unter "Sicherheit" "Zeitüberschreitung bei Inaktivität" auf "1 minutes" und warten Sie. Der Tresor sperrt sich von selbst.
+2. Setzen Sie unter "Sicherheit" "Zeitüberschreitung bei Inaktivität" auf "1 Minuten" und warten Sie. Der Tresor sperrt sich von selbst.
 3. Legen Sie unter "Entsperren" eine 6-stellige PIN fest. Der nächste Bildschirm "Tresor ist gesperrt" öffnet sich auf der PIN. "Master-Passwort verwenden" bringt das Passwortfeld zurück.
 4. Entsperren Sie den Tresor in der Web-App. Laden Sie die Seite neu (F5). "Tresor ist gesperrt" erscheint. Entsperren Sie ihn mit der PIN, wenn eine PIN aktiviert ist.
 5. Öffnen Sie den Tresor, ohne einen Wiederherstellungsschlüssel zu speichern. "Wiederherstellungsschlüssel erstellen" erscheint. "Weiter" bleibt nicht verfügbar, bis der Schlüssel kopiert oder heruntergeladen ist.

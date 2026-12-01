@@ -31,10 +31,10 @@ Wenn sich der Zugriff ändert, wird der Tresorschlüssel rotiert.
 ## Was den Zugriff sonst begrenzt
 
 - Ein neues Gerät öffnet den Tresor nicht, bis Sie es auf einem Gerät bestätigen, dem Sie bereits vertrauen.
-- Die Anmeldung per E-Mail nutzt einen Einmalcode. Das allererste Konto braucht keinen Code.
+- Auf self-hosted wird das erste Konto (Eigentümer) im Ersteinrichtungs-Assistenten unter `/setup` mit dem einmaligen Setup-Code aus dem Installer angelegt. Siehe [Erste Einrichtung](../getting-started/first-setup.md). Die Anmeldung per E-Mail nutzt einen Einmalcode.
 - Zweiter Faktor: "Authenticator-App" und "Backup-Codes".
 - Der Tresor öffnet sich mit dem Master-Passwort. Auf diesem Gerät können Sie eine 6-stellige PIN und Biometrie einschalten. Sie werden nicht auf andere Geräte kopiert.
-- Für einige Zonen können Sie erneut eine Bestätigung verlangen: die Abschnitte "Kapseln", "Monitoring" (auf Enterprise), "Werkzeuge" und "Tresoreinstellungen"; die Fenster "Meine Einstellungen", "Einträge", "Kapseln", "Tresore" und "Ordner"; und die Aktion "Löschen".
+- Für einige Zonen können Sie erneut eine Bestätigung verlangen: die Abschnitte "Kapseln", "Monitoring" (auf Enterprise), "Werkzeuge" und "Tresor-Einstellungen"; die Fenster "Meine Einstellungen", "Einträge", "Kapseln", "Tresore" und "Ordner"; und die Aktion "Löschen".
 - Ein Profil entscheidet, welche Einträge ein Mitglied sieht. Eine Rolle entscheidet, welche Arbeitsbereichseinstellungen es öffnen kann.
 
 Passwortprüfungen im Monitoring laufen auf dem Gerät. Nur ein SHA-1-Präfix wird an den Breach-Dienst gesendet. Das Gerät sendet das Passwort selbst nicht. Monitoring ist auf Enterprise. Siehe [Monitoring](../monitoring.md).

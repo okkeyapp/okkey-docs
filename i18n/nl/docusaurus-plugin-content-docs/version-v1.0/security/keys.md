@@ -31,7 +31,7 @@ Wanneer de toegang verandert, wordt de kluissleutel geroteerd.
 ## Wat de toegang verder beperkt
 
 - Een nieuw apparaat opent de kluis niet totdat u het bevestigt op een apparaat dat u al vertrouwt.
-- Aanmelden per e-mail gebruikt een eenmalige code. Het allereerste account heeft geen code nodig.
+- Op self-hosted wordt het eerste account (eigenaar) aangemaakt in de eerste-installatiewizard op `/setup`, met de eenmalige setupcode van het installatieprogramma. Zie [Eerste installatie](../getting-started/first-setup.md). Aanmelden per e-mail gebruikt een eenmalige code.
 - Tweede factor: "Authenticator-app" en "Back-upcodes".
 - De kluis opent met het hoofdwachtwoord. Op dit apparaat kunt u een 6-cijferige pincode en biometrie inschakelen. Die worden niet naar andere apparaten gekopieerd.
 - Voor sommige zones kunt u opnieuw bevestiging vragen: de secties "Capsules", "Monitoring" (op Enterprise), "Hulpmiddelen" en "Kluisinstellingen"; de vensters "Mijn instellingen", "Items", "Capsules", "Kluizen" en "Mappen"; en de actie "Verwijderen".

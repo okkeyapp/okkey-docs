@@ -31,10 +31,10 @@ Quand l'accès change, la clé du coffre est renouvelée.
 ## Ce qui limite encore l'accès
 
 - Un nouvel appareil n'ouvrira pas le coffre tant que vous ne l'aurez pas confirmé sur un appareil auquel vous faites déjà confiance.
-- La connexion par e-mail utilise un code à usage unique. Le tout premier compte n'a pas besoin de code.
+- Sur self-hosted, le premier compte (propriétaire) est créé dans l'assistant de première exécution, sur `/setup`, avec le code de configuration à usage unique de l'installateur. Voir [Première configuration](../getting-started/first-setup.md). La connexion par e-mail utilise un code à usage unique.
 - Second facteur : "Application d'authentification" et "Codes de secours".
 - Le coffre s'ouvre avec le mot de passe principal. Sur cet appareil vous pouvez activer un PIN à 6 chiffres et la biométrie. Ils ne sont pas copiés vers d'autres appareils.
-- Pour certaines zones vous pouvez demander une confirmation à nouveau : les sections "Capsules", "Surveillance" (sur Enterprise), "Outils" et "Paramètres des coffres" ; les fenêtres "Mes paramètres", "Éléments", "Capsules", "Coffres" et "Dossiers" ; et l'action "Suppression".
+- Pour certaines zones vous pouvez demander une confirmation à nouveau : les sections "Capsules", "Surveillance" (sur Enterprise), "Outils" et "Paramètres du coffre" ; les fenêtres "Mes paramètres", "Éléments", "Capsules", "Coffres" et "Dossiers" ; et l'action "Suppression".
 - Un profil décide quels éléments un membre voit. Un rôle décide quels paramètres de l'espace de travail il peut ouvrir.
 
 Les contrôles de mots de passe dans la surveillance s'exécutent sur l'appareil. Seul un préfixe SHA-1 est envoyé au service de fuites. L'appareil n'envoie pas le mot de passe lui-même. La surveillance est sur Enterprise. Voir [Surveillance](../monitoring.md).

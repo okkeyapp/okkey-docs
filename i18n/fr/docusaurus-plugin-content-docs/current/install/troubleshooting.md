@@ -67,6 +67,10 @@ cd ~/okkey
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d --force-recreate api worker
 ```
 
+## Le code de configuration est bloqué
+
+Après 10 mauvaises tentatives, le code à usage unique sur `/setup` est bloqué. Redémarrez le service API pour le débloquer. Sur une installation normale, le même code d'installation fonctionne à nouveau après le redémarrage : son empreinte est conservée dans le fichier `.env`. Un nouveau code n'apparaît dans les journaux de l'API que si cette empreinte est absente de `.env`. Voir [Première configuration](../getting-started/first-setup.md).
+
 ## Le code de connexion n'est pas dans la boîte de réception
 
 Tant que la messagerie n'est pas configurée sur ce serveur, le code de confirmation est dans les journaux du worker. Exécutez `docker compose logs worker`. Ou connectez-vous avec votre mot de passe principal. Comment activer SMTP est sur [E-mail](./email.md).

@@ -15,7 +15,7 @@ Diese Seiten betreffen self-hosted Okkey. Sie installieren es selbst und erhalte
 Dies ist die Dokumentationslinie v1.0. Sie deckt derzeit Release [1.0.0-beta.2](https://github.com/okkeyapp/okkey/releases/tag/v1.0.0-beta.2) ab. Spätere 1.0.x-Betas und Patches aktualisieren dieselben Seiten.
 :::
 
-Clients: Web, mobile App, Desktop und eine Browsererweiterung. Der Open Source liegt in [okkeyapp/okkey](https://github.com/okkeyapp/okkey).
+Clients: Web, mobile App, Desktop und eine Browsererweiterung. Der Open-Source-Code liegt in [okkeyapp/okkey](https://github.com/okkeyapp/okkey).
 
 ## Wie das Produkt aufgebaut ist
 

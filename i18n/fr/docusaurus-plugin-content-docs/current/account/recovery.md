@@ -14,7 +14,7 @@ La clé de récupération est sur Free et sur Enterprise. "Appareils de confianc
 
 La légende est "Cette clé aide à rétablir l'accès à votre compte si vous oubliez votre mot de passe principal". Activez le commutateur "Clé de récupération". Le coffre doit être déverrouillé, sinon : "Déverrouillez votre coffre pour gérer la clé de récupération."
 
-La clé n'est montrée que lorsque vous venez de la créer ou de la régénérer. "Copier" et "Télécharger le PDF". Le titre du PDF est "Clé de récupération Okkey". Le texte dit de garder la clé hors ligne : quiconque a la clé peut rétablir l'accès. Après copie ou téléchargement, "Clé copiée ou téléchargée :" affiche une marque. Jusque-là il indique "no".
+La clé n'est montrée que lorsque vous venez de la créer ou de la régénérer. "Copier" et "Télécharger le PDF". Le titre du PDF est "Clé de récupération Okkey". Le texte dit de garder la clé hors ligne : quiconque a la clé peut rétablir l'accès. Après copie ou téléchargement, "Clé copiée ou téléchargée :" affiche une marque. Jusque-là il indique "non".
 
 La clé ne peut pas être désactivée après sa création. "Régénérer" en émet une nouvelle et avertit "Après la régénération de la clé, l'ancienne clé ne fonctionnera plus." Le toast est "Clé de récupération régénérée". Pour copier une clé déjà enregistrée, régénérez-la : "Régénérez la clé pour la copier ou la télécharger à nouveau. La clé précédente cessera de fonctionner."
 

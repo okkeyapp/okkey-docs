@@ -14,7 +14,7 @@ De herstelsleutel is op Free en op Enterprise. "Vertrouwde apparaten" en "Vertro
 
 Het bijschrift is "Deze sleutel helpt de toegang tot uw account te herstellen als u uw hoofdwachtwoord vergeet". Schakel de schakelaar "Herstelsleutel" in. De kluis moet ontgrendeld zijn, anders: "Ontgrendel uw kluis om de herstelsleutel te beheren."
 
-De sleutel wordt alleen getoond wanneer u die zojuist hebt aangemaakt of opnieuw gegenereerd. "Kopiëren" en "PDF downloaden". De PDF-titel is "Okkey-herstelsleutel". De tekst zegt de sleutel offline te bewaren: iedereen met de sleutel kan toegang herstellen. Na kopiëren of downloaden toont "Sleutel gekopieerd of gedownload:" een markering. Tot die tijd staat er "no".
+De sleutel wordt alleen getoond wanneer u die zojuist hebt aangemaakt of opnieuw gegenereerd. "Kopiëren" en "PDF downloaden". De PDF-titel is "Okkey-herstelsleutel". De tekst zegt de sleutel offline te bewaren: iedereen met de sleutel kan toegang herstellen. Na kopiëren of downloaden toont "Sleutel gekopieerd of gedownload:" een markering. Tot die tijd staat er "nee".
 
 De sleutel kan na aanmaken niet worden uitgeschakeld. "Opnieuw genereren" geeft een nieuwe en waarschuwt "Na het opnieuw genereren van de sleutel werkt de oude sleutel niet meer." De toast is "Herstelsleutel opnieuw gegenereerd". Om een al bewaarde sleutel te kopiëren, genereert u die opnieuw: "Genereer de sleutel opnieuw om deze opnieuw te kopiëren of te downloaden. De vorige sleutel werkt niet meer."
 

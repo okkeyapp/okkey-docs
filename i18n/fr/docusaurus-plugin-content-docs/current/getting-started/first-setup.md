@@ -6,24 +6,33 @@ plans: [free, enterprise]
 
 # Première configuration
 
-Tant qu'Okkey n'a pas d'utilisateurs, le premier compte est créé sans e-mail. Le mail n'est pas requis pour cette étape.
+Sur self-hosted, tant que la configuration n'est pas terminée, ouvrez `/setup`. Le titre de l'écran est "Configuration initiale".
 
-Une fois qu'un compte existe et que le mail est actif, la connexion avec la même adresse utilise un code à usage unique. Tant que le mail n'a pas passé un message de test, le mot de passe principal s'ouvre après l'adresse e-mail. Le code de confirmation est dans les logs du worker. Voir [E-mail](../install/email.md).
+Le code de configuration à usage unique est affiché par l'installateur. Si vous ne l'avez pas, consultez les journaux de l'API. Saisissez le code sur une seule ligne dans le champ "Code de configuration", puis choisissez "Continuer".
 
-## Écrans
+Après 10 mauvaises tentatives, le code est bloqué. Redémarrez le service API pour le débloquer. Sur une installation normale, le même code d'installation fonctionne à nouveau après le redémarrage : son empreinte est conservée dans le fichier `.env`. Un nouveau code n'apparaît dans les journaux de l'API que si cette empreinte est absente de `.env`.
 
-1. "Bienvenue sur Okkey". Champ "E-mail", bouton "Se connecter".
-2. Si des utilisateurs existent déjà et que le mail est actif : "Code de confirmation", 6 chiffres. Si le mail est inactif : le mot de passe principal et le bouton "Se connecter". Le code de confirmation est dans les logs du worker.
-3. "S'inscrire avec Okkey". Champs : "Prénom", "Nom", "Mot de passe principal", "Répéter le mot de passe principal". Le mot de passe a au moins 12 caractères, et les deux mots de passe doivent correspondre. Bouton "S'inscrire".
-4. "Enregistrez votre clé de récupération". Vous pouvez "Copier" la clé ou "Télécharger le PDF".
-5. "Le coffre est verrouillé". Champ "Mot de passe principal", bouton "Déverrouiller". Le coffre s'ouvre après le déverrouillage.
+## Étapes de configuration
+
+1. "Messagerie". Choisissez un modèle de fournisseur ou saisissez le SMTP à la main. "Envoyer un e-mail de test" vérifie le serveur et active le mail. Vous pouvez ignorer le mail avec "Ignorer pour l’instant". Plus tard : "Paramètres", "Messagerie". Voir [E-mail](../install/email.md).
+2. "Serveur". Champ "URL publique de l’application" - l'URL de base publique utilisée dans les liens e-mail. La même adresse est nécessaire pour les invitations et la licence.
+3. "Espace de travail". Nom de l'espace de travail, logo ou couleur facultatifs, "E-mail du propriétaire", "Prénom", "Nom (facultatif)". Facultativement "Inviter des membres (facultatif)" - les adresses sont saisies sous forme d'étiquettes. Bouton "Continuer".
+4. "Mot de passe principal". Champs "Mot de passe principal" et "Répéter le mot de passe principal". Le mot de passe a au moins 12 caractères, et les deux mots de passe doivent correspondre. Bouton "S’inscrire".
+5. "Clé de récupération". Vous pouvez "Copier" la clé ou "Télécharger le PDF". Ensuite, "Terminer la configuration".
 
 :::warning
-Enregistrez la clé de récupération avant "Suivant". Après cela l'écran ne la montrera plus, et le serveur ne peut pas restaurer la clé.
+Enregistrez la clé de récupération avant "Terminer la configuration". Après cela, l'écran ne la montrera plus, et le serveur ne peut pas restaurer la clé.
 :::
 
-L'inscription crée un espace de travail nommé "Personnel" et un "Coffre personnel". Un second espace de travail ne peut pas être créé. Le forfait de cette installation est Free. Un collaborateur Okkey active Enterprise. Voir [Forfaits](../plans.md).
-Une nouvelle connexion sur cet appareil ouvre le même écran "Le coffre est verrouillé". Le menu du compte a "Mes paramètres", "Paramètres de l'appareil" et "Se déconnecter". La langue se change dans l'en-tête. "Changer de serveur" est dans l'extension.
+Si l'enregistrement de l'appareil échoue, l'écran affiche une erreur et le bouton "Réessayer". Les réponses des étapes précédentes restent disponibles tant que l'onglet reste ouvert.
+
+Après "Terminer la configuration", l'écran "Le coffre est verrouillé" s'ouvre. Champ "Mot de passe principal", bouton "Déverrouiller". La liste des éléments ne s'ouvre pas seule : déverrouillez d'abord le coffre.
+
+Cette étape crée un espace de travail portant le nom choisi et un "Coffre personnel". Un second espace de travail ne peut pas être créé. Le forfait de cette installation est Free. Un collaborateur Okkey active Enterprise. Voir [Forfaits](../plans.md). Les nouvelles personnes ne rejoignent que sur invitation.
+
+Une nouvelle connexion sur cet appareil ouvre le même écran "Le coffre est verrouillé". Le menu du compte a "Mes paramètres", "Paramètres de l’appareil" et "Se déconnecter". La langue se change dans l'en-tête. "Changer de serveur" est dans l'extension.
+
+Une fois qu'un compte existe et que le mail est actif, la connexion avec la même adresse utilise un code à usage unique. Tant que le mail n'a pas passé un message de test, le mot de passe principal s'ouvre après l'adresse e-mail. Le code de confirmation est dans les logs du worker. Voir [E-mail](../install/email.md).
 
 ## Conseils
 

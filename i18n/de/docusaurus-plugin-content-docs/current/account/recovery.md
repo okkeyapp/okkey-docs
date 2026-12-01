@@ -14,7 +14,7 @@ Der Wiederherstellungsschlüssel ist auf Free und auf Enterprise verfügbar. "Ve
 
 Der Hinweis lautet "Dieser Schlüssel hilft, den Zugriff auf Ihr Konto wiederherzustellen, wenn Sie Ihr Master-Passwort vergessen". Schalten Sie den Schalter "Wiederherstellungsschlüssel" ein. Der Tresor muss entsperrt sein, sonst: "Entsperren Sie Ihren Tresor, um den Wiederherstellungsschlüssel zu verwalten."
 
-Der Schlüssel wird nur gezeigt, wenn Sie ihn gerade erstellt oder neu generiert haben. "Kopieren" und "PDF herunterladen". Der PDF-Titel lautet "Okkey-Wiederherstellungsschlüssel". Der Text sagt, den Schlüssel offline aufzubewahren: Jeder mit dem Schlüssel kann den Zugriff wiederherstellen. Nach dem Kopieren oder Herunterladen zeigt "Schlüssel kopiert oder heruntergeladen:" eine Markierung. Bis dahin steht dort "no".
+Der Schlüssel wird nur gezeigt, wenn Sie ihn gerade erstellt oder neu generiert haben. "Kopieren" und "PDF herunterladen". Der PDF-Titel lautet "Okkey-Wiederherstellungsschlüssel". Der Text sagt, den Schlüssel offline aufzubewahren: Jeder mit dem Schlüssel kann den Zugriff wiederherstellen. Nach dem Kopieren oder Herunterladen zeigt "Schlüssel kopiert oder heruntergeladen:" eine Markierung. Bis dahin steht dort "nein".
 
 Der Schlüssel lässt sich nach dem Erstellen nicht ausschalten. "Neu generieren" stellt einen neuen aus und warnt "Nach dem Neugenerieren des Schlüssels funktioniert der alte Schlüssel nicht mehr." Der Toast lautet "Wiederherstellungsschlüssel neu generiert". Um einen bereits gespeicherten Schlüssel zu kopieren, generieren Sie ihn neu: "Generieren Sie den Schlüssel neu, um ihn erneut zu kopieren oder herunterzuladen. Der vorherige Schlüssel funktioniert dann nicht mehr."
 

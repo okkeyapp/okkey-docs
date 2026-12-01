@@ -10,7 +10,7 @@ import HashRedirect from '@site/src/components/HashRedirect';
 
 Der Seitenleisteneintrag "Werkzeuge" erstellt ein Passwort oder verschiebt Einträge, ohne den Tresor zu verlassen. Das Menü hat drei Abschnitte: "Generator", "Import", "Export".
 
-Generator, Import und Export sind auf Free und auf Enterprise verfügbar. Dateien in einem ZIP werden gespeichert, wenn "Dateien in Einträgen erlauben" an ist. Auf self-hosted ist diese Einstellung auch auf Free verfügbar. Wie Sie sie einschalten, steht unter [Eintragseinstellungen](../workspace/index.md#items).
+Generator, Import und Export sind auf Free und auf Enterprise verfügbar. Dateien in einem ZIP werden gespeichert, wenn "Dateien in Einträgen zulassen" an ist. Auf self-hosted ist diese Einstellung auch auf Free verfügbar. Wie Sie sie einschalten, steht unter [Eintragseinstellungen](../workspace/index.md#items).
 
 <HashRedirect map={{"generator": "tools/generator", "password": "tools/generator#password", "passphrase": "tools/generator#passphrase", "username": "tools/generator#username", "import": "tools/import", "export": "tools/export"}} />
 

@@ -30,7 +30,7 @@ De cijfers hieronder komen uit de self-hosted-abonnementsmatrix. De persoonlijke
 | Monitoring | nee | ja |
 | Opslagplafond | nee | nee |
 
-De Enterprise-kaart in Boeking wijzigen vermeldt ook "Onbeperkte opslag". Self-hosted heeft op Free al geen opslagplafond. Gebruik de tabel hierboven voor wat elk abonnement bevat.
+De Enterprise-kaart in Boeking wijzigen vermeldt ook "Onbeperkte opslagruimte". Self-hosted heeft op Free al geen opslagplafond. Gebruik de tabel hierboven voor wat elk abonnement bevat.
 
 ## Wanneer de Enterprise-licentie eindigt {#when-the-enterprise-license-ends}
 

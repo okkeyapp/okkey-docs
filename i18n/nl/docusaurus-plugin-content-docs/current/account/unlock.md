@@ -60,7 +60,7 @@ De sleutel wordt dan één keer getoond: "Kopiëren" of "PDF downloaden", daarna
 ## Hoe te controleren
 
 1. Vergrendel de kluis door inactiviteit of open het vergrendelscherm. "Kluis is vergrendeld" laat u binnen met het hoofdwachtwoord.
-2. Zet in "Beveiliging" "Time-out bij inactiviteit" op "1 minutes" en wacht. De kluis vergrendelt vanzelf.
+2. Zet in "Beveiliging" "Time-out bij inactiviteit" op "1 minuten" en wacht. De kluis vergrendelt vanzelf.
 3. Stel in "Ontgrendelen" een 6-cijferige pincode in. Het volgende scherm "Kluis is vergrendeld" opent op de pincode. "Hoofdwachtwoord gebruiken" brengt het wachtwoordveld terug.
 4. Ontgrendel de kluis in de webapp. Herlaad de pagina (F5). "Kluis is vergrendeld" verschijnt. Ontgrendel met de pincode als een pincode is ingeschakeld.
 5. Open de kluis zonder een herstelsleutel te bewaren. "Herstelsleutel aanmaken" verschijnt. "Doorgaan" blijft niet beschikbaar tot de sleutel is gekopieerd of gedownload.

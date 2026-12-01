@@ -19,7 +19,7 @@ Profilfunktionen, die Befehle einschalten:
 | "Ins Archiv verschieben" | "Archivieren" / "Aus Archiv holen" |
 | Berechtigung zum Löschen | "Löschen" / "Wiederherstellen" |
 
-"Auswählen" ist immer im Zeilenmenü und schaltet den Auswahlmodus ein. Im Auswahlmodus haben Zeilen Kreise, oben steht ein Zähler "\{count\} Eintrag" / "\{count\} Einträge", plus "Aktionen" und "Auswahl aufheben". In der Massenaktion können Sie zu Favoriten hinzufügen, aus Favoriten entfernen, archivieren, aus dem Archiv holen, löschen und wiederherstellen - nur für Zeilen, bei denen das Profil es erlaubt.
+"Auswählen" ist immer im Zeilenmenü und schaltet den Auswahlmodus ein. Im Auswahlmodus haben Zeilen Kreise, oben steht ein Zähler "\{count\} Eintrag" / "\{count\} Einträge", plus "Aktionen" und "Auswahl abbrechen". In der Massenaktion können Sie zu Favoriten hinzufügen, aus Favoriten entfernen, archivieren, aus dem Archiv holen, löschen und wiederherstellen - nur für Zeilen, bei denen das Profil es erlaubt.
 
 ## Wann ein Befehl vorhanden ist
 

@@ -131,23 +131,7 @@ Pour l'accès depuis d'autres machines, placez le [proxy](./domain-tls.md) devan
 
 ## Assistant de première exécution
 
-Après l'installation, un assistant de configuration s'ouvre. À l'étape "Serveur", vous renseignez "URL publique de l'application" - elle est nécessaire pour la messagerie, les invitations et la licence (la même adresse que `PUBLIC_APP_URL`). Il n'y a pas d'inscription ouverte : les nouvelles personnes rejoignent uniquement sur invitation.
-
-## Première connexion sans messagerie
-
-Tant que la base de données n'a pas d'utilisateurs, le premier compte est créé sans message. Ouvrez l'adresse affichée par l'installateur.
-
-1. Sur "Bienvenue sur Okkey", saisissez un e-mail et choisissez "Se connecter".
-2. Ce premier compte n'a pas besoin de code. "S'inscrire avec Okkey" s'ouvre.
-3. Continuez avec [Première configuration](../getting-started/first-setup.md).
-
-Tant que la messagerie n'est pas configurée sur ce serveur, le code de confirmation est dans les journaux du worker. Exécutez :
-
-```bash
-docker compose logs worker
-```
-
-Ou connectez-vous avec votre mot de passe principal. La messagerie ne devient active qu'après un message de test réussi dans Paramètres, Messagerie. À quoi cela ressemble est sur [E-mail](./email.md).
+Après l'installation, ouvrez `/setup` ("Configuration initiale"). Le code de configuration à usage unique est affiché par l'installateur. À l'étape "Serveur", renseignez "URL publique de l’application" - elle est nécessaire pour la messagerie, les invitations et la licence (la même adresse que `PUBLIC_APP_URL`). Continuez avec [Première configuration](../getting-started/first-setup.md). Vous pouvez ignorer la messagerie dans l'assistant et la configurer plus tard sur [E-mail](./email.md).
 
 ## Comment vérifier
 

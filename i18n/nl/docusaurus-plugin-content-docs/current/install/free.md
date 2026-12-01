@@ -131,23 +131,7 @@ Voor toegang vanaf andere machines zet u de [proxy](./domain-tls.md) ervoor. De 
 
 ## Wizard bij de eerste start
 
-Na de installatie opent een installatiewizard. Op de stap "Server" vult u "Openbare app-URL" in - die is nodig voor e-mail, uitnodigingen en de licentie (hetzelfde adres als `PUBLIC_APP_URL`). Er is geen open registratie: nieuwe mensen treden alleen toe via uitnodiging.
-
-## Eerste aanmelding zonder e-mail
-
-Zolang de database geen gebruikers heeft, wordt het eerste account zonder bericht aangemaakt. Open het adres dat het installatieprogramma heeft geprint.
-
-1. Op "Welkom bij Okkey" voert u een e-mail in en kiest "Inloggen".
-2. Dat eerste account heeft geen code nodig. "Registreren bij Okkey" opent.
-3. Ga verder met [Eerste installatie](../getting-started/first-setup.md).
-
-Zolang e-mail op deze server niet is geconfigureerd, staat de bevestigingscode in de worker-logs. Voer uit:
-
-```bash
-docker compose logs worker
-```
-
-Of log in met uw hoofdwachtwoord. E-mail wordt pas actief na een geslaagd testbericht in Instellingen, E-mail. Hoe dat eruitziet, staat op [E-mail](./email.md).
+Na de installatie opent u `/setup` ("Eerste installatie"). De eenmalige setupcode wordt door het installatieprogramma getoond. Op de stap "Server" vult u "Openbare app-URL" in - die is nodig voor e-mail, uitnodigingen en de licentie (hetzelfde adres als `PUBLIC_APP_URL`). Ga verder met [Eerste installatie](../getting-started/first-setup.md). U kunt e-mail in de wizard overslaan en later instellen op [E-mail](./email.md).
 
 ## Zo controleert u
 

@@ -34,7 +34,7 @@ Tant que le coffre est verrouillé, le coffre ne peut pas être enregistré : "D
 
 Supprimer un coffre partagé demande "Supprimer le coffre ?". Le texte est : "Le coffre et tous les éléments qu'il contient seront supprimés. Cette action est irréversible." Bouton "Supprimer".
 
-## Paramètres des coffres {#vault-settings}
+## Paramètres du coffre {#vault-settings}
 
 Le coffre personnel et les coffres partagés sont configurés dans la même section "Coffres". Les champs du coffre personnel sont décrits ci-dessus, sous [Coffre personnel](#personal-vault-settings). Les champs des coffres partagés sont décrits sous [Coffres partagés](#shared-vault-settings).
 

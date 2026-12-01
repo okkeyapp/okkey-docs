@@ -34,7 +34,7 @@ Solange der Tresor gesperrt ist, kann der Tresor nicht gespeichert werden: "Ents
 
 Das Löschen eines geteilten Tresors fragt "Tresor löschen?". Der Text lautet: "Der Tresor und alle darin enthaltenen Einträge werden gelöscht. Dies kann nicht rückgängig gemacht werden." Schaltfläche "Löschen".
 
-## Tresoreinstellungen {#vault-settings}
+## Tresor-Einstellungen {#vault-settings}
 
 Der persönliche Tresor und geteilte Tresore werden im selben Abschnitt "Tresore" konfiguriert. Felder des persönlichen Tresors sind oben unter [Persönlicher Tresor](#personal-vault-settings) beschrieben. Felder geteilter Tresore sind unter [Geteilte Tresore](#shared-vault-settings) beschrieben.
 

@@ -67,6 +67,10 @@ cd ~/okkey
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d --force-recreate api worker
 ```
 
+## Der Setup-Code ist gesperrt
+
+Nach 10 falschen Versuchen ist der einmalige Code auf `/setup` gesperrt. Starten Sie den API-Dienst neu, um ihn zu entsperren. Bei einer normalen Installation funktioniert derselbe Installer-Code nach dem Neustart wieder: Sein Hash bleibt in der Datei `.env` gespeichert. Ein neuer Code erscheint in den API-Logs nur, wenn dieser Hash in `.env` fehlt. Siehe [Erste Einrichtung](../getting-started/first-setup.md).
+
 ## Der Anmeldecode ist nicht im Posteingang
 
 Solange E-Mail auf diesem Server nicht konfiguriert ist, steht der Bestätigungscode in den Worker-Logs. Führen Sie `docker compose logs worker` aus. Oder melden Sie sich mit Ihrem Master-Passwort an. Wie Sie SMTP einschalten, steht unter [E-Mail](./email.md).

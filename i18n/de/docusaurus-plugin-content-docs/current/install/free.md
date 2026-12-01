@@ -131,23 +131,7 @@ Für Zugriff von anderen Maschinen stellen Sie den [Proxy](./domain-tls.md) davo
 
 ## Assistent beim ersten Start
 
-Nach der Installation öffnet sich ein Einrichtungsassistent. Im Schritt "Server" füllen Sie "Öffentliche App-URL" aus - sie wird für E-Mail, Einladungen und die Lizenz benötigt (dieselbe Adresse wie `PUBLIC_APP_URL`). Es gibt keine offene Registrierung: neue Personen treten nur per Einladung bei.
-
-## Erste Anmeldung ohne E-Mail
-
-Solange die Datenbank keine Benutzer hat, wird das erste Konto ohne Nachricht erstellt. Öffnen Sie die Adresse, die der Installer ausgegeben hat.
-
-1. Auf "Willkommen bei Okkey" geben Sie eine E-Mail ein und wählen "Anmelden".
-2. Dieses erste Konto braucht keinen Code. "Bei Okkey registrieren" öffnet sich.
-3. Weiter mit [Erste Einrichtung](../getting-started/first-setup.md).
-
-Solange E-Mail auf diesem Server nicht konfiguriert ist, steht der Bestätigungscode in den Worker-Logs. Führen Sie aus:
-
-```bash
-docker compose logs worker
-```
-
-Oder melden Sie sich mit Ihrem Master-Passwort an. E-Mail wird erst nach einer erfolgreichen Testnachricht in Einstellungen, E-Mail aktiv. Wie das aussieht, steht unter [E-Mail](./email.md).
+Nach der Installation öffnen Sie `/setup` ("Ersteinrichtung"). Den einmaligen Setup-Code gibt der Installer aus. Im Schritt "Server" füllen Sie "Öffentliche App-URL" aus - sie wird für E-Mail, Einladungen und die Lizenz benötigt (dieselbe Adresse wie `PUBLIC_APP_URL`). Weiter mit [Erste Einrichtung](../getting-started/first-setup.md). Sie können E-Mail im Assistenten überspringen und später unter [E-Mail](./email.md) einrichten.
 
 ## So prüfen Sie
 

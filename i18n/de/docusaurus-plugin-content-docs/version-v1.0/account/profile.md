@@ -37,7 +37,7 @@ Design und Akzent für diesen Browser stellen Sie in der [Gerätepersonalisierun
 
 Das Master-Passwort öffnet den Tresor. Der Server speichert es nicht. Die Seite zeigt "Letzte Änderung des Master-Passworts" und die Schaltfläche "Master-Passwort ändern".
 
-"Master-Passwort ändern" fragt nach "Aktuelles Master-Passwort", "Neues Master-Passwort" und "Neues Master-Passwort bestätigen". Die Schaltfläche ist "Ändern". Das neue Passwort hat mindestens 12 Zeichen. Sonst: "Das Master-Passwort muss mindestens 12 Zeichen lang sein". Ein falsches aktuelles Passwort: "Das aktuelle Master-Passwort ist falsch". Eine Abweichung: "Neue Passwörter stimmen nicht überein".
+"Master-Passwort ändern" fragt nach "Aktuelles Master-Passwort", "Neues Master-Passwort" und "Neues Master-Passwort bestätigen". Die Schaltfläche ist "Ändern". Das neue Passwort hat mindestens 12 Zeichen. Sonst: "Das Master-Passwort muss mindestens 12 Zeichen lang sein". Ein falsches aktuelles Passwort: "Das aktuelle Master-Passwort ist falsch". Eine Abweichung: "Die neuen Passwörter stimmen nicht überein".
 
 "Master-Passwort erforderlich" markiert Zonen, in denen der Zugriff erneut bestätigt werden muss. Bis die Zone bestätigt ist, lautet der Bildschirm "Zugriff bestätigen".
 

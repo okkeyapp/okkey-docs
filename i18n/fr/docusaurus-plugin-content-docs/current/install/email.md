@@ -8,9 +8,13 @@ plans: [free, enterprise]
 
 La messagerie sert aux codes de connexion, aux invitations par e-mail et à la demande de forfait. Les liens d'invitation n'ont pas besoin de messagerie. Cette page concerne Free et Enterprise sur votre machine.
 
-Le premier compte sur une base vide n'a pas besoin de message. Voir [Première configuration](../getting-started/first-setup.md).
+Dans l'assistant de configuration, vous pouvez ignorer l'étape "Messagerie". Voir [Première configuration](../getting-started/first-setup.md).
 
 La messagerie n'est active qu'après la réussite d'un message de test. Jusque-là, les codes de connexion ne sont pas envoyés par e-mail.
+
+## Modèles dans l'assistant
+
+Les modèles SMTP n'existent que dans l'étape "Messagerie" de l'assistant : "SMTP personnalisé", Gmail, Outlook / Microsoft 365, Amazon SES, Mailgun, SendGrid, Postmark. Les modèles utilisent le port 587 et STARTTLS. Pour SendGrid, le champ "Nom d'utilisateur" est prérempli avec `apikey`. Dans "Paramètres", "Messagerie", il n'y a pas de modèles : vous saisissez les champs à la main.
 
 ## Tant que la messagerie n'est pas active
 
@@ -41,7 +45,7 @@ Au-dessus des champs se trouve le statut. Messagerie active : "La messagerie est
 | Champ | Libellé |
 | --- | --- |
 | "Hôte SMTP" | "Nom d'hôte ou IP du serveur SMTP utilisé pour envoyer les e-mails." |
-| "Port" | "Port SMTP (1–65535). Les valeurs courantes sont 587 ou 465." Une valeur qui n'est pas un entier dans cette plage : "Le port doit être un entier de 1 à 65535". |
+| "Port" | "Port SMTP (1-65535). Les valeurs courantes sont 587 ou 465." Une valeur qui n'est pas un entier dans cette plage : "Le port doit être un entier de 1 à 65535". |
 | "Chiffrement" | "Aucun", "STARTTLS" ou "TLS". La légende est "Comment la connexion au serveur SMTP est chiffrée." |
 | "Nom d'utilisateur" | "Nom d'utilisateur d'authentification SMTP, si le serveur en exige un." |
 | "Mot de passe" | "Mot de passe SMTP pour s'authentifier auprès du serveur de messagerie." Si un mot de passe est déjà enregistré, le champ est remplacé par le bouton "Changer le mot de passe" et l'icône "Effacer le mot de passe enregistré". Un nouveau mot de passe utilise "Saisir un nouveau mot de passe". |
@@ -50,7 +54,7 @@ Au-dessus des champs se trouve le statut. Messagerie active : "La messagerie est
 
 Il n'y a pas de bouton "Enregistrer" séparé. "Envoyer un e-mail de test" vérifie le serveur et enregistre les champs. Pendant l'envoi, le libellé compte à rebours : "Envoi… \{seconds\}", à partir de 30. Succès : le toast "E-mail de test envoyé ; la messagerie est active". Le message part vers l'e-mail de la personne qui a cliqué. L'objet est "Okkey SMTP test". Le statut devient actif.
 
-Si le message ne part pas, l'alerte est "Échec du test". Le texte est : "Le message n'a pas été envoyé. Vous pouvez enregistrer les paramètres sans activer la messagerie — les codes de connexion par e-mail restent désactivés jusqu'à ce qu'un test réussisse." "Enregistrer quand même" apparaît à côté. Le toast est "Paramètres de messagerie du serveur enregistrés". La messagerie reste inactive. Un enregistrement échoué indique "Impossible d'enregistrer les paramètres de messagerie du serveur". Un envoi échoué indique "Impossible d'envoyer l'e-mail de test". Pas de réponse en 30 secondes : "Impossible de se connecter à SMTP dans les 30 secondes. Vérifiez l'hôte, le port et le chiffrement."
+Si le message ne part pas, l'alerte est "Échec du test". Le texte est : "Le message n'a pas été envoyé. Vous pouvez enregistrer les paramètres sans activer la messagerie - les codes de connexion par e-mail restent désactivés jusqu'à ce qu'un test réussisse." "Enregistrer quand même" apparaît à côté. Le toast est "Paramètres de messagerie du serveur enregistrés". La messagerie reste inactive. Un enregistrement échoué indique "Impossible d'enregistrer les paramètres de messagerie du serveur". Un envoi échoué indique "Impossible d'envoyer l'e-mail de test". Pas de réponse en 30 secondes : "Impossible de se connecter à SMTP dans les 30 secondes. Vérifiez l'hôte, le port et le chiffrement."
 
 Le test nécessite un hôte et une adresse d'expéditeur. Le mot de passe dans la base est scellé avec `SESSION_SECRET`. La réponse du serveur ne renvoie pas le mot de passe lui-même.
 

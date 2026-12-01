@@ -67,6 +67,10 @@ cd ~/okkey
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d --force-recreate api worker
 ```
 
+## De setupcode is geblokkeerd
+
+Na 10 foute pogingen is de eenmalige code op `/setup` geblokkeerd. Start de API-service opnieuw om hem te deblokkeren. Bij een normale installatie werkt dezelfde installatiecode na de herstart weer: de hash ervan blijft bewaard in het bestand `.env`. Een nieuwe code verschijnt alleen in de API-logboeken als die hash ontbreekt in `.env`. Zie [Eerste installatie](../getting-started/first-setup.md).
+
 ## De inlogcode zit niet in de mailbox
 
 Zolang e-mail op deze server niet is geconfigureerd, staat de bevestigingscode in de worker-logs. Voer `docker compose logs worker` uit. Of log in met uw hoofdwachtwoord. Hoe u SMTP aanzet, staat op [E-mail](./email.md).

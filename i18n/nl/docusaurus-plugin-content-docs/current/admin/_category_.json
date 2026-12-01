@@ -1,0 +1,8 @@
+{
+  "label": "Beheer",
+  "position": 3.5,
+  "link": {
+    "type": "doc",
+    "id": "admin/index"
+  }
+}

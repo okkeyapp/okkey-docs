@@ -121,4 +121,4 @@ Missing frontmatter, a non-array, or a value other than `free` / `enterprise` sh
 
 ## Where the facts come from
 
-Feature names follow the product UI in Russian and English. The site URL is `https://docs.okkey.io` (`url` in `docusaurus.config.ts`, `static/CNAME`). If the docs move to another domain, change both.
+Feature names follow the product UI in each locale (ru, en, de, fr, nl). The site URL is `https://docs.okkey.io` (`url` in `docusaurus.config.ts`, `static/CNAME`). If the docs move to another domain, change both.

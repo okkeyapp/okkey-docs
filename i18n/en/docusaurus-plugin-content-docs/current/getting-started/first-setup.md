@@ -6,24 +6,33 @@ plans: [free, enterprise]
 
 # First-time setup
 
-Until Okkey has users, the first account is created without an email. Mail is not required for this step.
+On self-hosted, until setup is finished, open `/setup`. The screen title is "First-run setup".
 
-Once an account exists and mail is active, sign-in with the same address uses a one-time code. Until mail has passed a test message, the master password opens after the email address. The confirmation code is in the worker logs. See [Email](../install/email.md).
+The one-time setup code is printed by the installer. If you do not have it, check the API logs. Enter the code in one line in the "Setup code" field and choose "Continue".
 
-## Screens
+After 10 wrong attempts the code is blocked. Restart the API service to unblock it. If you still do not have the code after the restart, check the API logs again.
 
-1. "Welcome to Okkey". Field "Email", button "Sign in".
-2. If users already exist and mail is active: "Confirmation code", 6 digits. If mail is inactive: the master password and the button "Sign in". The confirmation code is in the worker logs.
-3. "Sign up for Okkey". Fields: "First name", "Last name", "Master password", "Repeat master password". The password is at least 12 characters, and the two passwords must match. Button "Sign up".
-4. "Save your recovery key". You can "Copy" the key or "Download PDF".
-5. "Vault is locked". Field "Master password", button "Unlock". The vault opens after unlock.
+## Wizard steps
+
+1. "Mail". Choose a provider template or enter SMTP by hand. "Send test email" checks the server and activates mail. You can skip mail with "Skip for now". Later: "Settings", "Mail". See [Email](../install/email.md).
+2. "Server". Field "Public app URL" - the public base URL used in email links. The same address is needed for invitations and the license.
+3. "Workspace". Workspace name, optional logo or color, "Owner email", "First name", "Last name (optional)". Optionally "Invite members (optional)" - addresses are entered as tags. Button "Continue".
+4. "Master password". Fields "Master password" and "Repeat master password". The password is at least 12 characters, and the two passwords must match. Button "Register".
+5. "Recovery key". You can "Copy" the key or "Download PDF". Then "Finish setup".
 
 :::warning
-Save the recovery key before "Next". After that the screen will not show it again, and the server cannot restore the key.
+Save the recovery key before "Finish setup". After that the screen will not show it again, and the server cannot restore the key.
 :::
 
-Registration creates a workspace named "Personal" and a "Personal vault". A second workspace cannot be created. This install's plan is Free. An Okkey employee sets up Enterprise. See [Plans](../plans.md).
+If device registration fails, the screen shows an error and the button "Try again". Answers from earlier wizard steps stay available while the tab stays open.
+
+After "Finish setup", "Vault is locked" opens. Field "Master password", button "Unlock". The items list does not open on its own - unlock the vault first.
+
+This step creates a workspace with the name you chose and a "Personal vault". A second workspace cannot be created. This install's plan is Free. An Okkey employee sets up Enterprise. See [Plans](../plans.md). New people join only by invitation.
+
 Signing in again on this device opens the same "Vault is locked" screen. The account menu has "My settings", "Device settings", and "Log out". Language switches in the header. "Change server" is in the extension.
+
+Once an account exists and mail is active, sign-in with the same address uses a one-time code. Until mail has passed a test message, the master password opens after the email address. The confirmation code is in the worker logs. See [Email](../install/email.md).
 
 ## Tips
 

@@ -8,9 +8,13 @@ plans: [free, enterprise]
 
 Mail is used for sign-in codes, invitations by email, and the plan request. Invite links do not need mail. This page is for Free and for Enterprise on your machine.
 
-The first account on an empty database does not need a message. See [first-time setup](../getting-started/first-setup.md).
+In the first-run wizard you can skip the "Mail" step. See [first-time setup](../getting-started/first-setup.md).
 
 Mail is active only after a test message succeeds. Until then, sign-in codes are not sent by email.
+
+## Presets in the wizard
+
+SMTP presets exist only in the wizard "Mail" step: "Custom SMTP", Gmail, Outlook / Microsoft 365, Amazon SES, Mailgun, SendGrid, Postmark. The presets use port 587 and STARTTLS. For SendGrid the "Username" field is prefilled with `apikey`. In "Settings", "Mail" there are no presets - you enter the fields by hand.
 
 ## Until mail is active
 

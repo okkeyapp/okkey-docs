@@ -10,7 +10,7 @@ On self-hosted, until setup is finished, open `/setup`. The screen title is "Fir
 
 The one-time setup code is printed by the installer. If you do not have it, check the API logs. Enter the code in one line in the "Setup code" field and choose "Continue".
 
-After 10 wrong attempts the code is blocked. Restart the API service to unblock it. If you still do not have the code after the restart, check the API logs again.
+After 10 wrong attempts the code is blocked. Restart the API service to unblock it. On a normal install the same installer code works again after the restart: its hash is kept in the `.env` file. A new code appears in the API logs only if that hash is missing from `.env`.
 
 ## Wizard steps
 

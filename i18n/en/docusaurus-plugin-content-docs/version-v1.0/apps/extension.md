@@ -31,6 +31,14 @@ The menu has the workspace switch, vaults, folders, and sign-out. The "Folder se
 
 "Archive" and "Delete" run inside the extension. After archive the extension shows "Moved to archive". After delete it shows "Deleted".
 
+## No server connection {#offline}
+
+If after unlock there is no connection to the server and saved data is available, the extension shows the banner "No connection to the server. Showing saved data." "Create item" and other actions that need the server are disabled. The hint is "A server connection is required for this action." Vault icons match the online view.
+
+If there is no saved data, the header is "Offline", and the text is "No connection to the server".
+
+When the server is back, the banner goes away and the actions work again without unlocking again. Master password unlock still needs a server connection. If the session is no longer valid, the extension asks you to sign in again.
+
 ## Device settings
 
 "Device settings" in the extension menu. The settings apply in this browser. The sections match the web app: "Personalization", "Security", "Unlock". The values match the [devices page](../account/devices.md).

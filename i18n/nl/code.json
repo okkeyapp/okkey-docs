@@ -183,7 +183,7 @@
     "description": "The ARIA label for the main navigation"
   },
   "theme.NotFound.p1": {
-    "message": "We kunnen niet vinden waar je naar op zoek bent.",
+    "message": "We kunnen niet vinden waar u naar op zoek bent.",
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {

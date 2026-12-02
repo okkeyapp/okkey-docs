@@ -283,7 +283,7 @@ curl -fsS http://127.0.0.1:4000/health
 | `password authentication failed for user "okkey"` | `POSTGRES_PASSWORD` gehört nicht zu diesem Volume. Stellen Sie `.env` aus dem Backup wieder her. |
 | Der Installer sagt, der Tag in `.env` sei unverändert geblieben | Das passiert, wenn `.env` bereits existiert. Bearbeiten Sie den Tag in der Datei selbst. |
 | `OKKEY_RESET_VOLUMES=1` ist in `.env` gesetzt | Entfernen Sie es vor `up`. Sonst werden Datenbank, Redis und MinIO gelöscht. |
-| Online-Zeilen im Fenster sind leer bei `OKKEY_UPDATE_ISOLATED=true` | Das ist erwartet. Die Zeilen mit Version und kurzer SHA bleiben. Aktualisieren Sie über ein Core-[Offline-Paket](#isolated-mode) oder Compose. |
+| Keine Schaltflächen "Aktualisieren" und "Ignorieren" bei `OKKEY_UPDATE_ISOLATED=true` | Die Zeilen mit Version und kurzer SHA bleiben. Aktualisieren Sie über ein Core-[Offline-Paket](#isolated-mode) oder Compose. |
 
 ## Nächste Schritte
 

@@ -283,7 +283,7 @@ curl -fsS http://127.0.0.1:4000/health
 | `password authentication failed for user "okkey"` | `POSTGRES_PASSWORD` hoort niet bij dit volume. Zet `.env` terug uit de back-up. |
 | De installer zegt dat de tag in `.env` is gelaten zoals die was | Dat gebeurt wanneer `.env` al bestaat. Bewerk de tag in het bestand zelf. |
 | `OKKEY_RESET_VOLUMES=1` staat in `.env` | Verwijder die vóór `up`. Anders worden database, Redis en MinIO gewist. |
-| Online rijen in het venster zijn leeg met `OKKEY_UPDATE_ISOLATED=true` | Dat is verwacht. De rijen met versie en korte SHA blijven. Werk bij via een core-[offlinepakket](#isolated-mode) of Compose. |
+| Geen knoppen "Bijwerken" en "Negeren" met `OKKEY_UPDATE_ISOLATED=true` | De rijen met versie en korte SHA blijven. Werk bij via een core-[offlinepakket](#isolated-mode) of Compose. |
 
 ## Volgende stappen
 

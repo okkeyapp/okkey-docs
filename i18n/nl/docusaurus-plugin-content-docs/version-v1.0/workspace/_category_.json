@@ -1,0 +1,8 @@
+{
+  "label": "Werkruimte",
+  "position": 5,
+  "link": {
+    "type": "doc",
+    "id": "workspace/index"
+  }
+}

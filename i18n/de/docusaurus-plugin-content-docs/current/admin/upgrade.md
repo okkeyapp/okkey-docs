@@ -1,0 +1,283 @@
+---
+title: Upgrade
+sidebar_position: 3
+plans: [free, enterprise]
+---
+
+# Upgrade
+
+Ein Upgrade ist auf Free und auf Enterprise gleich. Für Okkey (Core) können Sie das Fenster Systemupdate, ein Offline-Paket oder eine manuelle Änderung des Image-Tags in Docker Compose nutzen. Für das Enterprise-Modul in diesem Release ist der Hauptweg Compose, wie unten beschrieben.
+
+Behalten Sie `~/okkey/.env` und die Docker-Volumes. Ein erneuter Lauf des Installers ändert `OKKEY_IMAGE_TAG` in einer bestehenden `.env` nicht. Bearbeiten Sie den Tag selbst.
+
+Die Befehle unten gehen vom Verzeichnis `~/okkey` und vom Projekt `okkey` aus. Für ein anderes Installationsverzeichnis wechseln Sie mit `cd` dorthin (gespeichert in `.env` als `OKKEY_HOST_INSTALL_DIR`) und übergeben dessen Namen in Kleinbuchstaben an `-p` (gespeichert in `.env` als `OKKEY_COMPOSE_PROJECT`).
+
+## Update-Feeds {#update-feeds}
+
+**Okkey (Core).** Der Feed wird in den GitHub Releases des öffentlichen Repositories [okkeyapp/okkey](https://github.com/okkeyapp/okkey/releases) veröffentlicht. Ein öffentliches Release enthält `feed.json` und das Paket `okkey-<version>.okpkg`. Standardmäßig liest das Fenster `https://github.com/okkeyapp/okkey/releases/latest/download/feed.json`. Ein leeres `OKKEY_UPDATE_CORE_FEED_URL` bedeutet diesen Feed. Der vorherige Name derselben Einstellung ist `OKKEY_UPDATE_FEED_URL`.
+
+**Enterprise.** Aktualisieren Sie Enterprise mit [Compose](#steps) oder mit einem Offline-Paket, das Enterprise-Kunden mit dem Enterprise-Release ausgestellt wird.
+
+Im Fenster Systemupdate heißt die Zeile "Okkey". Eine Zeile "Enterprise" erscheint, wenn das Modul installiert ist. Der vollständige Bildschirm steht unter [Das Fenster in der App](#the-window-in-the-app).
+
+## Schritte mit Docker Compose {#steps}
+
+### Okkey (Core)
+
+1. Sichern Sie die Datenbank, das MinIO-Volume und `.env`. Siehe [Backup und Wiederherstellung](./backup-restore.md).
+2. Setzen Sie in `~/okkey/.env` `OKKEY_IMAGE_TAG` auf `<tag>`.
+3. Aktualisieren Sie die Compose-Datei vom Git-Tag `v<tag>` und ziehen Sie danach.
+
+```bash
+cd ~/okkey
+curl -fsSL -o docker-compose.prod.yml \
+  "https://raw.githubusercontent.com/okkeyapp/okkey/v<tag>/deploy/docker/docker-compose.prod.yml"
+docker compose -p okkey -f docker-compose.prod.yml --env-file .env pull
+```
+
+Prüfen Sie `api`, `worker` und `web` mit dem cosign-Befehl unter [Versionen und Releases](#versions-and-releases). Starten Sie dann:
+
+```bash
+docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
+```
+
+Öffnen Sie auf diesem Rechner `http://127.0.0.1:4000/health`.
+
+`OKKEY_RESET_VOLUMES=1` löscht Postgres-, Redis- und MinIO-Daten. Setzen Sie es während eines Upgrades nicht.
+
+Für das Release, auf das diese Installationsseite gepinnt ist, ist `<tag>` `1.0.0-beta.3` und der Git-Tag `v1.0.0-beta.3`.
+
+### Enterprise
+
+In diesem Release ist der Hauptweg für das Enterprise-Upgrade Docker Compose.
+
+Die öffentliche `docker-compose.prod.yml` aus okkey behält dieselben Dienste `api`, `web`, `worker` und `update-agent`. Das Enterprise-Modul ersetzt die Images von `api`, `web` und `worker` über `OKKEY_API_IMAGE`, `OKKEY_WEB_IMAGE` und `OKKEY_WORKER_IMAGE`. Der Dienst `update-agent` nimmt sein Image ebenfalls aus `OKKEY_API_IMAGE`. Der Tag kommt aus `OKKEY_ENTERPRISE_IMAGE_TAG` oder aus `OKKEY_IMAGE_TAG`, wenn das leer ist. Die Namen `enterprise-api`, `enterprise-web` und `enterprise-worker` erscheinen nur als Schlüssel in einem Enterprise-Offline-Paket; es gibt keine separaten Compose-Dienste mit diesen Namen. Der Dienst `update-agent` arbeitet mit dem Okkey-Installationsverzeichnis auf dem Host (`OKKEY_HOST_INSTALL_DIR` in `.env`, Standard `~/okkey`), wo die Compose-Datei und `.env` liegen. Dieses Verzeichnis ist in den Agent gemountet: behalten Sie dort `.env` mit den vertrauenswürdigen Prüfschlüsseln sowie die cosign-Materialien in `cosign-offline` für eine isolierte Installation.
+
+Wenn das Modul bereits installiert ist:
+
+1. Erstellen Sie ein [Backup](./backup-restore.md).
+2. Setzen Sie in `.env` den neuen `OKKEY_ENTERPRISE_IMAGE_TAG` und bei Bedarf die Image-Namen, die der Okkey-Mitarbeiter hinterlassen hat, der den Tarif freigeschaltet hat (`OKKEY_API_IMAGE`, `OKKEY_WEB_IMAGE`, `OKKEY_WORKER_IMAGE`).
+3. Aktualisieren Sie die Compose-Datei vom Git-Tag `v<tag>`, ziehen Sie die Images, prüfen Sie die cosign-Signatur und starten Sie den Stack neu:
+
+```bash
+cd ~/okkey
+curl -fsSL -o docker-compose.prod.yml \
+  "https://raw.githubusercontent.com/okkeyapp/okkey/v<tag>/deploy/docker/docker-compose.prod.yml"
+docker compose -p okkey -f docker-compose.prod.yml --env-file .env pull
+```
+
+Prüfen Sie die Enterprise-Images mit cosign anhand des Befehls unter [Versionen und Releases](#versions-and-releases). Starten Sie dann:
+
+```bash
+docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
+```
+
+Ein Enterprise-Paket oder -Image braucht ein ausreichend neues Okkey. Aktualisieren Sie zuerst den Core, wenn die Installation das verlangt.
+
+## Proxy nginx {#proxy-nginx}
+
+Ab 1.0.0-beta.4 nutzt das Proxy-Image nginx 1.30.8. Das behebt CVE-2026-123007 und CVE-2026-123633 (HTTP/2, Remote Code Execution). Das Ziehen der Core-Images (`api`, `web`, `worker`) mit `docker compose pull` aktualisiert den Proxy nicht: Das Proxy-Image wird auf Ihrer Maschine gebaut.
+
+Wenn Sie den Okkey-Proxy betreiben, aktualisieren Sie auf 1.0.0-beta.4: kopieren Sie das Verzeichnis `proxy` vom Git-Tag `v1.0.0-beta.4` und bauen Sie das Image neu. Behalten Sie die Zertifikatsdateien in `~/okkey/proxy/certs`.
+
+```bash
+rm -rf /tmp/okkey-src
+git clone --depth 1 --branch v1.0.0-beta.4 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
+cp -a /tmp/okkey-src/deploy/docker/proxy/. ~/okkey/proxy/
+```
+
+Dann aus dem Installationsverzeichnis:
+
+```bash
+cd ~/okkey
+docker compose -p okkey -f docker-compose.prod.yml -f proxy/docker-compose.proxy.yml \
+  --env-file .env up -d --build proxy
+```
+
+Wenn der Projektname nicht `okkey` ist, nutzen Sie den Verzeichnisnamen in Kleinbuchstaben. Wenn Sie Ihr eigenes nginx vor Okkey mit aktiviertem HTTP/2 betreiben, aktualisieren Sie es auf nginx 1.30.7+ oder 1.31.9+. Offizielle nginx-Hinweise: [nginx.org/en/security_advisories.html](https://nginx.org/en/security_advisories.html).
+
+## Was die API beim Start tut
+
+Beim Start wenden API und Worker die SQL-Dateien in `services/api/migrations` der Reihe nach an und tragen jeden Dateinamen in `schema_migrations` ein. Die beiden Prozesse nehmen dieselbe Postgres-Advisory-Sperre, sodass ein gemeinsamer Start eine Datei nicht zweimal anwendet.
+
+Eine von v1.0.0-beta.1 erstellte Datenbank hat keine Tabelle `schema_migrations`. Dieses Release hat die Dateien `0001`-`0034` mit `psql` angewendet. Beim ersten Start mit dem Migrator erkennt die API dieses Schema, trägt `0001`-`0034` als bereits angewendet ein und führt nur die Dateien nach `0034` aus. Sie markiert nicht jede Datei als angewendet. Eine Datenbank, die zu keinem bekannten Checkpoint passt, wird abgelehnt. Der Prozess überspringt das SQL nicht.
+
+Dieser Startpfad hat keine Skripte, die eine bereits eingetragene Migration rückgängig machen. Erstellen Sie vor dem Upgrade ein [Backup](./backup-restore.md). Die Rückkehr zu den alten Daten steht unter [Rollback](./rollback.md).
+
+## Das Fenster in der App {#the-window-in-the-app}
+
+Das Fenster gibt es nur auf self-hosted, auf Free und auf Enterprise. Jeder Angemeldete kann es öffnen. Unten in der Seitenleiste steht die Version, zum Beispiel `v1.0.0-beta.3`. Wenn der Server den Commit kennt, aus dem der Core gebaut wurde, folgen die ersten 8 Zeichen seiner SHA in Klammern: `v1.0.0-beta.3 (2bf668f3)`. Die volle SHA steht nur im Attribut `data-commit-sha`. Wenn die Version eine reine Commit-SHA ist, zeigt die Seitenleiste `v0.0.0-dev` gefolgt von der kurzen SHA in Klammern, zum Beispiel `v0.0.0-dev (2bf668f3)`. Die Adresse ist `?popup=systemUpdate`.
+
+Solange der Feed eine neuere Version hat als die in diesem Fenster bereits geöffnete, ändert sich das Versions-Icon. Ein Screenreader hört auch "Update verfügbar". In der eingeklappten Seitenleiste bleibt das Icon, und der Versionstext ist ausgeblendet. Das Öffnen des Fensters löscht diesen Zustand für die angezeigten Versionen.
+
+Der Titel lautet "Systemupdate". Der Text lautet: "Prüfen Sie Online-Feed-Updates oder laden Sie ein Offline-Paket hoch, das nach erfolgreicher Prüfung angewendet wird." "Schließen" kann während eines laufenden Updates nicht verwendet werden.
+
+Das Fenster ist in Online-Update und Offline-Paket-Upload geteilt. Nach erfolgreicher lokaler Prüfung beginnt ein Offline-Paket automatisch mit dem Anwenden. Die Okkey-Zeile und, wenn das Modul installiert ist, die Enterprise-Zeile zeigen die aktuelle Version und, wenn die Installation einen Commit meldet, eine kurze SHA in Klammern, zum Beispiel `1.0.0-beta.3 (6e6ee86)`.
+
+Für Okkey deckt das Fenster in diesem Release den Core-Online-Feed und ein Core-Offline-Paket ab. Für Enterprise ist der Haupt-Upgrade-Weg [Compose](#steps).
+
+Der Update-Agent arbeitet mit dem Okkey-Installationsverzeichnis auf dem Host - dem Verzeichnis mit `docker-compose.prod.yml` und `.env` (Standard `~/okkey`; `.env` speichert den Host-Pfad in `OKKEY_HOST_INSTALL_DIR` und den Projektnamen in `OKKEY_COMPOSE_PROJECT`). Dieses Verzeichnis ist in den Dienst `update-agent` gemountet; behalten Sie dort `.env` mit den vertrauenswürdigen Prüfschlüsseln sowie die cosign-Materialien in `cosign-offline` für eine isolierte Installation. Offline-Pakete (`.okpkg`, `.okbundle`) werden über das Fenster "Systemupdate" von einem beliebigen Pfad hochgeladen.
+
+### Online-Update
+
+Der Block heißt "Online-Update".
+
+Wenn Netzwerkprüfungen aus sind (`OKKEY_UPDATE_ISOLATED=true`), werden die Zeilen ersetzt durch: "Online-Updates sind vom Serveradministrator deaktiviert. Nutzen Sie unten ein Offline-Paket." Details stehen unter [Isolierter Modus](#isolated-mode).
+
+Sonst zeigt das Fenster eine Zeile "Okkey". Eine Zeile "Enterprise" ist vorhanden, wenn das Enterprise-Modul installiert ist: Sie zeigt die aktuelle Version und eine kurze SHA, wenn die Installation eine meldet.
+
+Für Okkey sagt eine Zeile "Aktuelle Version {'{version}'}". Wenn die API den Commit kennt, wird eine kurze SHA an die Version angehängt. Wenn der Core-Feed etwas Neueres hat, sagt sie auch "Neue Version {'{version}'}", eine kurze Release-Zusammenfassung und einen Link "Versionshinweise", wenn das Release eine `http`- oder `https`-Adresse hat. Wenn nichts neuer ist: "Aktuell". Wenn der Core-Feed nicht gelesen werden konnte: "Okkey konnte nicht geprüft werden."
+
+Eine leere Liste mit konfiguriertem Core-Feed sagt: "Diese Instanz ist aktuell." Ohne Feed: "Kein Feed konfiguriert. Sie können unten weiterhin ein Offline-Paket hochladen." Ein nicht lesbarer Feed sagt: "Der Update-Feed konnte nicht gelesen werden. Nichts wurde angewendet."
+
+Wie der Core-Feed gesetzt wird, steht unter [Update-Feeds](#update-feeds).
+
+Nur ein Arbeitsbereichseigentümer kann ein Core-Feed-Update anwenden. Alle anderen sehen: "Nur ein Arbeitsbereichseigentümer kann ein Update anwenden." Sie haben keine Schaltflächen "Aktualisieren".
+
+Wenn der Core-Feed etwas zu installieren hat, sieht der Eigentümer rechts "Ignorieren" und "Aktualisieren". Die Okkey-Zeile hat ihre eigene Schaltfläche "Okkey aktualisieren".
+
+"Ignorieren" blendet diese Versionen aus, bis der Feed eine neuere anbietet. Für den Eigentümer gilt das Ausblenden für die Installation. Für alle anderen bleibt es in diesem Browser.
+
+Während das Paket heruntergeladen wird: "Paket wird heruntergeladen…". Dann "Paketsignatur wird geprüft…" und "Update wird angewendet…". Das Ergebnis:
+
+- Nur Okkey: "Update angewendet. Okkey startet neu auf {'{version}'}."
+- Nur Enterprise: "Update angewendet. Enterprise {'{version}'} installiert."
+- Beides: "Okkey {'{core}'} und Enterprise {'{enterprise}'} wurden angewendet."
+- Teilpaket (Okkey angewendet, Enterprise nicht): "Okkey {'{core}'} wurde angewendet. Enterprise blieb auf der vorherigen Version. Wiederholen Sie das Enterprise-Update." Darunter: "Okkey wurde angewendet. Enterprise wurde nicht angewendet und zurückgerollt." Die Schaltfläche ist "Enterprise-Update wiederholen".
+- Ein vollständiger Fehler: "Update fehlgeschlagen. Diese Instanz läuft weiterhin auf der vorherigen Version."
+
+Unter einer Fehlermeldung derselbe Satz oder ein spezifischerer:
+
+| Was Sie sehen | Was es bedeutet |
+| --- | --- |
+| "Das Paket hat keine Signatur und wurde nicht angewendet." | Das Paket hat keine Signatur. |
+| "Die Paketsignatur ist ungültig und wurde nicht angewendet." | Die Signatur hat nicht gepasst. |
+| "Die Signaturprüfung wurde unterbrochen, das Paket wurde nicht angewendet." | Die Prüfung hat aufgehört. |
+| "Kein vertrauenswürdiger öffentlicher Schlüssel konfiguriert, das Paket wurde nicht angewendet." | `.env` hat keinen Schlüssel, den das Fenster zum Prüfen des Pakets nutzt. Für Okkey ist das `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY`. Für Enterprise ist es `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY`. |
+| "Der Update-Agent ist nicht verfügbar. Nichts wurde angewendet." | Der Dienst, der das Paket installiert, hat nicht geantwortet. |
+| "Die Enterprise-Paketsignatur wurde geprüft, aber diese Installation kann das Enterprise-Modul nicht anwenden. Okkey wurde nicht geändert." | Es gibt auf dieser Instanz keinen Ort, um das Enterprise-Paket zu installieren. |
+| "Aktualisieren Sie zuerst den Core. Dieses Enterprise-Paket benötigt einen neueren Core, daher wurde nichts geändert." | Das Enterprise-Paket ist neuer als das installierte Okkey. |
+| "Okkey wurde angewendet. Enterprise wurde nicht angewendet und zurückgerollt." | Das kombinierte Archiv hat Okkey installiert, und Enterprise wurde zurückgerollt. |
+| "Die Enterprise-Lizenz ist abgelaufen." | Die Enterprise-Lizenz ist abgelaufen. |
+| "Das Offline-Paket ist größer als die erlaubte Größe." | Ein Paket, dessen Zip-Archiv größer als 1.000.000 Bytes ist. |
+| "Update fehlgeschlagen. Diese Instanz läuft weiterhin auf der vorherigen Version." | Das Anwenden wurde gestoppt. |
+
+Der Image-Tag-Weg oben ist der für Docker Compose beschriebene. Das Fenster ersetzt kein Datenbank-Backup, bevor Sie Versionen ändern.
+
+### Offline-Paket
+
+Der Block heißt "Offline-Paket". Der Text lautet: "Laden Sie ein signiertes Paket (.okpkg / .json mit payload+signature) oder ein kombiniertes Archiv (.okbundle, .zip) hoch. Nach erfolgreicher lokaler Prüfung wird das Paket automatisch angewendet." Die Schaltfläche ist "Offline-Paket hochladen". Mehrere Dateien können gewählt werden. Eine gewählte Datei hat "Datei entfernen".
+
+Nach erfolgreicher lokaler Prüfung beginnt das Paket automatisch mit dem Anwenden. Das gilt für eine signierte Datei (`.okpkg` / `.json`) und ein kombiniertes Archiv (`.okbundle`, `.zip`). Es gibt dafür keinen zweiten Klick auf "Aktualisieren". Ein Paket, dessen Zip-Archiv größer als 1.000.000 Bytes ist, sagt: "Das Offline-Paket ist größer als die erlaubte Größe." Eine unerkannte Datei sagt: "Die Datei ist kein Okkey-Offline-Paket." Eine erkannte Datei, aus der gerade nichts installiert werden kann, sagt: "Das Paket wurde erkannt, aber derzeit kann nichts daraus angewendet werden."
+
+Wer nicht Eigentümer ist, sieht beim Wählen einer Datei: "Nur ein Arbeitsbereichseigentümer kann ein Update anwenden." Die Upload-Schaltfläche ist für sie deaktiviert.
+
+Nehmen Sie das Core-Paket `okkey-<version>.okpkg` aus den [öffentlichen okkey Releases](https://github.com/okkeyapp/okkey/releases). Ein kombiniertes Archiv `.okbundle` ist kein Teil der öffentlichen okkey Releases: Es wird Enterprise-Kunden mit dem Enterprise-Release ausgestellt. Für Enterprise-Upgrades in diesem Release ist der Hauptweg [Compose](#steps).
+
+## Isolierter Modus {#isolated-mode}
+
+`OKKEY_UPDATE_ISOLATED=true` schaltet Online-Prüfungen aus, einschließlich des Standard-Core-Feeds. Updates laufen dann über ein Offline-Paket oder Compose.
+
+### Was heruntergeladen wird
+
+- Nur Okkey: von der [okkey-Releases-Seite](https://github.com/okkeyapp/okkey/releases) die Datei `okkey-<version>.okpkg` für den benötigten Tag. Dasselbe öffentliche Release hat auch `feed.json`. Es gibt kein kombiniertes `.okbundle` in den öffentlichen okkey Releases.
+- Okkey und Enterprise zusammen: Ein kombiniertes Archiv `.okbundle` wird Enterprise-Kunden mit dem Enterprise-Release ausgestellt. Daneben kann eine Prüfsummendatei `.sha256` liegen. Das Archiv enthält beide Pakete.
+
+Das Fenster akzeptiert auch ein kombiniertes Archiv als `.zip` mit denselben Paketen.
+
+### So prüfen Sie
+
+Wenn mit dem kombinierten Archiv eine `.sha256`-Datei ausgegeben wurde, prüfen Sie die Prüfsumme:
+
+```bash
+echo "$(cat okkey-offline-<version>.okbundle.sha256)  okkey-offline-<version>.okbundle" | sha256sum -c -
+```
+
+Oder vergleichen Sie den Hash der heruntergeladenen Datei mit der einzelnen Zeile in `.sha256`. Nach dem Upload prüft das Fenster die Paketsignatur erneut mit den vertrauenswürdigen Schlüsseln in `.env`. Für ein Core-Paket reicht `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY`. Für ein Enterprise-Paket und für ein kombiniertes Archiv `.okbundle` ist auch `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` erforderlich. Ohne den benötigten Schlüssel wird das Paket nicht angewendet.
+
+Im isolierten Modus werden Images nicht aus dem Netzwerk heruntergeladen. Die benötigten Images müssen bereits auf der Maschine sein, sonst stoppt das Anwenden.
+
+### So laden Sie hoch
+
+1. Öffnen Sie Systemupdate über die Version in der Seitenleiste.
+2. Klicken Sie unter Offline-Paket auf "Offline-Paket hochladen" und wählen Sie eine `.okbundle`-Paketdatei (sie enthält Core und Enterprise) oder eine separate `.okpkg`.
+3. Nach erfolgreicher lokaler Prüfung beginnt das Paket automatisch mit dem Anwenden. Es gibt keinen zweiten Klick auf "Aktualisieren".
+
+Nur ein Eigentümer des Arbeitsbereichs kann anwenden. Erstellen Sie zuerst ein [Backup](./backup-restore.md). Für Enterprise auf einer isolierten Installation nutzen Sie [Compose](#steps) und die mit dem Enterprise-Release ausgegebenen Pakete.
+
+## Versionen und Releases {#versions-and-releases}
+
+Okkey-Versionen folgen SemVer: `X.Y.Z`. Vorabversionen fügen ein Suffix hinzu, zum Beispiel `1.0.0-beta.3` oder `1.0.0-rc.1`.
+
+| Was veröffentlicht wird | Image-Tags |
+| --- | --- |
+| Git-Tag `vX.Y.Z` ohne Suffix | `:X.Y.Z`, `:X.Y` und `:X` |
+| Ein Pre-Release-Git-Tag, zum Beispiel `v1.0.0-beta.3` | nur `:1.0.0-beta.3` |
+
+Eine Installation pinnt sowohl den Git-Ref als auch den Image-Tag. Für die Befehle auf den Installationsseiten ist dieser Pin `OKKEY_REF=v1.0.0-beta.3` und `OKKEY_IMAGE_TAG=1.0.0-beta.3`. Installationen nutzen nicht den floating Tag `latest`.
+
+Okkey-Images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` und `ghcr.io/okkeyapp/worker`. Sie können sie ohne Anmeldung an der Registry ziehen.
+
+Öffentliche okkey Releases veröffentlichen `feed.json` und `okkey-<version>.okpkg`. Ein kombiniertes Archiv `.okbundle` ist dort nicht enthalten.
+
+`docker compose pull` prüft keine Image-Signaturen. Der Installer `install.sh` prüft sie nach `pull` und vor `up`. Für ein manuelles Upgrade führt der Administrator cosign aus.
+
+Der Befehl unten prüft nur Core-Images (`ghcr.io/okkeyapp/api`, `web`, `worker`). Ersetzen Sie `1.0.0-beta.3` durch Ihren Tag:
+
+```bash
+digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.3)"
+cosign verify \
+  --certificate-identity-regexp '^https://github\.com/okkeyapp/okkey/\.github/workflows/publish-images\.yml@refs/(?:heads/dev|tags/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
+  "$digest"
+```
+
+Wiederholen Sie das für `worker` und `web`. Postgres, Redis und MinIO sind von dieser Signatur nicht abgedeckt.
+
+Enterprise-Images sind `ghcr.io/okkeyapp/okkey-enterprise/api`, `ghcr.io/okkeyapp/okkey-enterprise/worker` und `ghcr.io/okkeyapp/okkey-enterprise/web`. Sie werden vom Repository `okkey-enterprise` signiert (GitHub Actions-Workflow `publish-images.yml`, derselbe OIDC-Issuer `https://token.actions.githubusercontent.com`). Vertrauenswürdige Refs sind Release-Tags `v*`, Branches `release/*` und `hotfix/*` (nicht `dev`). Die Prüfung braucht die Signaturidentität dieses Repositories, nicht den Core-Befehl oben. Die Images sind privat: Führen Sie vor Pull und Verify `docker login ghcr.io` aus. Setzen Sie Ihren Tag in `OKKEY_ENTERPRISE_IMAGE_TAG`:
+
+```bash
+identity_regexp='^https://github\.com/okkeyapp/okkey-enterprise/\.github/workflows/publish-images\.yml@refs/(?:tags/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?|heads/release/[0-9A-Za-z._-]+|heads/hotfix/[0-9A-Za-z._-]+)$'
+
+for image in \
+  ghcr.io/okkeyapp/okkey-enterprise/api \
+  ghcr.io/okkeyapp/okkey-enterprise/web \
+  ghcr.io/okkeyapp/okkey-enterprise/worker
+do
+  digest_ref="$(docker image inspect --format '{{index .RepoDigests 0}}' "${image}:${OKKEY_ENTERPRISE_IMAGE_TAG}")"
+  cosign verify \
+    --certificate-identity-regexp "${identity_regexp}" \
+    --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
+    "${digest_ref}"
+done
+```
+
+Versionshinweise stehen auf der GitHub-Releases-Seite: [github.com/okkeyapp/okkey/releases](https://github.com/okkeyapp/okkey/releases). Ein Pre-Release-Hinweis sagt, dass die Version noch nicht final ist.
+
+## So prüfen Sie es
+
+```bash
+cd ~/okkey
+docker compose -p okkey -f docker-compose.prod.yml --env-file .env ps
+curl -fsS http://127.0.0.1:4000/health
+```
+
+`api`, `web` und `worker` laufen, und `api` ist healthy. Der Body von `/health` enthält `"status": "ok"`. Öffnen Sie die Web-App und melden Sie sich an. Unter Systemupdate stimmt die aktuelle Okkey-Version mit dem installierten Release überein.
+
+## Häufige Fehler
+
+| Was Sie sehen | Was zu tun ist |
+| --- | --- |
+| `docker compose pull` findet den Tag nicht | Der Tag ist noch nicht in GHCR. Behalten Sie den vorherigen `OKKEY_IMAGE_TAG` und die vorherige Compose-Datei. |
+| `cosign verify failed` | Das Image hat die Signatur nicht erfüllt. Starten Sie es nicht. Stellen Sie den vorherigen Tag aus der `.env`-Kopie wieder her. |
+| `password authentication failed for user "okkey"` | `POSTGRES_PASSWORD` gehört nicht zu diesem Volume. Stellen Sie `.env` aus dem Backup wieder her. |
+| Der Installer sagt, der Tag in `.env` sei unverändert geblieben | Das passiert, wenn `.env` bereits existiert. Bearbeiten Sie den Tag in der Datei selbst. |
+| `OKKEY_RESET_VOLUMES=1` ist in `.env` gesetzt | Entfernen Sie es vor `up`. Sonst werden Datenbank, Redis und MinIO gelöscht. |
+| Online-Zeilen im Fenster sind leer bei `OKKEY_UPDATE_ISOLATED=true` | Nutzen Sie ein Core-[Offline-Paket](#isolated-mode) oder Compose. |
+
+## Nächste Schritte
+
+- [Backup und Wiederherstellung](./backup-restore.md)
+- [Rollback](./rollback.md)
+- [Installationsschritte](../install/free.md)
+- [Enterprise](../install/enterprise.md)

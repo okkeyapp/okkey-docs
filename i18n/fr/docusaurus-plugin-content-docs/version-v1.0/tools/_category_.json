@@ -1,0 +1,8 @@
+{
+  "label": "Outils",
+  "position": 8,
+  "link": {
+    "type": "doc",
+    "id": "tools/index"
+  }
+}

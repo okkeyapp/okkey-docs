@@ -10,9 +10,9 @@ Installieren Sie Okkey mit einem Befehl. Sie müssen das Repository nicht klonen
 
 Nur Docker Compose wird unterstützt. Kubernetes und Helm sind geplant und gehören nicht zu v1.0.0.
 
-Installationsdateien kommen aus dem Release `v1.0.0-beta.2`, und Images verwenden den Tag `1.0.0-beta.2`. Das Skript prüft Image-Signaturen mit cosign. Die Prüfung ist standardmäßig aktiv.
+Installationsdateien kommen aus dem Release `v1.0.0-beta.4`, und Images verwenden den Tag `1.0.0-beta.4`. Das Skript prüft Image-Signaturen mit cosign. Die Prüfung ist standardmäßig aktiv.
 
-Die Befehle unten bleiben auf `v1.0.0-beta.2` festgelegt. So ist diese Installationsseite heute geschrieben.
+Die Befehle unten bleiben auf `v1.0.0-beta.4` festgelegt. So ist diese Installationsseite heute geschrieben.
 
 Die Installation läuft auf Free. Ein Okkey-Mitarbeiter schaltet Enterprise frei. Siehe [Enterprise](./enterprise.md) und [Tarife](../plans.md).
 
@@ -30,8 +30,8 @@ Setzen Sie Variablen rechts von `|`. `OKKEY_SALES_EMAIL=… curl … | bash` üb
 ## Installation
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.2/deploy/docker/install.sh \
-  | OKKEY_REF=v1.0.0-beta.2 OKKEY_IMAGE_TAG=1.0.0-beta.2 OKKEY_SALES_EMAIL=you@example.com bash
+curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.4/deploy/docker/install.sh \
+  | OKKEY_REF=v1.0.0-beta.4 OKKEY_IMAGE_TAG=1.0.0-beta.4 OKKEY_SALES_EMAIL=you@example.com bash
 ```
 
 Ersetzen Sie `you@example.com` durch Ihre Adresse. Wenn ein Terminal angeschlossen ist und Sie die Variable weglassen, fragt das Skript danach.
@@ -63,7 +63,7 @@ Bei einer Erstinstallation schreibt das Skript:
 | `OKKEY_SALES_EMAIL` | Wohin eine Tarifanfrage gesendet wird. Ohne sie startet die API nicht. |
 | `OKKEY_UPDATE_AGENT_TOKEN` | Das Skript erstellt ihn, wenn das Feld leer ist. |
 
-Die Datei behält auch `OKKEY_IMAGE_TAG=1.0.0-beta.2`, `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, Einstellungen zur Geräte-Schlüssel-Anmeldung und die Verschlüsselungsrichtlinie. Lassen Sie diese Richtlinie wie geschrieben. Nur Profil 2 ist erlaubt:
+Die Datei behält auch `OKKEY_IMAGE_TAG=1.0.0-beta.4`, `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, Einstellungen zur Geräte-Schlüssel-Anmeldung und die Verschlüsselungsrichtlinie. Lassen Sie diese Richtlinie wie geschrieben. Nur Profil 2 ist erlaubt:
 
 ```text
 DEPLOY_ENV=dev
@@ -83,8 +83,8 @@ Nützliche Installer-Variablen:
 
 | Variable | Bedeutung |
 | --- | --- |
-| `OKKEY_REF` | Git-Ref der Installationsdateien. Für dieses Release: `v1.0.0-beta.2`. |
-| `OKKEY_IMAGE_TAG` | Image-Tag, der in eine frische `.env` geschrieben wird. Für dieses Release: `1.0.0-beta.2`. |
+| `OKKEY_REF` | Git-Ref der Installationsdateien. Für dieses Release: `v1.0.0-beta.4`. |
+| `OKKEY_IMAGE_TAG` | Image-Tag, der in eine frische `.env` geschrieben wird. Für dieses Release: `1.0.0-beta.4`. |
 | `OKKEY_SALES_EMAIL` | Posteingang für Tarifanfragen. Erforderlich. |
 | `OKKEY_INSTALL_DIR` | Verzeichnis. Standard `~/okkey`. |
 | `WEB_PORT` / `API_PORT` | Host-Ports. Standards `8080` und `4000`. Wenn Sie nur diese setzen, schreibt das Skript dieselben Ports in die öffentlichen URLs. |
@@ -92,34 +92,34 @@ Nützliche Installer-Variablen:
 
 ## Images und die cosign-Prüfung
 
-Images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` und `ghcr.io/okkeyapp/worker`. Sie können sie ohne Anmeldung an der Registry ziehen. Der Tag für dieses Release ist `1.0.0-beta.2`. Installationen verwenden nicht den fließenden Tag `latest`.
+Images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` und `ghcr.io/okkeyapp/worker`. Sie können sie ohne Anmeldung an der Registry ziehen. Der Tag für dieses Release ist `1.0.0-beta.4`. Installationen verwenden nicht den fließenden Tag `latest`.
 
 Vor dem Start prüft das Skript die cosign-Signatur des gezogenen Digests von `api`, `worker` und `web`. Die Signatur ist keyless, aus GitHub Actions, Issuer `https://token.actions.githubusercontent.com`. Postgres, Redis und MinIO sind von dieser Prüfung nicht erfasst.
 
 Um ein Image nach dem Ziehen zu prüfen:
 
 ```bash
-digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.2)"
+digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.4)"
 cosign verify \
   --certificate-identity-regexp '^https://github\.com/okkeyapp/okkey/\.github/workflows/publish-images\.yml@refs/(?:heads/dev|tags/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
   "$digest"
 ```
 
-Wiederholen Sie das für `ghcr.io/okkeyapp/worker:1.0.0-beta.2` und `ghcr.io/okkeyapp/web:1.0.0-beta.2`.
+Wiederholen Sie das für `ghcr.io/okkeyapp/worker:1.0.0-beta.4` und `ghcr.io/okkeyapp/web:1.0.0-beta.4`.
 
 ## Manuelle Installation
 
-1. Laden Sie die Dateien für Release `v1.0.0-beta.2` herunter.
+1. Laden Sie die Dateien für Release `v1.0.0-beta.4` herunter.
 
 ```bash
 mkdir -p ~/okkey && cd ~/okkey
-curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.2/deploy/docker/docker-compose.prod.yml"
-curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.2/deploy/docker/.env.example"
+curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.4/deploy/docker/docker-compose.prod.yml"
+curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.4/deploy/docker/.env.example"
 cp .env.example .env
 ```
 
-2. Ersetzen Sie in `.env` die Passwörter und Geheimnisse. Lassen Sie `OKKEY_IMAGE_TAG=1.0.0-beta.2`. Setzen Sie eine echte `OKKEY_SALES_EMAIL`. Für eine HTTPS-Site setzen Sie `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, `CORS_ORIGIN`, `WEBAUTHN_ORIGINS` und `WEBAUTHN_RP_ID`. Lassen Sie das Verschlüsselungsprofil wie im Beispiel: nur `2`.
+2. Ersetzen Sie in `.env` die Passwörter und Geheimnisse. Lassen Sie `OKKEY_IMAGE_TAG=1.0.0-beta.4`. Setzen Sie eine echte `OKKEY_SALES_EMAIL`. Für eine HTTPS-Site setzen Sie `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, `CORS_ORIGIN`, `WEBAUTHN_ORIGINS` und `WEBAUTHN_RP_ID`. Lassen Sie das Verschlüsselungsprofil wie im Beispiel: nur `2`.
 3. Ziehen Sie die Images und prüfen Sie die Signaturen mit dem Befehl oben. Starten Sie dann die Container.
 
 ```bash

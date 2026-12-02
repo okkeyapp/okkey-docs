@@ -87,7 +87,7 @@
     "message": "Version : {versionLabel}"
   },
   "theme.docs.versions.unreleasedVersionLabel": {
-    "message": "Ligne de documentation {versionLabel}. La version Okkey actuelle de cette ligne est 1.0.0-beta.2.",
+    "message": "Ligne de documentation {versionLabel}. La version Okkey actuelle de cette ligne est 1.0.0-beta.4.",
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {

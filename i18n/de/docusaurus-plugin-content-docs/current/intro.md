@@ -12,7 +12,7 @@ Okkey ist ein Passwortmanager, den Sie selbst installieren. Einträge werden auf
 Diese Seiten betreffen self-hosted Okkey. Sie installieren es selbst und erhalten den Tarif Free. Ein Okkey-Mitarbeiter richtet Enterprise ein. Siehe [Tarife](./plans.md).
 
 :::note
-Dies ist die Dokumentationslinie v1.0. Sie deckt derzeit Release [1.0.0-beta.2](https://github.com/okkeyapp/okkey/releases/tag/v1.0.0-beta.2) ab. Spätere 1.0.x-Betas und Patches aktualisieren dieselben Seiten.
+Dies ist die Dokumentationslinie v1.0. Sie deckt derzeit Release [1.0.0-beta.4](https://github.com/okkeyapp/okkey/releases/tag/v1.0.0-beta.4) ab. Spätere 1.0.x-Betas und Patches aktualisieren dieselben Seiten.
 :::
 
 Clients: Web, mobile App, Desktop und eine Browsererweiterung. Der Open-Source-Code liegt in [okkeyapp/okkey](https://github.com/okkeyapp/okkey).

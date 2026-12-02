@@ -112,7 +112,7 @@ While the feed has a version newer than the one already opened in this window, t
 
 The title is "System update". The text is: "Review online feed updates, or upload an offline package to apply it after a successful check." "Close" cannot be used while an update is running.
 
-The window is split into online update and offline package upload. After a successful local check, an offline package starts applying automatically. The Okkey row and, when the module is installed, the Enterprise row show the current version and, when the install reports a commit, a short SHA in parentheses, for example `1.0.0-beta.3 (6e6ee86)`.
+The window is split into online update and offline package upload. After a successful local check, an offline package starts applying automatically. The "Okkey" row shows the current version and, when the install reports the core commit, the short core SHA in parentheses: "Current version 1.0.0-beta.3 (6e6ee86a)". When the Enterprise module is installed, the "Enterprise" row does the same for the Enterprise version and short Enterprise SHA. The short SHA is always 8 characters, the same as on the sidebar version button. The "Okkey" row and the sidebar button do not show the Enterprise SHA.
 
 For Okkey in this release the window covers the core online feed and a core offline package. For Enterprise the main upgrade path is [Compose](#steps).
 
@@ -122,7 +122,7 @@ The update agent works with the Okkey install directory on the host - the direct
 
 The block is "Online update".
 
-If network checks are off (`OKKEY_UPDATE_ISOLATED=true`), the lines are replaced by: "Online updates are disabled by the server administrator. Use an offline package below." Details are in [Isolated mode](#isolated-mode).
+If network checks are off (`OKKEY_UPDATE_ISOLATED=true`), the "Online update" block says: "Online updates are disabled by the server administrator. Use an offline package below." The "Okkey" row and, when the module is installed, the "Enterprise" row remain: they show the current version and short SHA. There are no "Update" or "Ignore" buttons in this mode. Details are in [Isolated mode](#isolated-mode).
 
 Otherwise the window shows an "Okkey" row. An "Enterprise" row is present when the Enterprise module is installed: it shows the current version and a short SHA when the install reports one.
 
@@ -177,6 +177,16 @@ Take the core package `okkey-<version>.okpkg` from [public okkey releases](https
 ## Isolated mode {#isolated-mode}
 
 `OKKEY_UPDATE_ISOLATED=true` turns off online checks, including the default core feed. Updates then go through an offline package or Compose.
+
+### How to turn it on
+
+In `~/okkey/.env`, set `OKKEY_UPDATE_ISOLATED=true`. On a fresh install the line is already there with `false`; on an older install, add it if it is missing. Then recreate api and update-agent:
+
+```bash
+docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+```
+
+The variable is read when the container starts; a plain `restart` does not re-read `.env`. In the update window the current version and short SHA rows stay visible, there are no "Update" or "Ignore" buttons, the offline package remains, and images are not pulled from the network.
 
 ### What to download
 
@@ -273,7 +283,7 @@ curl -fsS http://127.0.0.1:4000/health
 | `password authentication failed for user "okkey"` | `POSTGRES_PASSWORD` is not the one for this volume. Put back `.env` from the backup. |
 | The installer says the tag in `.env` was left as it was | That is what happens when `.env` already exists. Edit the tag in the file yourself. |
 | `OKKEY_RESET_VOLUMES=1` is set in `.env` | Remove it before `up`. Otherwise the database, Redis, and MinIO are wiped. |
-| Online rows in the window are empty with `OKKEY_UPDATE_ISOLATED=true` | Use a core [offline package](#isolated-mode) or Compose. |
+| Online rows in the window are empty with `OKKEY_UPDATE_ISOLATED=true` | That is expected. The version and short SHA rows remain. Update with a core [offline package](#isolated-mode) or Compose. |
 
 ## Next steps
 

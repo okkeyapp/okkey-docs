@@ -8,11 +8,17 @@
 //   npm run docs:check   fail if they differ (runs before every build)
 //
 // Betas and patches of 1.0.x update v1.0 in place, so the copy is always full.
+//
+// Locales de/fr/nl follow the same current <-> version-v1.0 pair once both
+// content folders exist. A locale is skipped until those folders are present
+// (UI scaffolding alone is not enough). Existing ru/en behavior is unchanged.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const VERSION = 'v1.0';
+const OPTIONAL_LOCALES = ['de', 'fr', 'nl'];
+
 const PAIRS = [
   ['docs', `versioned_docs/version-${VERSION}`],
   [
@@ -20,6 +26,13 @@ const PAIRS = [
     `i18n/en/docusaurus-plugin-content-docs/version-${VERSION}`,
   ],
 ];
+
+for (const locale of OPTIONAL_LOCALES) {
+  PAIRS.push([
+    `i18n/${locale}/docusaurus-plugin-content-docs/current`,
+    `i18n/${locale}/docusaurus-plugin-content-docs/version-${VERSION}`,
+  ]);
+}
 
 function listFiles(dir) {
   const out = [];
@@ -49,11 +62,26 @@ function diff(src, dst) {
   return problems;
 }
 
+function isOptionalLocalePair(srcRel) {
+  return OPTIONAL_LOCALES.some(
+    (locale) => srcRel === `i18n/${locale}/docusaurus-plugin-content-docs/current`,
+  );
+}
+
 const mode = process.argv[2] ?? '--check';
 let failed = false;
 for (const [srcRel, dstRel] of PAIRS) {
   const src = path.join(root, srcRel);
   const dst = path.join(root, dstRel);
+  const optional = isOptionalLocalePair(srcRel);
+  const srcExists = fs.existsSync(src);
+  const dstExists = fs.existsSync(dst);
+
+  if (optional && !srcExists && !dstExists) {
+    // Scaffolding may ship version-*.json before translated page folders exist.
+    continue;
+  }
+
   if (mode === '--write') {
     fs.rmSync(dst, {recursive: true, force: true});
     fs.cpSync(src, dst, {recursive: true});

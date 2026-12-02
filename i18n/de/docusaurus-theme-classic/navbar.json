@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Okkey",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Okkey",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Документация": {
+    "message": "Dokumentation",
+    "description": "Navbar item with label Документация"
+  }
+}

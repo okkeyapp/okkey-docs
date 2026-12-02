@@ -1,0 +1,9 @@
+{
+  "label": "Premiers pas",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/getting-started",
+    "description": "Première connexion et premiers pas après l'installation."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "label": "Self-hosted-Installation",
+  "position": 3,
+  "link": {
+    "type": "doc",
+    "id": "install/index"
+  }
+}

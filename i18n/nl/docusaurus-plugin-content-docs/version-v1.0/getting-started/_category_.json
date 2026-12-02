@@ -1,0 +1,9 @@
+{
+  "label": "Aan de slag",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/getting-started",
+    "description": "Eerste aanmelding en eerste stappen na de installatie."
+  }
+}

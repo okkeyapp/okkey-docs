@@ -15,8 +15,8 @@ Das Skript stoppt und meldet, dass `OKKEY_SALES_EMAIL` erforderlich ist. Das pas
 Führen Sie es erneut aus und übergeben Sie die Adresse rechts:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.2/deploy/docker/install.sh \
-  | OKKEY_REF=v1.0.0-beta.2 OKKEY_IMAGE_TAG=1.0.0-beta.2 OKKEY_SALES_EMAIL=you@example.com bash
+curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.4/deploy/docker/install.sh \
+  | OKKEY_REF=v1.0.0-beta.4 OKKEY_IMAGE_TAG=1.0.0-beta.4 OKKEY_SALES_EMAIL=you@example.com bash
 ```
 
 Eine Adresse mit Leerzeichen, ohne `@` oder ohne Punkt in der Domain wird abgelehnt. Die Prüfung läuft, bevor Dateien geschrieben werden: eine ungültige Adresse überschreibt eine bereits vorhandene Installation nicht.
@@ -25,7 +25,7 @@ Wenn die API nicht startet und das Log `OKKEY_SALES_EMAIL is required` enthält,
 
 ## Variablen haben das Skript nicht erreicht
 
-`OKKEY_REF=v1.0.0-beta.2 curl … | bash` übergibt die Variable nicht an `bash`. Setzen Sie sie rechts von `|`, wie im Befehl oben. Sonst kann das Skript Dateien vom falschen Ref herunterladen.
+`OKKEY_REF=v1.0.0-beta.4 curl … | bash` übergibt die Variable nicht an `bash`. Setzen Sie sie rechts von `|`, wie im Befehl oben. Sonst kann das Skript Dateien vom falschen Ref herunterladen.
 
 ## Kein Docker Compose oder kein cosign
 
@@ -35,7 +35,7 @@ Wenn die API nicht startet und das Log `OKKEY_SALES_EMAIL is required` enthält,
 
 `cosign verify failed` - die Signatur des gezogenen Images stimmte nicht. Prüfen Sie, dass `OKKEY_IMAGE_TAG` veröffentlicht ist, und ziehen Sie die Images erneut. Die manuelle Prüfung steht unter [Installationsschritte](./free.md).
 
-`docker compose pull failed` - der Tag ist nicht in GHCR (`ghcr.io/okkeyapp/api`, `web`, `worker`). Der Tag auf dieser Seite ist `1.0.0-beta.2`.
+`docker compose pull failed` - der Tag ist nicht in GHCR (`ghcr.io/okkeyapp/api`, `web`, `worker`). Der Tag auf dieser Seite ist `1.0.0-beta.4`.
 
 ## Die API wird nicht healthy
 
@@ -60,7 +60,7 @@ Wenn der Proxy meldet, dass `/etc/nginx/certs/fullchain.pem` oder `privkey.pem` 
 
 ## Die Registrierung spricht vom Verschlüsselungsprofil
 
-`.env` muss `DEPLOY_ENV=dev`, `CRYPTO_ALLOWED_PROFILE_VERSIONS=2` und `CRYPTO_ROLLOUT_MODE=compat` behalten. Profil `1` wird beim Start abgelehnt. Aktualisieren Sie `docker-compose.prod.yml` vom Tag `v1.0.0-beta.2`, wenn die Datei alt ist und eine andere Umgebung fest verdrahtet, und erstellen Sie `api` und `worker` neu:
+`.env` muss `DEPLOY_ENV=dev`, `CRYPTO_ALLOWED_PROFILE_VERSIONS=2` und `CRYPTO_ROLLOUT_MODE=compat` behalten. Profil `1` wird beim Start abgelehnt. Aktualisieren Sie `docker-compose.prod.yml` vom Tag `v1.0.0-beta.4`, wenn die Datei alt ist und eine andere Umgebung fest verdrahtet, und erstellen Sie `api` und `worker` neu:
 
 ```bash
 cd ~/okkey

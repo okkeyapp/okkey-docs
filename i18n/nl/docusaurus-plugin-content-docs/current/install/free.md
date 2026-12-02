@@ -10,9 +10,9 @@ Installeer Okkey met één opdracht. U hoeft de repository niet te klonen.
 
 Alleen Docker Compose wordt ondersteund. Kubernetes en Helm zijn gepland en horen niet bij v1.0.0.
 
-Installatiebestanden komen uit release `v1.0.0-beta.2`, en images gebruiken de tag `1.0.0-beta.2`. Het script controleert imagehandtekeningen met cosign. De controle staat standaard aan.
+Installatiebestanden komen uit release `v1.0.0-beta.4`, en images gebruiken de tag `1.0.0-beta.4`. Het script controleert imagehandtekeningen met cosign. De controle staat standaard aan.
 
-De opdrachten hieronder blijven vastgezet op `v1.0.0-beta.2`. Zo is deze installatiepagina vandaag geschreven.
+De opdrachten hieronder blijven vastgezet op `v1.0.0-beta.4`. Zo is deze installatiepagina vandaag geschreven.
 
 De installatie draait op Free. Een Okkey-medewerker schakelt Enterprise in. Zie [Enterprise](./enterprise.md) en [Abonnementen](../plans.md).
 
@@ -30,8 +30,8 @@ Zet variabelen rechts van `|`. `OKKEY_SALES_EMAIL=… curl … | bash` geeft de 
 ## Installeren
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.2/deploy/docker/install.sh \
-  | OKKEY_REF=v1.0.0-beta.2 OKKEY_IMAGE_TAG=1.0.0-beta.2 OKKEY_SALES_EMAIL=you@example.com bash
+curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.4/deploy/docker/install.sh \
+  | OKKEY_REF=v1.0.0-beta.4 OKKEY_IMAGE_TAG=1.0.0-beta.4 OKKEY_SALES_EMAIL=you@example.com bash
 ```
 
 Vervang `you@example.com` door uw adres. Als er een terminal is gekoppeld en u de variabele weglaat, vraagt het script ernaar.
@@ -63,7 +63,7 @@ Bij een eerste installatie schrijft het script:
 | `OKKEY_SALES_EMAIL` | Waarheen een abonnementsaanvraag wordt gestuurd. Zonder die start de API niet. |
 | `OKKEY_UPDATE_AGENT_TOKEN` | Het script maakt die aan wanneer het veld leeg is. |
 
-Het bestand bewaart ook `OKKEY_IMAGE_TAG=1.0.0-beta.2`, `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, instellingen voor aanmelden met apparaattrefels, en het versleutelingsbeleid. Laat dat beleid staan zoals geschreven. Alleen profiel 2 is toegestaan:
+Het bestand bewaart ook `OKKEY_IMAGE_TAG=1.0.0-beta.4`, `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, instellingen voor aanmelden met apparaattrefels, en het versleutelingsbeleid. Laat dat beleid staan zoals geschreven. Alleen profiel 2 is toegestaan:
 
 ```text
 DEPLOY_ENV=dev
@@ -83,8 +83,8 @@ Nuttige installervariabelen:
 
 | Variabele | Betekenis |
 | --- | --- |
-| `OKKEY_REF` | Git-ref van de installatiebestanden. Voor deze release: `v1.0.0-beta.2`. |
-| `OKKEY_IMAGE_TAG` | Image-tag die in een verse `.env` wordt geschreven. Voor deze release: `1.0.0-beta.2`. |
+| `OKKEY_REF` | Git-ref van de installatiebestanden. Voor deze release: `v1.0.0-beta.4`. |
+| `OKKEY_IMAGE_TAG` | Image-tag die in een verse `.env` wordt geschreven. Voor deze release: `1.0.0-beta.4`. |
 | `OKKEY_SALES_EMAIL` | Inbox voor abonnementsaanvragen. Vereist. |
 | `OKKEY_INSTALL_DIR` | Map. Standaard `~/okkey`. |
 | `WEB_PORT` / `API_PORT` | Hostpoorten. Standaard `8080` en `4000`. Als u alleen deze zet, schrijft het script dezelfde poorten naar de openbare URL's. |
@@ -92,34 +92,34 @@ Nuttige installervariabelen:
 
 ## Images en de cosign-controle
 
-Images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` en `ghcr.io/okkeyapp/worker`. U kunt ze ophalen zonder u bij de registry aan te melden. De tag voor deze release is `1.0.0-beta.2`. Installaties gebruiken niet de zwevende tag `latest`.
+Images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` en `ghcr.io/okkeyapp/worker`. U kunt ze ophalen zonder u bij de registry aan te melden. De tag voor deze release is `1.0.0-beta.4`. Installaties gebruiken niet de zwevende tag `latest`.
 
 Voor het starten controleert het script de cosign-handtekening van de opgehaalde digest van `api`, `worker` en `web`. De handtekening is keyless, uit GitHub Actions, issuer `https://token.actions.githubusercontent.com`. Postgres, Redis en MinIO vallen buiten die controle.
 
 Om één image te controleren nadat die is opgehaald:
 
 ```bash
-digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.2)"
+digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.4)"
 cosign verify \
   --certificate-identity-regexp '^https://github\.com/okkeyapp/okkey/\.github/workflows/publish-images\.yml@refs/(?:heads/dev|tags/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
   "$digest"
 ```
 
-Herhaal voor `ghcr.io/okkeyapp/worker:1.0.0-beta.2` en `ghcr.io/okkeyapp/web:1.0.0-beta.2`.
+Herhaal voor `ghcr.io/okkeyapp/worker:1.0.0-beta.4` en `ghcr.io/okkeyapp/web:1.0.0-beta.4`.
 
 ## Handmatige installatie
 
-1. Download de bestanden voor release `v1.0.0-beta.2`.
+1. Download de bestanden voor release `v1.0.0-beta.4`.
 
 ```bash
 mkdir -p ~/okkey && cd ~/okkey
-curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.2/deploy/docker/docker-compose.prod.yml"
-curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.2/deploy/docker/.env.example"
+curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.4/deploy/docker/docker-compose.prod.yml"
+curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.4/deploy/docker/.env.example"
 cp .env.example .env
 ```
 
-2. Vervang in `.env` de wachtwoorden en geheimen. Laat `OKKEY_IMAGE_TAG=1.0.0-beta.2`. Stel een echte `OKKEY_SALES_EMAIL` in. Voor een HTTPS-site stelt u `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, `CORS_ORIGIN`, `WEBAUTHN_ORIGINS` en `WEBAUTHN_RP_ID` in. Laat het versleutelingsprofiel zoals in het voorbeeld: alleen `2`.
+2. Vervang in `.env` de wachtwoorden en geheimen. Laat `OKKEY_IMAGE_TAG=1.0.0-beta.4`. Stel een echte `OKKEY_SALES_EMAIL` in. Voor een HTTPS-site stelt u `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, `CORS_ORIGIN`, `WEBAUTHN_ORIGINS` en `WEBAUTHN_RP_ID` in. Laat het versleutelingsprofiel zoals in het voorbeeld: alleen `2`.
 3. Haal de images op en controleer de handtekeningen met de opdracht hierboven. Start daarna de containers.
 
 ```bash

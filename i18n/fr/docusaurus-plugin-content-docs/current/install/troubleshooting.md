@@ -15,8 +15,8 @@ Le script s'arrête et indique que `OKKEY_SALES_EMAIL` est requis. Cela arrive l
 Relancez-le et passez l'adresse à droite :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.2/deploy/docker/install.sh \
-  | OKKEY_REF=v1.0.0-beta.2 OKKEY_IMAGE_TAG=1.0.0-beta.2 OKKEY_SALES_EMAIL=you@example.com bash
+curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.4/deploy/docker/install.sh \
+  | OKKEY_REF=v1.0.0-beta.4 OKKEY_IMAGE_TAG=1.0.0-beta.4 OKKEY_SALES_EMAIL=you@example.com bash
 ```
 
 Une adresse avec un espace, sans `@`, ou sans point dans le domaine est rejetée. La vérification s'exécute avant l'écriture des fichiers : une mauvaise adresse ne réécrit pas une installation déjà en place.
@@ -25,7 +25,7 @@ Si l'API ne démarre pas et que le journal contient `OKKEY_SALES_EMAIL is requir
 
 ## Les variables n'ont pas atteint le script
 
-`OKKEY_REF=v1.0.0-beta.2 curl … | bash` ne passe pas la variable à `bash`. Placez-les à droite de `|`, comme dans la commande ci-dessus. Sinon le script peut télécharger des fichiers depuis la mauvaise référence.
+`OKKEY_REF=v1.0.0-beta.4 curl … | bash` ne passe pas la variable à `bash`. Placez-les à droite de `|`, comme dans la commande ci-dessus. Sinon le script peut télécharger des fichiers depuis la mauvaise référence.
 
 ## Pas de Docker Compose ou pas de cosign
 
@@ -35,7 +35,7 @@ Si l'API ne démarre pas et que le journal contient `OKKEY_SALES_EMAIL is requir
 
 `cosign verify failed` - la signature de l'image tirée ne correspondait pas. Vérifiez que `OKKEY_IMAGE_TAG` est publié, et tirez les images à nouveau. La vérification manuelle est sur [Étapes d'installation](./free.md).
 
-`docker compose pull failed` - le tag n'est pas dans GHCR (`ghcr.io/okkeyapp/api`, `web`, `worker`). Le tag de cette page est `1.0.0-beta.2`.
+`docker compose pull failed` - le tag n'est pas dans GHCR (`ghcr.io/okkeyapp/api`, `web`, `worker`). Le tag de cette page est `1.0.0-beta.4`.
 
 ## L'API ne devient pas healthy
 
@@ -60,7 +60,7 @@ Si le proxy indique que `/etc/nginx/certs/fullchain.pem` ou `privkey.pem` est ma
 
 ## L'inscription parle du profil de chiffrement
 
-`.env` doit conserver `DEPLOY_ENV=dev`, `CRYPTO_ALLOWED_PROFILE_VERSIONS=2` et `CRYPTO_ROLLOUT_MODE=compat`. Le profil `1` est refusé au démarrage. Actualisez `docker-compose.prod.yml` depuis le tag `v1.0.0-beta.2` si le fichier est ancien et code en dur un autre environnement, puis recréez `api` et `worker` :
+`.env` doit conserver `DEPLOY_ENV=dev`, `CRYPTO_ALLOWED_PROFILE_VERSIONS=2` et `CRYPTO_ROLLOUT_MODE=compat`. Le profil `1` est refusé au démarrage. Actualisez `docker-compose.prod.yml` depuis le tag `v1.0.0-beta.4` si le fichier est ancien et code en dur un autre environnement, puis recréez `api` et `worker` :
 
 ```bash
 cd ~/okkey

@@ -15,8 +15,8 @@ Het script stopt en meldt dat `OKKEY_SALES_EMAIL` vereist is. Dat gebeurt wannee
 Voer het opnieuw uit en geef het adres rechts door:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.2/deploy/docker/install.sh \
-  | OKKEY_REF=v1.0.0-beta.2 OKKEY_IMAGE_TAG=1.0.0-beta.2 OKKEY_SALES_EMAIL=you@example.com bash
+curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.4/deploy/docker/install.sh \
+  | OKKEY_REF=v1.0.0-beta.4 OKKEY_IMAGE_TAG=1.0.0-beta.4 OKKEY_SALES_EMAIL=you@example.com bash
 ```
 
 Een adres met een spatie, zonder `@`, of zonder punt in het domein wordt geweigerd. De controle draait voordat bestanden worden geschreven: een slecht adres herschrijft een al aanwezige installatie niet.
@@ -25,7 +25,7 @@ Als de API niet start en het log `OKKEY_SALES_EMAIL is required` bevat, is het v
 
 ## Variabelen bereikten het script niet
 
-`OKKEY_REF=v1.0.0-beta.2 curl … | bash` geeft de variabele niet door aan `bash`. Zet ze rechts van `|`, zoals in de opdracht hierboven. Anders kan het script bestanden van de verkeerde ref downloaden.
+`OKKEY_REF=v1.0.0-beta.4 curl … | bash` geeft de variabele niet door aan `bash`. Zet ze rechts van `|`, zoals in de opdracht hierboven. Anders kan het script bestanden van de verkeerde ref downloaden.
 
 ## Geen Docker Compose of geen cosign
 
@@ -35,7 +35,7 @@ Als de API niet start en het log `OKKEY_SALES_EMAIL is required` bevat, is het v
 
 `cosign verify failed` - de handtekening van het opgehaalde image kwam niet overeen. Controleer dat `OKKEY_IMAGE_TAG` is gepubliceerd, en haal de images opnieuw op. De handmatige controle staat op [Installatiestappen](./free.md).
 
-`docker compose pull failed` - de tag staat niet in GHCR (`ghcr.io/okkeyapp/api`, `web`, `worker`). De tag op deze pagina is `1.0.0-beta.2`.
+`docker compose pull failed` - de tag staat niet in GHCR (`ghcr.io/okkeyapp/api`, `web`, `worker`). De tag op deze pagina is `1.0.0-beta.4`.
 
 ## De API wordt niet healthy
 
@@ -60,7 +60,7 @@ Als de proxy meldt dat `/etc/nginx/certs/fullchain.pem` of `privkey.pem` ontbree
 
 ## Registratie heeft het over het versleutelingsprofiel
 
-`.env` moet `DEPLOY_ENV=dev`, `CRYPTO_ALLOWED_PROFILE_VERSIONS=2` en `CRYPTO_ROLLOUT_MODE=compat` behouden. Profiel `1` wordt bij het opstarten geweigerd. Vernieuw `docker-compose.prod.yml` vanaf tag `v1.0.0-beta.2` als het bestand oud is en een andere omgeving hardcodeert, en maak `api` en `worker` opnieuw aan:
+`.env` moet `DEPLOY_ENV=dev`, `CRYPTO_ALLOWED_PROFILE_VERSIONS=2` en `CRYPTO_ROLLOUT_MODE=compat` behouden. Profiel `1` wordt bij het opstarten geweigerd. Vernieuw `docker-compose.prod.yml` vanaf tag `v1.0.0-beta.4` als het bestand oud is en een andere omgeving hardcodeert, en maak `api` en `worker` opnieuw aan:
 
 ```bash
 cd ~/okkey

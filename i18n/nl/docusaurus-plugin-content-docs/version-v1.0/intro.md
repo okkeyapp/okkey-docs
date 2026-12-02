@@ -12,7 +12,7 @@ Okkey is een wachtwoordmanager die u zelf installeert. Items worden op uw appara
 Deze pagina's gaan over self-hosted Okkey. U installeert het zelf en krijgt het Free-abonnement. Een Okkey-medewerker zet Enterprise aan. Zie [Abonnementen](./plans.md).
 
 :::note
-Dit is de documentatielijn v1.0. Deze dekt momenteel release [1.0.0-beta.2](https://github.com/okkeyapp/okkey/releases/tag/v1.0.0-beta.2). Latere 1.0.x-beta's en patches werken dezezelfde pagina's bij.
+Dit is de documentatielijn v1.0. Deze dekt momenteel release [1.0.0-beta.4](https://github.com/okkeyapp/okkey/releases/tag/v1.0.0-beta.4). Latere 1.0.x-beta's en patches werken dezezelfde pagina's bij.
 :::
 
 Clients: web, mobiele app, desktop en een browserextensie. De broncode staat in [okkeyapp/okkey](https://github.com/okkeyapp/okkey).

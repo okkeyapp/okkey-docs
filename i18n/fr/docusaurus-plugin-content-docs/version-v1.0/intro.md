@@ -12,7 +12,7 @@ Okkey est un gestionnaire de mots de passe que vous installez vous-même. Les é
 Ces pages concernent Okkey self-hosted. Vous l'installez vous-même et obtenez le forfait Free. Un collaborateur Okkey active Enterprise. Voir [Forfaits](./plans.md).
 
 :::note
-Ceci est la ligne de documentation v1.0. Elle couvre actuellement la version [1.0.0-beta.2](https://github.com/okkeyapp/okkey/releases/tag/v1.0.0-beta.2). Les betas et correctifs 1.0.x ultérieurs mettent à jour ces mêmes pages.
+Ceci est la ligne de documentation v1.0. Elle couvre actuellement la version [1.0.0-beta.4](https://github.com/okkeyapp/okkey/releases/tag/v1.0.0-beta.4). Les betas et correctifs 1.0.x ultérieurs mettent à jour ces mêmes pages.
 :::
 
 Clients : web, application mobile, bureau et une extension de navigateur. Le code open source est dans [okkeyapp/okkey](https://github.com/okkeyapp/okkey).

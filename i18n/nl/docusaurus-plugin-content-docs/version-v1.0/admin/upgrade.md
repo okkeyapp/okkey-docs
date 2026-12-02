@@ -6,7 +6,7 @@ plans: [free, enterprise]
 
 # Upgrade
 
-Een upgrade is hetzelfde op Free en op Enterprise. Voor Okkey (core) kunt u het venster Systeemupdate, een offlinepakket of een handmatige imagetag-wijziging in Docker Compose gebruiken. Voor de Enterprise-module in deze release is het hoofdpad Compose zoals hieronder beschreven.
+Een upgrade is hetzelfde op Free en op Enterprise. Voor Okkey (core) kunt u het venster Systeemupdate, een offlinepakket of een handmatige imagetag-wijziging in Docker Compose gebruiken. Voor de Enterprise-module - een aparte onlinefeed in hetzelfde venster, een offlinepakket en Compose zoals hieronder beschreven.
 
 Bewaar `~/okkey/.env` en de Docker-volumes. De installer opnieuw uitvoeren wijzigt `OKKEY_IMAGE_TAG` in een bestaande `.env` niet. Bewerk de tag zelf.
 
@@ -16,7 +16,11 @@ De opdrachten hieronder gaan uit van de map `~/okkey` en het project `okkey`. Vo
 
 **Okkey (core).** De feed wordt gepubliceerd in GitHub Releases van de openbare repository [okkeyapp/okkey](https://github.com/okkeyapp/okkey/releases). Een openbare release bevat `feed.json` en het pakket `okkey-<version>.okpkg`. Standaard leest het venster `https://github.com/okkeyapp/okkey/releases/latest/download/feed.json`. Een lege `OKKEY_UPDATE_CORE_FEED_URL` betekent die feed. De vorige naam van dezelfde instelling is `OKKEY_UPDATE_FEED_URL`.
 
-**Enterprise.** Werk Enterprise bij met [Compose](#steps) of met een offlinepakket dat aan Enterprise-klanten wordt uitgegeven bij de Enterprise-release.
+**Enterprise.** Het venster leest de Enterprise-feed apart van de core-feed. Zet het adres in `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Leeg betekent: de Enterprise-feed niet controleren. De variabele wordt gebruikt wanneer de Enterprise-module is geïnstalleerd.
+
+Een feed-doorverwijzing op dezelfde host is toegestaan. Een doorverwijzing naar een andere host stopt het verzoek. Een pakket-URL mag naar een andere host wijzen (bijvoorbeeld een CDN): het pakket wordt daar vandaan gedownload.
+
+Wat u als beheerder doet: wijs de feed-URL naar de uiteindelijke host of houd doorverwijzingen op één host, of werk bij met [Docker Compose](#steps) of een offlinepakket. Bij referenties- of licentiefouten neemt u contact op met Okkey of uploadt u een nieuw licentiebestand in "Abonnement wijzigen".
 
 In het venster Systeemupdate heet de rij "Okkey". Een rij "Enterprise" verschijnt wanneer de module is geïnstalleerd. Het volledige scherm staat in [Het venster in de app](#the-window-in-the-app).
 
@@ -49,7 +53,7 @@ Voor de release waaraan deze installatiepagina is gepind, is `<tag>` `1.0.0-beta
 
 ### Enterprise
 
-In deze release is het hoofdpad voor Enterprise-upgrade Docker Compose.
+U kunt Enterprise ook bijwerken met Docker Compose.
 
 De openbare `docker-compose.prod.yml` van okkey houdt dezelfde services `api`, `web`, `worker` en `update-agent`. De Enterprise-module vervangt de images van `api`, `web` en `worker` via `OKKEY_API_IMAGE`, `OKKEY_WEB_IMAGE` en `OKKEY_WORKER_IMAGE`. De service `update-agent` haalt zijn image ook uit `OKKEY_API_IMAGE`. De tag komt uit `OKKEY_ENTERPRISE_IMAGE_TAG`, of uit `OKKEY_IMAGE_TAG` als die leeg is. De namen `enterprise-api`, `enterprise-web` en `enterprise-worker` verschijnen alleen als sleutels in een Enterprise-offlinepakket; er zijn geen aparte Compose-services met die namen. De service `update-agent` werkt met de Okkey-installatiemap op de host (`OKKEY_HOST_INSTALL_DIR` in `.env`, standaard `~/okkey`), waar het Compose-bestand en `.env` staan. Die map is in de agent gemount: bewaar daar `.env` met de vertrouwde verificatiesleutels, plus de cosign-materialen in `cosign-offline` voor een geïsoleerde installatie.
 
@@ -106,15 +110,15 @@ Dit startpad heeft geen scripts die een al geregistreerde migratie ongedaan make
 
 ## Het venster in de app {#the-window-in-the-app}
 
-Het venster bestaat alleen op self-hosted, op Free en op Enterprise. Iedereen die is ingelogd kan het openen. Onderaan de zijbalk staat de versie, bijvoorbeeld `v1.0.0-beta.3`. Wanneer de server de commit kent waaruit de core is gebouwd, volgen de eerste 8 tekens van de SHA tussen haakjes: `v1.0.0-beta.3 (2bf668f3)`. De volledige SHA staat alleen in het attribuut `data-commit-sha`. Wanneer de versie een kale commit-SHA is, toont de zijbalk `v0.0.0-dev` gevolgd door de korte SHA tussen haakjes, bijvoorbeeld `v0.0.0-dev (2bf668f3)`. Het adres is `?popup=systemUpdate`.
+Het venster bestaat alleen op self-hosted, op Free en op Enterprise. Iedereen die is ingelogd kan het openen. Onderaan de zijbalk staat de versie, bijvoorbeeld `v1.0.0-beta.4`. Wanneer de server de commit kent waaruit de core is gebouwd, volgen de eerste 8 tekens van de SHA tussen haakjes: `v1.0.0-beta.4 (2bf668f3)`. De volledige SHA staat alleen in het attribuut `data-commit-sha`. Wanneer de versie een kale commit-SHA is, toont de zijbalk `v0.0.0-dev` gevolgd door de korte SHA tussen haakjes, bijvoorbeeld `v0.0.0-dev (2bf668f3)`. Het adres is `?popup=systemUpdate`.
 
 Zolang de feed een nieuwere versie heeft dan die al in dit venster is geopend, verandert het versiepictogram. Een schermlezer hoort ook "Update beschikbaar". In de ingeklapte zijbalk blijft het pictogram en is de versietekst verborgen. Het openen van het venster wist die status voor de versies die het toont.
 
 De titel is "Systeemupdate". De tekst is: "Bekijk updates uit de online feed, of upload een offlinepakket om het toe te passen na een geslaagde controle." "Sluiten" kan niet worden gebruikt terwijl een update loopt.
 
-Het venster is gesplitst in online-update en upload van offlinepakket. Na een geslaagde lokale controle begint een offlinepakket automatisch toe te passen. In de rij "Okkey" ziet u de huidige versie en, wanneer de installatie de core-commit meldt, de korte core-SHA tussen haakjes: "Huidige versie 1.0.0-beta.3 (6e6ee86a)". Als de Enterprise-module is geïnstalleerd, doet de rij "Enterprise" hetzelfde voor de Enterprise-versie en de korte Enterprise-SHA. De korte SHA is altijd 8 tekens, zoals op de versieknop in de zijbalk. In de rij "Okkey" en op de zijbalkknop wordt de Enterprise-SHA niet getoond.
+Het venster is gesplitst in online-update en upload van offlinepakket. Na een geslaagde lokale controle begint een offlinepakket automatisch toe te passen. In de rij "Okkey" ziet u de huidige versie en, wanneer de installatie de core-commit meldt, de korte core-SHA tussen haakjes: "Huidige versie 1.0.0-beta.4 (6e6ee86a)". Als de Enterprise-module is geïnstalleerd, doet de rij "Enterprise" hetzelfde voor de Enterprise-versie en de korte Enterprise-SHA. De korte SHA is altijd 8 tekens, zoals op de versieknop in de zijbalk. In de rij "Okkey" en op de zijbalkknop wordt de Enterprise-SHA niet getoond.
 
-Voor Okkey dekt het venster in deze release de core-onlinefeed en een core-offlinepakket. Voor Enterprise is het hoofd-upgradepad [Compose](#steps).
+Voor Okkey dekt het venster in deze release de core-onlinefeed en een core-offlinepakket. Voor Enterprise leest het venster een aparte onlinefeed wanneer `OKKEY_UPDATE_ENTERPRISE_FEED_URL` is gezet; [Compose](#steps) en een offlinepakket blijven beschikbaar.
 
 De update-agent werkt met de Okkey-installatiemap op de host - de map met `docker-compose.prod.yml` en `.env` (standaard `~/okkey`; `.env` bewaart het hostpad in `OKKEY_HOST_INSTALL_DIR` en de projectnaam in `OKKEY_COMPOSE_PROJECT`). Die map is gemount in de service `update-agent`, dus bewaar daar `.env` met de vertrouwde verificatiesleutels, plus de cosign-materialen in `cosign-offline` voor een geïsoleerde installatie. Offlinepakketten (`.okpkg`, `.okbundle`) worden via het venster "Systeemupdate" vanaf elk pad geüpload.
 
@@ -130,7 +134,7 @@ Voor Okkey zegt een rij "Huidige versie {'{version}'}". Wanneer de API de commit
 
 Een lege lijst met een geconfigureerde core-feed zegt: "Deze instantie is up-to-date." Zonder feed: "Er is geen feed geconfigureerd. U kunt hieronder nog steeds een offlinepakket uploaden." Een onleesbare feed zegt: "De updatefeed kon niet worden gelezen. Er is niets toegepast."
 
-Hoe de core-feed wordt gezet, staat in [Updatefeeds](#update-feeds).
+Hoe de core- en Enterprise-feeds worden gezet, staat in [Updatefeeds](#update-feeds).
 
 Alleen een werkruimteeigenaar kan een core-feed-update toepassen. Iedereen anders ziet: "Alleen een werkruimteeigenaar kan een update toepassen." Zij hebben geen knoppen "Bijwerken".
 
@@ -158,7 +162,13 @@ Onder een foutmelding dezelfde zin of een specifiekere:
 | "De enterprise-pakketondertekening is gecontroleerd, maar deze installatie kan de enterprise-module niet toepassen. Okkey is niet gewijzigd." | Er is nergens om het Enterprise-pakket op deze instantie te installeren. |
 | "Werk eerst de core bij. Dit enterprise-pakket vereist een nieuwere core, dus er is niets gewijzigd." | Het Enterprise-pakket is nieuwer dan de geïnstalleerde Okkey. |
 | "Okkey is toegepast. Enterprise is niet toegepast en is teruggedraaid." | Het gecombineerde archief heeft Okkey geïnstalleerd, en Enterprise is teruggedraaid. |
-| "De enterprise-licentie is verlopen." | De Enterprise-licentie is verlopen. |
+| "De updatefeed heeft doorgestuurd naar een andere host, dus het verzoek is gestopt. Er is niets toegepast." | De feed ging naar een andere host. Wijs de feed-URL naar de uiteindelijke host, houd doorverwijzingen op één host, of werk bij met Compose of een offlinepakket. |
+| "De updatefeed heeft te vaak doorgestuurd. Er is niets toegepast." | De feed-doorverwijzingsketen was te lang. Vereenvoudig de feed-URL of werk bij met Compose of een offlinepakket. |
+| "De updatefeed heeft de referenties van deze installatie geweigerd. Er is niets toegepast." | De feed heeft deze installatie geweigerd. Neem contact op met Okkey of upload een nieuw licentiebestand in "Abonnement wijzigen". |
+| "De pakketdownload heeft doorgestuurd naar een andere host, dus het verzoek is gestopt. Er is niets toegepast." | De pakketdownload ging naar een andere host en is gestopt. Een pakket-URL in de feed mag al naar een andere host (CDN) wijzen; een verdere doorverwijzing tijdens de download is niet toegestaan. Wijs de pakket-URL naar de uiteindelijke host of werk bij met Compose of een offlinepakket. |
+| "De pakketdownload heeft te vaak doorgestuurd. Er is niets toegepast." | De doorverwijzingsketen bij de pakketdownload was te lang. Vereenvoudig de pakket-URL of werk bij met Compose of een offlinepakket. |
+| "Het pakket kon niet vanaf de host worden gedownload. Er is niets toegepast." | Het pakket kon niet vanaf de host worden gedownload. Controleer of de pakkethost bereikbaar is, of werk bij met Compose of een offlinepakket. |
+| "De enterprise-licentie is verlopen." | De Enterprise-licentie is verlopen. Neem contact op met Okkey of upload een nieuw licentiebestand in "Abonnement wijzigen". |
 | "Het offlinepakket is groter dan de toegestane grootte." | Een pakket waarvan het zip-archief groter is dan 1.000.000 bytes. |
 | "Update mislukt. Deze instantie draait nog op de vorige versie." | Toepassen is gestopt. |
 
@@ -172,7 +182,7 @@ Na een geslaagde lokale controle begint het pakket automatisch toe te passen. Da
 
 Iemand die geen eigenaar is, ziet bij het kiezen van een bestand: "Alleen een werkruimteeigenaar kan een update toepassen." De uploadknop is voor hen uitgeschakeld.
 
-Neem het core-pakket `okkey-<version>.okpkg` uit de [openbare okkey-releases](https://github.com/okkeyapp/okkey/releases). Een gecombineerd `.okbundle`-archief maakt geen deel uit van openbare okkey Releases: het wordt aan Enterprise-klanten uitgegeven bij de Enterprise-release. Voor Enterprise-upgrades in deze release is het hoofdpad [Compose](#steps).
+Neem het core-pakket `okkey-<version>.okpkg` uit de [openbare okkey-releases](https://github.com/okkeyapp/okkey/releases). Een gecombineerd `.okbundle`-archief maakt geen deel uit van openbare okkey Releases: het wordt aan Enterprise-klanten uitgegeven bij de Enterprise-release. Voor Enterprise zijn ook de onlinefeed (zie [Updatefeeds](#update-feeds)) en [Compose](#steps) beschikbaar.
 
 ## Geïsoleerde modus {#isolated-mode}
 

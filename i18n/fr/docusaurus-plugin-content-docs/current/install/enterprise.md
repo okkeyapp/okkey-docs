@@ -50,9 +50,9 @@ Les détails d'écran sont sur [Changer de forfait](../workspace/plan.md).
 
 ## Mises à jour
 
-Les images Okkey sont mises à jour de la même façon que sur Free. Les étapes sont sur [Mise à jour](../admin/upgrade.md). Mettez à jour Enterprise avec [Compose](../admin/upgrade.md#steps) ou avec un package hors ligne délivré aux clients Enterprise avec la version Enterprise. Pour un réseau fermé, voir [mode isolé](../admin/upgrade.md#isolated-mode).
+Les images Okkey sont mises à jour de la même façon que sur Free. Les étapes sont sur [Mise à jour](../admin/upgrade.md). Mettez à jour Enterprise avec le [flux en ligne](../admin/upgrade.md#update-feeds) séparé, [Compose](../admin/upgrade.md#steps) ou un package hors ligne. Pour un réseau fermé, voir [mode isolé](../admin/upgrade.md#isolated-mode).
 
-Toute personne connectée voit la version en bas de la barre latérale. "Mise à jour système" s'ouvre depuis là. La ligne "Enterprise" est présente quand le module est installé : la fenêtre montre la version et un SHA court quand l'installation en signale un. Les détails de la fenêtre et du flux core sont sur [Mise à jour](../admin/upgrade.md#the-window-in-the-app).
+Toute personne connectée voit la version en bas de la barre latérale. "Mise à jour système" s'ouvre depuis là. La ligne "Enterprise" est présente quand le module est installé : la fenêtre montre la version et un SHA court quand l'installation en signale un. Les détails de la fenêtre et des flux core et Enterprise sont sur [Mise à jour](../admin/upgrade.md#the-window-in-the-app).
 
 ## Quand la licence se termine {#when-the-license-ends}
 

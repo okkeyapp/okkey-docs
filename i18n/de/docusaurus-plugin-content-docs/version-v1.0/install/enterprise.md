@@ -50,9 +50,9 @@ Bildschirmdetails stehen unter [Tarif ändern](../workspace/plan.md).
 
 ## Updates
 
-Okkey-Images werden wie auf Free aktualisiert. Die Schritte stehen unter [Aktualisierung](../admin/upgrade.md). Aktualisieren Sie Enterprise mit [Compose](../admin/upgrade.md#steps) oder mit einem Offline-Paket, das Enterprise-Kunden mit dem Enterprise-Release ausgestellt wird. Für ein geschlossenes Netz siehe [Isolierter Modus](../admin/upgrade.md#isolated-mode).
+Okkey-Images werden wie auf Free aktualisiert. Die Schritte stehen unter [Aktualisierung](../admin/upgrade.md). Aktualisieren Sie Enterprise mit dem eigenen [Online-Feed](../admin/upgrade.md#update-feeds), mit [Compose](../admin/upgrade.md#steps) oder mit einem Offline-Paket. Für ein geschlossenes Netz siehe [Isolierter Modus](../admin/upgrade.md#isolated-mode).
 
-Jeder Angemeldete sieht die Version unten in der Seitenleiste. "Systemupdate" öffnet sich darüber. Die Zeile "Enterprise" ist vorhanden, wenn das Modul installiert ist: das Fenster zeigt die Version und einen kurzen SHA, wenn die Installation einen meldet. Details zum Fenster und zum Core-Feed stehen unter [Aktualisierung](../admin/upgrade.md#the-window-in-the-app).
+Jeder Angemeldete sieht die Version unten in der Seitenleiste. "Systemupdate" öffnet sich darüber. Die Zeile "Enterprise" ist vorhanden, wenn das Modul installiert ist: das Fenster zeigt die Version und einen kurzen SHA, wenn die Installation einen meldet. Details zum Fenster und zu den Core- und Enterprise-Feeds stehen unter [Aktualisierung](../admin/upgrade.md#the-window-in-the-app).
 
 ## Wenn die Lizenz endet {#when-the-license-ends}
 

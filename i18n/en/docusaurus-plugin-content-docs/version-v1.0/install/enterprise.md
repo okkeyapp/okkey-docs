@@ -50,9 +50,9 @@ Screen details are on [Change plan](../workspace/plan.md).
 
 ## Updates
 
-Okkey images are updated the same way as on Free. The steps are on [Upgrade](../admin/upgrade.md). Update Enterprise with [Compose](../admin/upgrade.md#steps) or with an offline package issued to Enterprise customers with the Enterprise release. For a closed network, see [isolated mode](../admin/upgrade.md#isolated-mode).
+Okkey images are updated the same way as on Free. The steps are on [Upgrade](../admin/upgrade.md). Update Enterprise with the separate [online feed](../admin/upgrade.md#update-feeds), [Compose](../admin/upgrade.md#steps), or an offline package. For a closed network, see [isolated mode](../admin/upgrade.md#isolated-mode).
 
-Anyone who is signed in sees the version at the bottom of the sidebar. "System update" opens from it. The "Enterprise" row is present when the module is installed: the window shows the version and a short SHA when the install reports one. Details for the window and the core feed are on [Upgrade](../admin/upgrade.md#the-window-in-the-app).
+Anyone who is signed in sees the version at the bottom of the sidebar. "System update" opens from it. The "Enterprise" row is present when the module is installed: the window shows the version and a short SHA when the install reports one. Details for the window and the core and Enterprise feeds are on [Upgrade](../admin/upgrade.md#the-window-in-the-app).
 
 ## When the license ends
 

@@ -112,7 +112,7 @@ Zolang de feed een nieuwere versie heeft dan die al in dit venster is geopend, v
 
 De titel is "Systeemupdate". De tekst is: "Bekijk updates uit de online feed, of upload een offlinepakket om het toe te passen na een geslaagde controle." "Sluiten" kan niet worden gebruikt terwijl een update loopt.
 
-Het venster is gesplitst in online-update en upload van offlinepakket. Na een geslaagde lokale controle begint een offlinepakket automatisch toe te passen. De Okkey-rij en, wanneer de module is geïnstalleerd, de Enterprise-rij tonen de huidige versie en, wanneer de installatie een commit meldt, een korte SHA tussen haakjes, bijvoorbeeld `1.0.0-beta.3 (6e6ee86)`.
+Het venster is gesplitst in online-update en upload van offlinepakket. Na een geslaagde lokale controle begint een offlinepakket automatisch toe te passen. In de rij "Okkey" ziet u de huidige versie en, wanneer de installatie de core-commit meldt, de korte core-SHA tussen haakjes: "Huidige versie 1.0.0-beta.3 (6e6ee86a)". Als de Enterprise-module is geïnstalleerd, doet de rij "Enterprise" hetzelfde voor de Enterprise-versie en de korte Enterprise-SHA. De korte SHA is altijd 8 tekens, zoals op de versieknop in de zijbalk. In de rij "Okkey" en op de zijbalkknop wordt de Enterprise-SHA niet getoond.
 
 Voor Okkey dekt het venster in deze release de core-onlinefeed en een core-offlinepakket. Voor Enterprise is het hoofd-upgradepad [Compose](#steps).
 
@@ -122,7 +122,7 @@ De update-agent werkt met de Okkey-installatiemap op de host - de map met `docke
 
 Het blok is "Online-update".
 
-Als netwerkcontroles uit staan (`OKKEY_UPDATE_ISOLATED=true`), worden de regels vervangen door: "Online-updates zijn uitgeschakeld door de serverbeheerder. Gebruik hieronder een offlinepakket." Details staan in [Geïsoleerde modus](#isolated-mode).
+Als netwerkcontroles uit staan (`OKKEY_UPDATE_ISOLATED=true`), staat in het blok "Online-update": "Online-updates zijn uitgeschakeld door de serverbeheerder. Gebruik hieronder een offlinepakket." De rijen "Okkey" en, wanneer de module is geïnstalleerd, "Enterprise" blijven: daarin ziet u de huidige versie en de korte SHA. Knoppen "Bijwerken" en "Negeren" ontbreken in deze modus. Details staan in [Geïsoleerde modus](#isolated-mode).
 
 Anders toont het venster een rij "Okkey". Een rij "Enterprise" is aanwezig wanneer de Enterprise-module is geïnstalleerd: die toont de huidige versie en een korte SHA wanneer de installatie er een meldt.
 
@@ -177,6 +177,16 @@ Neem het core-pakket `okkey-<version>.okpkg` uit de [openbare okkey-releases](ht
 ## Geïsoleerde modus {#isolated-mode}
 
 `OKKEY_UPDATE_ISOLATED=true` zet onlinecontroles uit, inclusief de standaard core-feed. Updates lopen dan via een offlinepakket of Compose.
+
+### Hoe in te schakelen
+
+In `~/okkey/.env` zet u `OKKEY_UPDATE_ISOLATED=true`. Bij een verse installatie staat de regel al met `false`; bij een oudere installatie voegt u die toe als die ontbreekt. Maak daarna api en update-agent opnieuw aan:
+
+```bash
+docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+```
+
+De variabele wordt gelezen bij het starten van de container; een gewone `restart` leest `.env` niet opnieuw. In het updatevenster blijven de rijen met huidige versie en korte SHA zichtbaar, er zijn geen knoppen "Bijwerken" of "Negeren", het offlinepakket blijft, en images worden niet uit het netwerk opgehaald.
 
 ### Wat te downloaden
 
@@ -273,7 +283,7 @@ curl -fsS http://127.0.0.1:4000/health
 | `password authentication failed for user "okkey"` | `POSTGRES_PASSWORD` hoort niet bij dit volume. Zet `.env` terug uit de back-up. |
 | De installer zegt dat de tag in `.env` is gelaten zoals die was | Dat gebeurt wanneer `.env` al bestaat. Bewerk de tag in het bestand zelf. |
 | `OKKEY_RESET_VOLUMES=1` staat in `.env` | Verwijder die vóór `up`. Anders worden database, Redis en MinIO gewist. |
-| Online rijen in het venster zijn leeg met `OKKEY_UPDATE_ISOLATED=true` | Gebruik een core-[offlinepakket](#isolated-mode) of Compose. |
+| Online rijen in het venster zijn leeg met `OKKEY_UPDATE_ISOLATED=true` | Dat is verwacht. De rijen met versie en korte SHA blijven. Werk bij via een core-[offlinepakket](#isolated-mode) of Compose. |
 
 ## Volgende stappen
 

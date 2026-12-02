@@ -18,9 +18,9 @@ De opdrachten hieronder gaan uit van de map `~/okkey` en het project `okkey`. Vo
 
 **Enterprise.** Het venster leest de Enterprise-feed apart van de core-feed. Zet het adres in `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Leeg betekent: de Enterprise-feed niet controleren. De variabele wordt gebruikt wanneer de Enterprise-module is geïnstalleerd.
 
-Een feed-doorverwijzing op dezelfde host is toegestaan. Een doorverwijzing naar een andere host stopt het verzoek. Een pakket-URL mag naar een andere host wijzen (bijvoorbeeld een CDN): het pakket wordt daar vandaan gedownload.
+Alleen een feed-doorverwijzing naar dezelfde origin (schema, host en poort) is toegestaan, en niet van https naar http. Een doorverwijzing naar een andere origin stopt het verzoek. Een pakket-URL mag naar een andere host wijzen (bijvoorbeeld een CDN): het pakket wordt daar vandaan gedownload.
 
-Wat u als beheerder doet: wijs de feed-URL naar de uiteindelijke host of houd doorverwijzingen op één host, of werk bij met [Docker Compose](#steps) of een offlinepakket. Bij referenties- of licentiefouten neemt u contact op met Okkey of uploadt u een nieuw licentiebestand in "Abonnement wijzigen".
+Wat u als beheerder doet: wijs de feed-URL naar het uiteindelijke adres of houd doorverwijzingen op dezelfde origin via https, of werk bij met [Docker Compose](#steps) of een offlinepakket. Bij referenties- of licentiefouten neemt u contact op met Okkey of uploadt u een nieuw licentiebestand in "Abonnement wijzigen".
 
 In het venster Systeemupdate heet de rij "Okkey". Een rij "Enterprise" verschijnt wanneer de module is geïnstalleerd. Het volledige scherm staat in [Het venster in de app](#the-window-in-the-app).
 
@@ -49,7 +49,7 @@ Open op deze machine `http://127.0.0.1:4000/health`.
 
 `OKKEY_RESET_VOLUMES=1` verwijdert Postgres-, Redis- en MinIO-gegevens. Zet die niet tijdens een upgrade.
 
-Voor de release waaraan deze installatiepagina is gepind, is `<tag>` `1.0.0-beta.3` en de git-tag `v1.0.0-beta.3`.
+Voor de release waaraan deze installatiepagina is gepind, is `<tag>` `1.0.0-beta.4` en de git-tag `v1.0.0-beta.4`.
 
 ### Enterprise
 
@@ -162,7 +162,7 @@ Onder een foutmelding dezelfde zin of een specifiekere:
 | "De enterprise-pakketondertekening is gecontroleerd, maar deze installatie kan de enterprise-module niet toepassen. Okkey is niet gewijzigd." | Er is nergens om het Enterprise-pakket op deze instantie te installeren. |
 | "Werk eerst de core bij. Dit enterprise-pakket vereist een nieuwere core, dus er is niets gewijzigd." | Het Enterprise-pakket is nieuwer dan de geïnstalleerde Okkey. |
 | "Okkey is toegepast. Enterprise is niet toegepast en is teruggedraaid." | Het gecombineerde archief heeft Okkey geïnstalleerd, en Enterprise is teruggedraaid. |
-| "De updatefeed heeft doorgestuurd naar een andere host, dus het verzoek is gestopt. Er is niets toegepast." | De feed ging naar een andere host. Wijs de feed-URL naar de uiteindelijke host, houd doorverwijzingen op één host, of werk bij met Compose of een offlinepakket. |
+| "De updatefeed heeft doorgestuurd naar een andere host, dus het verzoek is gestopt. Er is niets toegepast." | De feed ging naar een andere origin, of van https naar http. Wijs de feed-URL naar het uiteindelijke adres, houd doorverwijzingen op dezelfde origin via https, of werk bij met Compose of een offlinepakket. |
 | "De updatefeed heeft te vaak doorgestuurd. Er is niets toegepast." | De feed-doorverwijzingsketen was te lang. Vereenvoudig de feed-URL of werk bij met Compose of een offlinepakket. |
 | "De updatefeed heeft de referenties van deze installatie geweigerd. Er is niets toegepast." | De feed heeft deze installatie geweigerd. Neem contact op met Okkey of upload een nieuw licentiebestand in "Abonnement wijzigen". |
 | "De pakketdownload heeft doorgestuurd naar een andere host, dus het verzoek is gestopt. Er is niets toegepast." | De pakketdownload ging naar een andere host en is gestopt. Een pakket-URL in de feed mag al naar een andere host (CDN) wijzen; een verdere doorverwijzing tijdens de download is niet toegestaan. Wijs de pakket-URL naar de uiteindelijke host of werk bij met Compose of een offlinepakket. |
@@ -234,7 +234,7 @@ Okkey-versies volgen SemVer: `X.Y.Z`. Pre-releases voegen een suffix toe, bijvoo
 | Git-tag `vX.Y.Z` zonder suffix | `:X.Y.Z`, `:X.Y` en `:X` |
 | Een pre-release git-tag, bijvoorbeeld `v1.0.0-beta.3` | alleen `:1.0.0-beta.3` |
 
-Een installatie pint zowel de git-ref als de imagetag. Voor de opdrachten op de installatiepagina's is die pin `OKKEY_REF=v1.0.0-beta.3` en `OKKEY_IMAGE_TAG=1.0.0-beta.3`. Installaties gebruiken niet de floating tag `latest`.
+Een installatie pint zowel de git-ref als de imagetag. Voor de opdrachten op de installatiepagina's is die pin `OKKEY_REF=v1.0.0-beta.4` en `OKKEY_IMAGE_TAG=1.0.0-beta.4`. Installaties gebruiken niet de floating tag `latest`.
 
 Okkey-images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` en `ghcr.io/okkeyapp/worker`. U kunt ze pullen zonder in te loggen op de registry.
 
@@ -242,10 +242,10 @@ Openbare okkey Releases publiceren `feed.json` en `okkey-<version>.okpkg`. Een g
 
 `docker compose pull` verifieert geen imagehandtekeningen. De installer `install.sh` controleert ze na `pull` en vóór `up`. Voor een handmatige upgrade voert de beheerder cosign uit.
 
-De opdracht hieronder verifieert alleen core-images (`ghcr.io/okkeyapp/api`, `web`, `worker`). Vervang `1.0.0-beta.3` door uw tag:
+De opdracht hieronder verifieert alleen core-images (`ghcr.io/okkeyapp/api`, `web`, `worker`). Vervang `1.0.0-beta.4` door uw tag:
 
 ```bash
-digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.3)"
+digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.4)"
 cosign verify \
   --certificate-identity-regexp '^https://github\.com/okkeyapp/okkey/\.github/workflows/publish-images\.yml@refs/(?:heads/dev|tags/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \

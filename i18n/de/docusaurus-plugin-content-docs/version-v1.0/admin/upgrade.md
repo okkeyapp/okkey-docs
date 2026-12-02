@@ -18,9 +18,9 @@ Die Befehle unten gehen vom Verzeichnis `~/okkey` und vom Projekt `okkey` aus. F
 
 **Enterprise.** Das Fenster liest den Enterprise-Feed getrennt vom Core-Feed. Die Adresse setzen Sie in `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Leer bedeutet: den Enterprise-Feed nicht prüfen. Die Variable wird genutzt, wenn das Enterprise-Modul installiert ist.
 
-Eine Feed-Umleitung auf demselben Host ist erlaubt. Eine Umleitung auf einen anderen Host stoppt die Anfrage. Eine Paket-URL darf auf einen anderen Host zeigen (zum Beispiel ein CDN): das Paket wird von dort heruntergeladen.
+Eine Feed-Umleitung ist nur auf denselben Origin (Schema, Host und Port) erlaubt, und nicht von https nach http. Eine Umleitung auf einen anderen Origin stoppt die Anfrage. Eine Paket-URL darf auf einen anderen Host zeigen (zum Beispiel ein CDN): das Paket wird von dort heruntergeladen.
 
-Was Sie als Administrator tun: setzen Sie die Feed-URL auf den endgültigen Host oder halten Sie Umleitungen auf einem Host, oder aktualisieren Sie mit [Docker Compose](#steps) oder einem Offline-Paket. Bei Anmelde- oder Lizenzfehlern wenden Sie sich an Okkey oder laden Sie eine neue Lizenzdatei unter "Tarif ändern" hoch.
+Was Sie als Administrator tun: setzen Sie die Feed-URL auf die endgültige Adresse oder halten Sie Umleitungen auf demselben Origin über https, oder aktualisieren Sie mit [Docker Compose](#steps) oder einem Offline-Paket. Bei Anmelde- oder Lizenzfehlern wenden Sie sich an Okkey oder laden Sie eine neue Lizenzdatei unter "Tarif ändern" hoch.
 
 Im Fenster Systemupdate heißt die Zeile "Okkey". Eine Zeile "Enterprise" erscheint, wenn das Modul installiert ist. Der vollständige Bildschirm steht unter [Das Fenster in der App](#the-window-in-the-app).
 
@@ -49,7 +49,7 @@ docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 
 `OKKEY_RESET_VOLUMES=1` löscht Postgres-, Redis- und MinIO-Daten. Setzen Sie es während eines Upgrades nicht.
 
-Für das Release, auf das diese Installationsseite gepinnt ist, ist `<tag>` `1.0.0-beta.3` und der Git-Tag `v1.0.0-beta.3`.
+Für das Release, auf das diese Installationsseite gepinnt ist, ist `<tag>` `1.0.0-beta.4` und der Git-Tag `v1.0.0-beta.4`.
 
 ### Enterprise
 
@@ -162,7 +162,7 @@ Unter einer Fehlermeldung derselbe Satz oder ein spezifischerer:
 | "Die Enterprise-Paketsignatur wurde geprüft, aber diese Installation kann das Enterprise-Modul nicht anwenden. Okkey wurde nicht geändert." | Es gibt auf dieser Instanz keinen Ort, um das Enterprise-Paket zu installieren. |
 | "Aktualisieren Sie zuerst den Core. Dieses Enterprise-Paket benötigt einen neueren Core, daher wurde nichts geändert." | Das Enterprise-Paket ist neuer als das installierte Okkey. |
 | "Okkey wurde angewendet. Enterprise wurde nicht angewendet und zurückgerollt." | Das kombinierte Archiv hat Okkey installiert, und Enterprise wurde zurückgerollt. |
-| "Der Update-Feed hat auf einen anderen Host umgeleitet, daher wurde die Anfrage gestoppt. Nichts wurde angewendet." | Der Feed ist auf einen anderen Host gewechselt. Setzen Sie die Feed-URL auf den endgültigen Host, halten Sie Umleitungen auf einem Host, oder aktualisieren Sie mit Compose oder einem Offline-Paket. |
+| "Der Update-Feed hat auf einen anderen Host umgeleitet, daher wurde die Anfrage gestoppt. Nichts wurde angewendet." | Der Feed ist auf einen anderen Origin gewechselt oder von https nach http. Setzen Sie die Feed-URL auf die endgültige Adresse, halten Sie Umleitungen auf demselben Origin über https, oder aktualisieren Sie mit Compose oder einem Offline-Paket. |
 | "Der Update-Feed hat zu oft umgeleitet. Nichts wurde angewendet." | Die Feed-Umleitungskette war zu lang. Vereinfachen Sie die Feed-URL oder aktualisieren Sie mit Compose oder einem Offline-Paket. |
 | "Der Update-Feed hat die Anmeldedaten dieser Installation abgelehnt. Nichts wurde angewendet." | Der Feed hat diese Installation abgelehnt. Wenden Sie sich an Okkey oder laden Sie eine neue Lizenzdatei unter "Tarif ändern" hoch. |
 | "Der Paketdownload hat auf einen anderen Host umgeleitet, daher wurde die Anfrage gestoppt. Nichts wurde angewendet." | Der Paketdownload ist auf einen anderen Host gewechselt und wurde gestoppt. Eine Paket-URL im Feed darf bereits auf einen anderen Host (CDN) zeigen; eine weitere Umleitung beim Download ist nicht erlaubt. Setzen Sie die Paket-URL auf den endgültigen Host oder aktualisieren Sie mit Compose oder einem Offline-Paket. |
@@ -234,7 +234,7 @@ Okkey-Versionen folgen SemVer: `X.Y.Z`. Vorabversionen fügen ein Suffix hinzu, 
 | Git-Tag `vX.Y.Z` ohne Suffix | `:X.Y.Z`, `:X.Y` und `:X` |
 | Ein Pre-Release-Git-Tag, zum Beispiel `v1.0.0-beta.3` | nur `:1.0.0-beta.3` |
 
-Eine Installation pinnt sowohl den Git-Ref als auch den Image-Tag. Für die Befehle auf den Installationsseiten ist dieser Pin `OKKEY_REF=v1.0.0-beta.3` und `OKKEY_IMAGE_TAG=1.0.0-beta.3`. Installationen nutzen nicht den floating Tag `latest`.
+Eine Installation pinnt sowohl den Git-Ref als auch den Image-Tag. Für die Befehle auf den Installationsseiten ist dieser Pin `OKKEY_REF=v1.0.0-beta.4` und `OKKEY_IMAGE_TAG=1.0.0-beta.4`. Installationen nutzen nicht den floating Tag `latest`.
 
 Okkey-Images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` und `ghcr.io/okkeyapp/worker`. Sie können sie ohne Anmeldung an der Registry ziehen.
 
@@ -242,10 +242,10 @@ Okkey-Images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` und `ghcr.io/okkeya
 
 `docker compose pull` prüft keine Image-Signaturen. Der Installer `install.sh` prüft sie nach `pull` und vor `up`. Für ein manuelles Upgrade führt der Administrator cosign aus.
 
-Der Befehl unten prüft nur Core-Images (`ghcr.io/okkeyapp/api`, `web`, `worker`). Ersetzen Sie `1.0.0-beta.3` durch Ihren Tag:
+Der Befehl unten prüft nur Core-Images (`ghcr.io/okkeyapp/api`, `web`, `worker`). Ersetzen Sie `1.0.0-beta.4` durch Ihren Tag:
 
 ```bash
-digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.3)"
+digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.4)"
 cosign verify \
   --certificate-identity-regexp '^https://github\.com/okkeyapp/okkey/\.github/workflows/publish-images\.yml@refs/(?:heads/dev|tags/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \

@@ -18,9 +18,9 @@ The commands below assume the directory `~/okkey` and the project `okkey`. For a
 
 **Enterprise.** The window reads the Enterprise feed separately from the core feed. Set the address in `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Empty means do not check the Enterprise feed. The variable is used when the Enterprise module is installed.
 
-A feed redirect on the same host is allowed. A redirect to a different host stops the request. A package URL may point to another host (for example a CDN): the package is downloaded from there.
+Only a feed redirect to the same origin (scheme, host and port) is allowed, and not from https to http. A redirect to another origin stops the request. A package URL may point to another host (for example a CDN): the package is downloaded from there.
 
-What to do as an admin: point the feed URL at the final host or keep redirects on one host, or update with [Docker Compose](#steps) or an offline package. For credentials or license errors, contact Okkey or upload a new license file in "Change plan".
+What to do as an admin: point the feed URL at the final address or keep redirects on the same origin over https, or update with [Docker Compose](#steps) or an offline package. For credentials or license errors, contact Okkey or upload a new license file in "Change plan".
 
 In the System update window the row is named "Okkey". An "Enterprise" row appears when the module is installed. The full screen is in [The window in the app](#the-window-in-the-app).
 
@@ -49,7 +49,7 @@ On this machine, open `http://127.0.0.1:4000/health`.
 
 `OKKEY_RESET_VOLUMES=1` deletes Postgres, Redis, and MinIO data. Do not set it during an upgrade.
 
-For the release this install page is pinned to, `<tag>` is `1.0.0-beta.3` and the git tag is `v1.0.0-beta.3`.
+For the release this install page is pinned to, `<tag>` is `1.0.0-beta.4` and the git tag is `v1.0.0-beta.4`.
 
 ### Enterprise
 
@@ -162,7 +162,7 @@ Under a failure message, the same sentence or a more specific one:
 | "The enterprise package signature was checked, but this installation cannot apply the enterprise module. Okkey was not changed." | There is nowhere to install the Enterprise package on this instance. |
 | "Update core first. This enterprise package needs a newer core, so nothing was changed." | The Enterprise package is newer than the installed Okkey. |
 | "Okkey was applied. Enterprise was not applied and was rolled back." | The combined archive installed Okkey, and Enterprise rolled back. |
-| "The update feed redirected to a different host, so the request was stopped. Nothing was applied." | The feed went to a different host. Point the feed URL at the final host, keep redirects on one host, or update with Compose or an offline package. |
+| "The update feed redirected to a different host, so the request was stopped. Nothing was applied." | The feed went to another origin, or from https to http. Point the feed URL at the final address, keep redirects on the same origin over https, or update with Compose or an offline package. |
 | "The update feed redirected too many times. Nothing was applied." | The feed redirect chain was too long. Simplify the feed URL or update with Compose or an offline package. |
 | "The update feed rejected this installation's credentials. Nothing was applied." | The feed rejected this installation. Contact Okkey or upload a new license file in "Change plan". |
 | "The package download redirected to a different host, so the request was stopped. Nothing was applied." | The package download went to a different host and was stopped. A package URL in the feed may already point to another host (CDN); a further redirect during download is not allowed. Point the package URL at the final host or update with Compose or an offline package. |
@@ -234,7 +234,7 @@ Okkey versions follow SemVer: `X.Y.Z`. Pre-releases add a suffix, for example `1
 | Git tag `vX.Y.Z` with no suffix | `:X.Y.Z`, `:X.Y`, and `:X` |
 | A pre-release git tag, for example `v1.0.0-beta.3` | `:1.0.0-beta.3` only |
 
-An install pins both the git ref and the image tag. For the commands on the install pages that pin is `OKKEY_REF=v1.0.0-beta.3` and `OKKEY_IMAGE_TAG=1.0.0-beta.3`. Installs do not use the floating tag `latest`.
+An install pins both the git ref and the image tag. For the commands on the install pages that pin is `OKKEY_REF=v1.0.0-beta.4` and `OKKEY_IMAGE_TAG=1.0.0-beta.4`. Installs do not use the floating tag `latest`.
 
 Okkey images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web`, and `ghcr.io/okkeyapp/worker`. You can pull them without signing in to the registry.
 
@@ -242,10 +242,10 @@ Public okkey Releases publish `feed.json` and `okkey-<version>.okpkg`. A combine
 
 `docker compose pull` does not verify image signatures. The `install.sh` installer checks them after `pull` and before `up`. For a manual upgrade the administrator runs cosign.
 
-The command below verifies core images only (`ghcr.io/okkeyapp/api`, `web`, `worker`). Replace `1.0.0-beta.3` with your tag:
+The command below verifies core images only (`ghcr.io/okkeyapp/api`, `web`, `worker`). Replace `1.0.0-beta.4` with your tag:
 
 ```bash
-digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.3)"
+digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.4)"
 cosign verify \
   --certificate-identity-regexp '^https://github\.com/okkeyapp/okkey/\.github/workflows/publish-images\.yml@refs/(?:heads/dev|tags/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \

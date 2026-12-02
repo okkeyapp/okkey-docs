@@ -6,7 +6,7 @@ plans: [free, enterprise]
 
 # Upgrade
 
-An upgrade is the same on Free and on Enterprise. For Okkey (core) you can use the System update window, an offline package, or a manual image-tag change in Docker Compose. For the Enterprise module in this release, the main path is Compose as described below.
+An upgrade is the same on Free and on Enterprise. For Okkey (core) you can use the System update window, an offline package, or a manual image-tag change in Docker Compose. For the Enterprise module - a separate online feed in the same window, an offline package, and Compose as described below.
 
 Keep `~/okkey/.env` and the Docker volumes. Running the installer again does not change `OKKEY_IMAGE_TAG` in an existing `.env`. Edit the tag yourself.
 
@@ -16,7 +16,11 @@ The commands below assume the directory `~/okkey` and the project `okkey`. For a
 
 **Okkey (core).** The feed is published in GitHub Releases of the public [okkeyapp/okkey](https://github.com/okkeyapp/okkey/releases) repository. A public release includes `feed.json` and the `okkey-<version>.okpkg` package. By default the window reads `https://github.com/okkeyapp/okkey/releases/latest/download/feed.json`. An empty `OKKEY_UPDATE_CORE_FEED_URL` means that feed. The previous name of the same setting is `OKKEY_UPDATE_FEED_URL`.
 
-**Enterprise.** Update Enterprise with [Compose](#steps) or with an offline package issued to Enterprise customers with the Enterprise release.
+**Enterprise.** The window reads the Enterprise feed separately from the core feed. Set the address in `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Empty means do not check the Enterprise feed. The variable is used when the Enterprise module is installed.
+
+Only a feed redirect to the same origin (scheme, host and port) is allowed, and not from https to http. A redirect to another origin stops the request. A package URL may point to another host (for example a CDN): the package is downloaded from there.
+
+What to do as an admin: point the feed URL at the final address or keep redirects on the same origin over https, or update with [Docker Compose](#steps) or an offline package. For credentials or license errors, contact Okkey or upload a new license file in "Change plan".
 
 In the System update window the row is named "Okkey". An "Enterprise" row appears when the module is installed. The full screen is in [The window in the app](#the-window-in-the-app).
 
@@ -45,11 +49,11 @@ On this machine, open `http://127.0.0.1:4000/health`.
 
 `OKKEY_RESET_VOLUMES=1` deletes Postgres, Redis, and MinIO data. Do not set it during an upgrade.
 
-For the release this install page is pinned to, `<tag>` is `1.0.0-beta.3` and the git tag is `v1.0.0-beta.3`.
+For the release this install page is pinned to, `<tag>` is `1.0.0-beta.4` and the git tag is `v1.0.0-beta.4`.
 
 ### Enterprise
 
-In this release the main Enterprise upgrade path is Docker Compose.
+You can also upgrade Enterprise with Docker Compose.
 
 The public `docker-compose.prod.yml` from okkey keeps the same `api`, `web`, `worker`, and `update-agent` services. The Enterprise module replaces the `api`, `web`, and `worker` images through `OKKEY_API_IMAGE`, `OKKEY_WEB_IMAGE`, and `OKKEY_WORKER_IMAGE`. The `update-agent` service also takes its image from `OKKEY_API_IMAGE`. The tag comes from `OKKEY_ENTERPRISE_IMAGE_TAG`, or from `OKKEY_IMAGE_TAG` when that is empty. The names `enterprise-api`, `enterprise-web`, and `enterprise-worker` appear only as keys inside an Enterprise offline package; there are no separate Compose services with those names. The `update-agent` service works with the Okkey install directory on the host (`OKKEY_HOST_INSTALL_DIR` in `.env`, default `~/okkey`), where the Compose file and `.env` live. That directory is mounted into the agent: keep `.env` with the trusted verification keys there, along with the cosign materials in `cosign-offline` for an isolated install.
 
@@ -106,15 +110,15 @@ This start path has no scripts that undo a migration already recorded. Take a [b
 
 ## The window in the app {#the-window-in-the-app}
 
-The window exists only on self-hosted, on Free and on Enterprise. Anyone who is signed in can open it. The bottom of the sidebar shows the version, for example `v1.0.0-beta.3`. When the server knows the commit the core was built from, the first 8 characters of its SHA follow in parentheses: `v1.0.0-beta.3 (2bf668f3)`. The full SHA is only in the `data-commit-sha` attribute. When the version is a bare commit SHA, the sidebar shows `v0.0.0-dev` followed by the short SHA in parentheses, for example `v0.0.0-dev (2bf668f3)`. The address is `?popup=systemUpdate`.
+The window exists only on self-hosted, on Free and on Enterprise. Anyone who is signed in can open it. The bottom of the sidebar shows the version, for example `v1.0.0-beta.4`. When the server knows the commit the core was built from, the first 8 characters of its SHA follow in parentheses: `v1.0.0-beta.4 (2bf668f3)`. The full SHA is only in the `data-commit-sha` attribute. When the version is a bare commit SHA, the sidebar shows `v0.0.0-dev` followed by the short SHA in parentheses, for example `v0.0.0-dev (2bf668f3)`. The address is `?popup=systemUpdate`.
 
 While the feed has a version newer than the one already opened in this window, the version icon changes. A screen reader also hears "Update available". In the collapsed sidebar the icon stays and the version text is hidden. Opening the window clears that state for the versions it shows.
 
 The title is "System update". The text is: "Review online feed updates, or upload an offline package to apply it after a successful check." "Close" cannot be used while an update is running.
 
-The window is split into online update and offline package upload. After a successful local check, an offline package starts applying automatically. The "Okkey" row shows the current version and, when the install reports the core commit, the short core SHA in parentheses: "Current version 1.0.0-beta.3 (6e6ee86a)". When the Enterprise module is installed, the "Enterprise" row does the same for the Enterprise version and short Enterprise SHA. The short SHA is always 8 characters, the same as on the sidebar version button. The "Okkey" row and the sidebar button do not show the Enterprise SHA.
+The window is split into online update and offline package upload. After a successful local check, an offline package starts applying automatically. The "Okkey" row shows the current version and, when the install reports the core commit, the short core SHA in parentheses: "Current version 1.0.0-beta.4 (6e6ee86a)". When the Enterprise module is installed, the "Enterprise" row does the same for the Enterprise version and short Enterprise SHA. The short SHA is always 8 characters, the same as on the sidebar version button. The "Okkey" row and the sidebar button do not show the Enterprise SHA.
 
-For Okkey in this release the window covers the core online feed and a core offline package. For Enterprise the main upgrade path is [Compose](#steps).
+For Okkey in this release the window covers the core online feed and a core offline package. For Enterprise the window reads a separate online feed when `OKKEY_UPDATE_ENTERPRISE_FEED_URL` is set; [Compose](#steps) and an offline package remain available.
 
 The update agent works with the Okkey install directory on the host - the directory that holds `docker-compose.prod.yml` and `.env` (default `~/okkey`; `.env` stores the host path in `OKKEY_HOST_INSTALL_DIR` and the project name in `OKKEY_COMPOSE_PROJECT`). That directory is mounted into the `update-agent` service, so keep `.env` with the trusted verification keys there, along with the cosign materials in `cosign-offline` for an isolated install. Offline packages (`.okpkg`, `.okbundle`) are uploaded through the "System update" window from any path.
 
@@ -130,7 +134,7 @@ For Okkey a row says "Current version {'{version}'}". When the API knows the com
 
 An empty list with a core feed configured says: "This instance is up to date." With no feed: "No feed is configured. You can still upload an offline package below." A feed that could not be read says: "The update feed could not be read. Nothing was applied."
 
-How the core feed is set is in [Update feeds](#update-feeds).
+How the core and Enterprise feeds are set is in [Update feeds](#update-feeds).
 
 Only a workspace owner can apply a core feed update. Everyone else sees: "Only a workspace owner can apply an update." They have no "Update" buttons.
 
@@ -158,7 +162,13 @@ Under a failure message, the same sentence or a more specific one:
 | "The enterprise package signature was checked, but this installation cannot apply the enterprise module. Okkey was not changed." | There is nowhere to install the Enterprise package on this instance. |
 | "Update core first. This enterprise package needs a newer core, so nothing was changed." | The Enterprise package is newer than the installed Okkey. |
 | "Okkey was applied. Enterprise was not applied and was rolled back." | The combined archive installed Okkey, and Enterprise rolled back. |
-| "The enterprise license has expired." | The Enterprise license has expired. |
+| "The update feed redirected to a different host, so the request was stopped. Nothing was applied." | The feed went to another origin, or from https to http. Point the feed URL at the final address, keep redirects on the same origin over https, or update with Compose or an offline package. |
+| "The update feed redirected too many times. Nothing was applied." | The feed redirect chain was too long. Simplify the feed URL or update with Compose or an offline package. |
+| "The update feed rejected this installation's credentials. Nothing was applied." | The feed rejected this installation. Contact Okkey or upload a new license file in "Change plan". |
+| "The package download redirected to a different host, so the request was stopped. Nothing was applied." | The package download went to a different host and was stopped. A package URL in the feed may already point to another host (CDN); a further redirect during download is not allowed. Point the package URL at the final host or update with Compose or an offline package. |
+| "The package download redirected too many times. Nothing was applied." | The package download redirect chain was too long. Simplify the package URL or update with Compose or an offline package. |
+| "The package could not be downloaded from its host. Nothing was applied." | The package could not be downloaded from its host. Check that the package host is reachable, or update with Compose or an offline package. |
+| "The enterprise license has expired." | The Enterprise license has expired. Contact Okkey or upload a new license file in "Change plan". |
 | "The offline package is larger than the allowed size." | A package whose zip archive is larger than 1,000,000 bytes. |
 | "Update failed. This instance is still on the previous version." | Apply stopped. |
 
@@ -172,7 +182,7 @@ After a successful local check the package starts applying automatically. That c
 
 Someone who is not the owner, when choosing a file, sees: "Only a workspace owner can apply an update." The upload button is disabled for them.
 
-Take the core package `okkey-<version>.okpkg` from [public okkey releases](https://github.com/okkeyapp/okkey/releases). A combined `.okbundle` archive is not part of public okkey Releases: it is issued to Enterprise customers with the Enterprise release. For Enterprise upgrades in this release, the main path is [Compose](#steps).
+Take the core package `okkey-<version>.okpkg` from [public okkey releases](https://github.com/okkeyapp/okkey/releases). A combined `.okbundle` archive is not part of public okkey Releases: it is issued to Enterprise customers with the Enterprise release. For Enterprise, the online feed (see [Update feeds](#update-feeds)) and [Compose](#steps) are also available.
 
 ## Isolated mode {#isolated-mode}
 
@@ -224,7 +234,7 @@ Okkey versions follow SemVer: `X.Y.Z`. Pre-releases add a suffix, for example `1
 | Git tag `vX.Y.Z` with no suffix | `:X.Y.Z`, `:X.Y`, and `:X` |
 | A pre-release git tag, for example `v1.0.0-beta.3` | `:1.0.0-beta.3` only |
 
-An install pins both the git ref and the image tag. For the commands on the install pages that pin is `OKKEY_REF=v1.0.0-beta.3` and `OKKEY_IMAGE_TAG=1.0.0-beta.3`. Installs do not use the floating tag `latest`.
+An install pins both the git ref and the image tag. For the commands on the install pages that pin is `OKKEY_REF=v1.0.0-beta.4` and `OKKEY_IMAGE_TAG=1.0.0-beta.4`. Installs do not use the floating tag `latest`.
 
 Okkey images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web`, and `ghcr.io/okkeyapp/worker`. You can pull them without signing in to the registry.
 
@@ -232,10 +242,10 @@ Public okkey Releases publish `feed.json` and `okkey-<version>.okpkg`. A combine
 
 `docker compose pull` does not verify image signatures. The `install.sh` installer checks them after `pull` and before `up`. For a manual upgrade the administrator runs cosign.
 
-The command below verifies core images only (`ghcr.io/okkeyapp/api`, `web`, `worker`). Replace `1.0.0-beta.3` with your tag:
+The command below verifies core images only (`ghcr.io/okkeyapp/api`, `web`, `worker`). Replace `1.0.0-beta.4` with your tag:
 
 ```bash
-digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.3)"
+digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.4)"
 cosign verify \
   --certificate-identity-regexp '^https://github\.com/okkeyapp/okkey/\.github/workflows/publish-images\.yml@refs/(?:heads/dev|tags/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \

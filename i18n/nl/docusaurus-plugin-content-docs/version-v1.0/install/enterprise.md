@@ -50,9 +50,9 @@ Schermdetails staan op [Boeking wijzigen](../workspace/plan.md).
 
 ## Updates
 
-Okkey-images worden op dezelfde manier bijgewerkt als op Free. De stappen staan op [Upgrade](../admin/upgrade.md). Werk Enterprise bij met [Compose](../admin/upgrade.md#steps) of met een offlinepakket dat aan Enterprise-klanten bij de Enterprise-release wordt uitgegeven. Voor een gesloten netwerk, zie [geïsoleerde modus](../admin/upgrade.md#isolated-mode).
+Okkey-images worden op dezelfde manier bijgewerkt als op Free. De stappen staan op [Upgrade](../admin/upgrade.md). Werk Enterprise bij met de aparte [onlinefeed](../admin/upgrade.md#update-feeds), [Compose](../admin/upgrade.md#steps) of een offlinepakket. Voor een gesloten netwerk, zie [geïsoleerde modus](../admin/upgrade.md#isolated-mode).
 
-Iedereen die is ingelogd, ziet de versie onderaan de zijbalk. "Systeemupdate" opent daarvandaan. De rij "Enterprise" is aanwezig wanneer de module is geïnstalleerd: het venster toont de versie en een korte SHA wanneer de installatie er een meldt. Details voor het venster en de core-feed staan op [Upgrade](../admin/upgrade.md#the-window-in-the-app).
+Iedereen die is ingelogd, ziet de versie onderaan de zijbalk. "Systeemupdate" opent daarvandaan. De rij "Enterprise" is aanwezig wanneer de module is geïnstalleerd: het venster toont de versie en een korte SHA wanneer de installatie er een meldt. Details voor het venster en de core- en Enterprise-feeds staan op [Upgrade](../admin/upgrade.md#the-window-in-the-app).
 
 ## Wanneer de licentie eindigt {#when-the-license-ends}
 

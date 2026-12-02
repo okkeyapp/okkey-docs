@@ -6,7 +6,7 @@ plans: [free, enterprise]
 
 # Upgrade
 
-Ein Upgrade ist auf Free und auf Enterprise gleich. Für Okkey (Core) können Sie das Fenster Systemupdate, ein Offline-Paket oder eine manuelle Änderung des Image-Tags in Docker Compose nutzen. Für das Enterprise-Modul in diesem Release ist der Hauptweg Compose, wie unten beschrieben.
+Ein Upgrade ist auf Free und auf Enterprise gleich. Für Okkey (Core) können Sie das Fenster Systemupdate, ein Offline-Paket oder eine manuelle Änderung des Image-Tags in Docker Compose nutzen. Für das Enterprise-Modul - einen eigenen Online-Feed im selben Fenster, ein Offline-Paket und Compose, wie unten beschrieben.
 
 Behalten Sie `~/okkey/.env` und die Docker-Volumes. Ein erneuter Lauf des Installers ändert `OKKEY_IMAGE_TAG` in einer bestehenden `.env` nicht. Bearbeiten Sie den Tag selbst.
 
@@ -16,7 +16,11 @@ Die Befehle unten gehen vom Verzeichnis `~/okkey` und vom Projekt `okkey` aus. F
 
 **Okkey (Core).** Der Feed wird in den GitHub Releases des öffentlichen Repositories [okkeyapp/okkey](https://github.com/okkeyapp/okkey/releases) veröffentlicht. Ein öffentliches Release enthält `feed.json` und das Paket `okkey-<version>.okpkg`. Standardmäßig liest das Fenster `https://github.com/okkeyapp/okkey/releases/latest/download/feed.json`. Ein leeres `OKKEY_UPDATE_CORE_FEED_URL` bedeutet diesen Feed. Der vorherige Name derselben Einstellung ist `OKKEY_UPDATE_FEED_URL`.
 
-**Enterprise.** Aktualisieren Sie Enterprise mit [Compose](#steps) oder mit einem Offline-Paket, das Enterprise-Kunden mit dem Enterprise-Release ausgestellt wird.
+**Enterprise.** Das Fenster liest den Enterprise-Feed getrennt vom Core-Feed. Die Adresse setzen Sie in `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Leer bedeutet: den Enterprise-Feed nicht prüfen. Die Variable wird genutzt, wenn das Enterprise-Modul installiert ist.
+
+Eine Feed-Umleitung ist nur auf denselben Origin (Schema, Host und Port) erlaubt, und nicht von https nach http. Eine Umleitung auf einen anderen Origin stoppt die Anfrage. Eine Paket-URL darf auf einen anderen Host zeigen (zum Beispiel ein CDN): das Paket wird von dort heruntergeladen.
+
+Was Sie als Administrator tun: setzen Sie die Feed-URL auf die endgültige Adresse oder halten Sie Umleitungen auf demselben Origin über https, oder aktualisieren Sie mit [Docker Compose](#steps) oder einem Offline-Paket. Bei Anmelde- oder Lizenzfehlern wenden Sie sich an Okkey oder laden Sie eine neue Lizenzdatei unter "Tarif ändern" hoch.
 
 Im Fenster Systemupdate heißt die Zeile "Okkey". Eine Zeile "Enterprise" erscheint, wenn das Modul installiert ist. Der vollständige Bildschirm steht unter [Das Fenster in der App](#the-window-in-the-app).
 
@@ -45,11 +49,11 @@ docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 
 `OKKEY_RESET_VOLUMES=1` löscht Postgres-, Redis- und MinIO-Daten. Setzen Sie es während eines Upgrades nicht.
 
-Für das Release, auf das diese Installationsseite gepinnt ist, ist `<tag>` `1.0.0-beta.3` und der Git-Tag `v1.0.0-beta.3`.
+Für das Release, auf das diese Installationsseite gepinnt ist, ist `<tag>` `1.0.0-beta.4` und der Git-Tag `v1.0.0-beta.4`.
 
 ### Enterprise
 
-In diesem Release ist der Hauptweg für das Enterprise-Upgrade Docker Compose.
+Enterprise können Sie auch mit Docker Compose aktualisieren.
 
 Die öffentliche `docker-compose.prod.yml` aus okkey behält dieselben Dienste `api`, `web`, `worker` und `update-agent`. Das Enterprise-Modul ersetzt die Images von `api`, `web` und `worker` über `OKKEY_API_IMAGE`, `OKKEY_WEB_IMAGE` und `OKKEY_WORKER_IMAGE`. Der Dienst `update-agent` nimmt sein Image ebenfalls aus `OKKEY_API_IMAGE`. Der Tag kommt aus `OKKEY_ENTERPRISE_IMAGE_TAG` oder aus `OKKEY_IMAGE_TAG`, wenn das leer ist. Die Namen `enterprise-api`, `enterprise-web` und `enterprise-worker` erscheinen nur als Schlüssel in einem Enterprise-Offline-Paket; es gibt keine separaten Compose-Dienste mit diesen Namen. Der Dienst `update-agent` arbeitet mit dem Okkey-Installationsverzeichnis auf dem Host (`OKKEY_HOST_INSTALL_DIR` in `.env`, Standard `~/okkey`), wo die Compose-Datei und `.env` liegen. Dieses Verzeichnis ist in den Agent gemountet: behalten Sie dort `.env` mit den vertrauenswürdigen Prüfschlüsseln sowie die cosign-Materialien in `cosign-offline` für eine isolierte Installation.
 
@@ -106,15 +110,15 @@ Dieser Startpfad hat keine Skripte, die eine bereits eingetragene Migration rüc
 
 ## Das Fenster in der App {#the-window-in-the-app}
 
-Das Fenster gibt es nur auf self-hosted, auf Free und auf Enterprise. Jeder Angemeldete kann es öffnen. Unten in der Seitenleiste steht die Version, zum Beispiel `v1.0.0-beta.3`. Wenn der Server den Commit kennt, aus dem der Core gebaut wurde, folgen die ersten 8 Zeichen seiner SHA in Klammern: `v1.0.0-beta.3 (2bf668f3)`. Die volle SHA steht nur im Attribut `data-commit-sha`. Wenn die Version eine reine Commit-SHA ist, zeigt die Seitenleiste `v0.0.0-dev` gefolgt von der kurzen SHA in Klammern, zum Beispiel `v0.0.0-dev (2bf668f3)`. Die Adresse ist `?popup=systemUpdate`.
+Das Fenster gibt es nur auf self-hosted, auf Free und auf Enterprise. Jeder Angemeldete kann es öffnen. Unten in der Seitenleiste steht die Version, zum Beispiel `v1.0.0-beta.4`. Wenn der Server den Commit kennt, aus dem der Core gebaut wurde, folgen die ersten 8 Zeichen seiner SHA in Klammern: `v1.0.0-beta.4 (2bf668f3)`. Die volle SHA steht nur im Attribut `data-commit-sha`. Wenn die Version eine reine Commit-SHA ist, zeigt die Seitenleiste `v0.0.0-dev` gefolgt von der kurzen SHA in Klammern, zum Beispiel `v0.0.0-dev (2bf668f3)`. Die Adresse ist `?popup=systemUpdate`.
 
 Solange der Feed eine neuere Version hat als die in diesem Fenster bereits geöffnete, ändert sich das Versions-Icon. Ein Screenreader hört auch "Update verfügbar". In der eingeklappten Seitenleiste bleibt das Icon, und der Versionstext ist ausgeblendet. Das Öffnen des Fensters löscht diesen Zustand für die angezeigten Versionen.
 
 Der Titel lautet "Systemupdate". Der Text lautet: "Prüfen Sie Online-Feed-Updates oder laden Sie ein Offline-Paket hoch, das nach erfolgreicher Prüfung angewendet wird." "Schließen" kann während eines laufenden Updates nicht verwendet werden.
 
-Das Fenster ist in Online-Update und Offline-Paket-Upload geteilt. Nach erfolgreicher lokaler Prüfung beginnt ein Offline-Paket automatisch mit dem Anwenden. Die Zeile "Okkey" zeigt die aktuelle Version und, wenn die Installation den Core-Commit meldet, die kurze Core-SHA in Klammern: "Aktuelle Version 1.0.0-beta.3 (6e6ee86a)". Wenn das Enterprise-Modul installiert ist, gilt in der Zeile "Enterprise" dasselbe für die Enterprise-Version und die kurze Enterprise-SHA. Die kurze SHA hat immer 8 Zeichen, wie auf der Versions-Schaltfläche in der Seitenleiste. In der Zeile "Okkey" und auf der Seitenleisten-Schaltfläche wird die Enterprise-SHA nicht angezeigt.
+Das Fenster ist in Online-Update und Offline-Paket-Upload geteilt. Nach erfolgreicher lokaler Prüfung beginnt ein Offline-Paket automatisch mit dem Anwenden. Die Zeile "Okkey" zeigt die aktuelle Version und, wenn die Installation den Core-Commit meldet, die kurze Core-SHA in Klammern: "Aktuelle Version 1.0.0-beta.4 (6e6ee86a)". Wenn das Enterprise-Modul installiert ist, gilt in der Zeile "Enterprise" dasselbe für die Enterprise-Version und die kurze Enterprise-SHA. Die kurze SHA hat immer 8 Zeichen, wie auf der Versions-Schaltfläche in der Seitenleiste. In der Zeile "Okkey" und auf der Seitenleisten-Schaltfläche wird die Enterprise-SHA nicht angezeigt.
 
-Für Okkey deckt das Fenster in diesem Release den Core-Online-Feed und ein Core-Offline-Paket ab. Für Enterprise ist der Haupt-Upgrade-Weg [Compose](#steps).
+Für Okkey deckt das Fenster in diesem Release den Core-Online-Feed und ein Core-Offline-Paket ab. Für Enterprise liest das Fenster einen eigenen Online-Feed, wenn `OKKEY_UPDATE_ENTERPRISE_FEED_URL` gesetzt ist; [Compose](#steps) und ein Offline-Paket bleiben verfügbar.
 
 Der Update-Agent arbeitet mit dem Okkey-Installationsverzeichnis auf dem Host - dem Verzeichnis mit `docker-compose.prod.yml` und `.env` (Standard `~/okkey`; `.env` speichert den Host-Pfad in `OKKEY_HOST_INSTALL_DIR` und den Projektnamen in `OKKEY_COMPOSE_PROJECT`). Dieses Verzeichnis ist in den Dienst `update-agent` gemountet; behalten Sie dort `.env` mit den vertrauenswürdigen Prüfschlüsseln sowie die cosign-Materialien in `cosign-offline` für eine isolierte Installation. Offline-Pakete (`.okpkg`, `.okbundle`) werden über das Fenster "Systemupdate" von einem beliebigen Pfad hochgeladen.
 
@@ -130,7 +134,7 @@ Für Okkey sagt eine Zeile "Aktuelle Version {'{version}'}". Wenn die API den Co
 
 Eine leere Liste mit konfiguriertem Core-Feed sagt: "Diese Instanz ist aktuell." Ohne Feed: "Kein Feed konfiguriert. Sie können unten weiterhin ein Offline-Paket hochladen." Ein nicht lesbarer Feed sagt: "Der Update-Feed konnte nicht gelesen werden. Nichts wurde angewendet."
 
-Wie der Core-Feed gesetzt wird, steht unter [Update-Feeds](#update-feeds).
+Wie Core- und Enterprise-Feed gesetzt werden, steht unter [Update-Feeds](#update-feeds).
 
 Nur ein Arbeitsbereichseigentümer kann ein Core-Feed-Update anwenden. Alle anderen sehen: "Nur ein Arbeitsbereichseigentümer kann ein Update anwenden." Sie haben keine Schaltflächen "Aktualisieren".
 
@@ -158,7 +162,13 @@ Unter einer Fehlermeldung derselbe Satz oder ein spezifischerer:
 | "Die Enterprise-Paketsignatur wurde geprüft, aber diese Installation kann das Enterprise-Modul nicht anwenden. Okkey wurde nicht geändert." | Es gibt auf dieser Instanz keinen Ort, um das Enterprise-Paket zu installieren. |
 | "Aktualisieren Sie zuerst den Core. Dieses Enterprise-Paket benötigt einen neueren Core, daher wurde nichts geändert." | Das Enterprise-Paket ist neuer als das installierte Okkey. |
 | "Okkey wurde angewendet. Enterprise wurde nicht angewendet und zurückgerollt." | Das kombinierte Archiv hat Okkey installiert, und Enterprise wurde zurückgerollt. |
-| "Die Enterprise-Lizenz ist abgelaufen." | Die Enterprise-Lizenz ist abgelaufen. |
+| "Der Update-Feed hat auf einen anderen Host umgeleitet, daher wurde die Anfrage gestoppt. Nichts wurde angewendet." | Der Feed ist auf einen anderen Origin gewechselt oder von https nach http. Setzen Sie die Feed-URL auf die endgültige Adresse, halten Sie Umleitungen auf demselben Origin über https, oder aktualisieren Sie mit Compose oder einem Offline-Paket. |
+| "Der Update-Feed hat zu oft umgeleitet. Nichts wurde angewendet." | Die Feed-Umleitungskette war zu lang. Vereinfachen Sie die Feed-URL oder aktualisieren Sie mit Compose oder einem Offline-Paket. |
+| "Der Update-Feed hat die Anmeldedaten dieser Installation abgelehnt. Nichts wurde angewendet." | Der Feed hat diese Installation abgelehnt. Wenden Sie sich an Okkey oder laden Sie eine neue Lizenzdatei unter "Tarif ändern" hoch. |
+| "Der Paketdownload hat auf einen anderen Host umgeleitet, daher wurde die Anfrage gestoppt. Nichts wurde angewendet." | Der Paketdownload ist auf einen anderen Host gewechselt und wurde gestoppt. Eine Paket-URL im Feed darf bereits auf einen anderen Host (CDN) zeigen; eine weitere Umleitung beim Download ist nicht erlaubt. Setzen Sie die Paket-URL auf den endgültigen Host oder aktualisieren Sie mit Compose oder einem Offline-Paket. |
+| "Der Paketdownload hat zu oft umgeleitet. Nichts wurde angewendet." | Die Umleitungskette beim Paketdownload war zu lang. Vereinfachen Sie die Paket-URL oder aktualisieren Sie mit Compose oder einem Offline-Paket. |
+| "Das Paket konnte nicht von seinem Host heruntergeladen werden. Nichts wurde angewendet." | Das Paket konnte von seinem Host nicht heruntergeladen werden. Prüfen Sie, ob der Paket-Host erreichbar ist, oder aktualisieren Sie mit Compose oder einem Offline-Paket. |
+| "Die Enterprise-Lizenz ist abgelaufen." | Die Enterprise-Lizenz ist abgelaufen. Wenden Sie sich an Okkey oder laden Sie eine neue Lizenzdatei unter "Tarif ändern" hoch. |
 | "Das Offline-Paket ist größer als die erlaubte Größe." | Ein Paket, dessen Zip-Archiv größer als 1.000.000 Bytes ist. |
 | "Update fehlgeschlagen. Diese Instanz läuft weiterhin auf der vorherigen Version." | Das Anwenden wurde gestoppt. |
 
@@ -172,7 +182,7 @@ Nach erfolgreicher lokaler Prüfung beginnt das Paket automatisch mit dem Anwend
 
 Wer nicht Eigentümer ist, sieht beim Wählen einer Datei: "Nur ein Arbeitsbereichseigentümer kann ein Update anwenden." Die Upload-Schaltfläche ist für sie deaktiviert.
 
-Nehmen Sie das Core-Paket `okkey-<version>.okpkg` aus den [öffentlichen okkey Releases](https://github.com/okkeyapp/okkey/releases). Ein kombiniertes Archiv `.okbundle` ist kein Teil der öffentlichen okkey Releases: Es wird Enterprise-Kunden mit dem Enterprise-Release ausgestellt. Für Enterprise-Upgrades in diesem Release ist der Hauptweg [Compose](#steps).
+Nehmen Sie das Core-Paket `okkey-<version>.okpkg` aus den [öffentlichen okkey Releases](https://github.com/okkeyapp/okkey/releases). Ein kombiniertes Archiv `.okbundle` ist kein Teil der öffentlichen okkey Releases: Es wird Enterprise-Kunden mit dem Enterprise-Release ausgestellt. Für Enterprise sind auch der Online-Feed (siehe [Update-Feeds](#update-feeds)) und [Compose](#steps) verfügbar.
 
 ## Isolierter Modus {#isolated-mode}
 
@@ -224,7 +234,7 @@ Okkey-Versionen folgen SemVer: `X.Y.Z`. Vorabversionen fügen ein Suffix hinzu, 
 | Git-Tag `vX.Y.Z` ohne Suffix | `:X.Y.Z`, `:X.Y` und `:X` |
 | Ein Pre-Release-Git-Tag, zum Beispiel `v1.0.0-beta.3` | nur `:1.0.0-beta.3` |
 
-Eine Installation pinnt sowohl den Git-Ref als auch den Image-Tag. Für die Befehle auf den Installationsseiten ist dieser Pin `OKKEY_REF=v1.0.0-beta.3` und `OKKEY_IMAGE_TAG=1.0.0-beta.3`. Installationen nutzen nicht den floating Tag `latest`.
+Eine Installation pinnt sowohl den Git-Ref als auch den Image-Tag. Für die Befehle auf den Installationsseiten ist dieser Pin `OKKEY_REF=v1.0.0-beta.4` und `OKKEY_IMAGE_TAG=1.0.0-beta.4`. Installationen nutzen nicht den floating Tag `latest`.
 
 Okkey-Images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` und `ghcr.io/okkeyapp/worker`. Sie können sie ohne Anmeldung an der Registry ziehen.
 
@@ -232,10 +242,10 @@ Okkey-Images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` und `ghcr.io/okkeya
 
 `docker compose pull` prüft keine Image-Signaturen. Der Installer `install.sh` prüft sie nach `pull` und vor `up`. Für ein manuelles Upgrade führt der Administrator cosign aus.
 
-Der Befehl unten prüft nur Core-Images (`ghcr.io/okkeyapp/api`, `web`, `worker`). Ersetzen Sie `1.0.0-beta.3` durch Ihren Tag:
+Der Befehl unten prüft nur Core-Images (`ghcr.io/okkeyapp/api`, `web`, `worker`). Ersetzen Sie `1.0.0-beta.4` durch Ihren Tag:
 
 ```bash
-digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.3)"
+digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.4)"
 cosign verify \
   --certificate-identity-regexp '^https://github\.com/okkeyapp/okkey/\.github/workflows/publish-images\.yml@refs/(?:heads/dev|tags/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \

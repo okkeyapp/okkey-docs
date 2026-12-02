@@ -112,7 +112,7 @@ Tant que le flux a une version plus récente que celle déjà ouverte dans cette
 
 Le titre est "Mise à jour système". Le texte est : "Consultez les mises à jour du flux en ligne, ou téléversez un package hors ligne pour l'appliquer après une vérification réussie." "Fermer" ne peut pas être utilisé pendant qu'une mise à jour tourne.
 
-La fenêtre est partagée entre mise à jour en ligne et téléversement de package hors ligne. Après une vérification locale réussie, un package hors ligne commence à s'appliquer automatiquement. La ligne Okkey et, quand le module est installé, la ligne Enterprise montrent la version actuelle et, quand l'installation rapporte un commit, un SHA court entre parenthèses, par exemple `1.0.0-beta.3 (6e6ee86)`.
+La fenêtre est partagée entre mise à jour en ligne et téléversement de package hors ligne. Après une vérification locale réussie, un package hors ligne commence à s'appliquer automatiquement. La ligne "Okkey" montre la version actuelle et, quand l'installation rapporte le commit du core, le SHA court du core entre parenthèses : "Version actuelle 1.0.0-beta.3 (6e6ee86a)". Quand le module Enterprise est installé, la ligne "Enterprise" fait de même pour la version Enterprise et le SHA court Enterprise. Le SHA court fait toujours 8 caractères, comme sur le bouton de version de la barre latérale. La ligne "Okkey" et le bouton de la barre latérale n'affichent pas le SHA Enterprise.
 
 Pour Okkey dans cette release la fenêtre couvre le flux en ligne core et un package hors ligne core. Pour Enterprise le chemin principal de mise à niveau est [Compose](#steps).
 
@@ -122,7 +122,7 @@ L'agent de mise à jour travaille avec le répertoire d'installation Okkey sur l
 
 Le bloc est "Mise à jour en ligne".
 
-Si les vérifications réseau sont désactivées (`OKKEY_UPDATE_ISOLATED=true`), les lignes sont remplacées par : "Les mises à jour en ligne sont désactivées par l'administrateur du serveur. Utilisez un package hors ligne ci-dessous." Les détails sont dans [Mode isolé](#isolated-mode).
+Si les vérifications réseau sont désactivées (`OKKEY_UPDATE_ISOLATED=true`), le bloc "Mise à jour en ligne" indique : "Les mises à jour en ligne sont désactivées par l’administrateur du serveur. Utilisez un package hors ligne ci-dessous." Les lignes "Okkey" et, quand le module est installé, "Enterprise" restent : on y voit la version actuelle et le SHA court. Il n'y a pas de boutons "Mettre à jour" ni "Ignorer" dans ce mode. Les détails sont dans [Mode isolé](#isolated-mode).
 
 Sinon la fenêtre montre une ligne "Okkey". Une ligne "Enterprise" est présente quand le module Enterprise est installé : elle montre la version actuelle et un SHA court quand l'installation en rapporte un.
 
@@ -177,6 +177,16 @@ Prenez le package core `okkey-<version>.okpkg` depuis les [releases publiques ok
 ## Mode isolé {#isolated-mode}
 
 `OKKEY_UPDATE_ISOLATED=true` coupe les vérifications en ligne, y compris le flux core par défaut. Les mises à jour passent alors par un package hors ligne ou Compose.
+
+### Comment l'activer
+
+Dans `~/okkey/.env`, définissez `OKKEY_UPDATE_ISOLATED=true`. Sur une installation neuve la ligne est déjà présente avec `false` ; sur une installation plus ancienne, ajoutez-la si elle manque. Recréez ensuite api et update-agent :
+
+```bash
+docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+```
+
+La variable est lue au démarrage du conteneur ; un simple `restart` ne relit pas `.env`. Dans la fenêtre de mise à jour les lignes avec la version actuelle et le SHA court restent visibles, il n'y a pas de boutons "Mettre à jour" ni "Ignorer", le package hors ligne reste, et les images ne sont pas téléchargées depuis le réseau.
 
 ### Que télécharger
 
@@ -273,7 +283,7 @@ curl -fsS http://127.0.0.1:4000/health
 | `password authentication failed for user "okkey"` | `POSTGRES_PASSWORD` n'est pas celui de ce volume. Remettez `.env` depuis la sauvegarde. |
 | L'installateur dit que le tag dans `.env` a été laissé tel quel | C'est ce qui arrive quand `.env` existe déjà. Modifiez le tag dans le fichier vous-même. |
 | `OKKEY_RESET_VOLUMES=1` est réglé dans `.env` | Retirez-le avant `up`. Sinon la base, Redis et MinIO sont effacés. |
-| Les lignes en ligne dans la fenêtre sont vides avec `OKKEY_UPDATE_ISOLATED=true` | Utilisez un [package hors ligne](#isolated-mode) core ou Compose. |
+| Pas de boutons "Mettre à jour" ni "Ignorer" avec `OKKEY_UPDATE_ISOLATED=true` | Les lignes avec la version et le SHA court restent. Mettez à jour avec un [package hors ligne](#isolated-mode) core ou Compose. |
 
 ## Étapes suivantes
 

@@ -112,7 +112,7 @@ Solange der Feed eine neuere Version hat als die in diesem Fenster bereits geöf
 
 Der Titel lautet "Systemupdate". Der Text lautet: "Prüfen Sie Online-Feed-Updates oder laden Sie ein Offline-Paket hoch, das nach erfolgreicher Prüfung angewendet wird." "Schließen" kann während eines laufenden Updates nicht verwendet werden.
 
-Das Fenster ist in Online-Update und Offline-Paket-Upload geteilt. Nach erfolgreicher lokaler Prüfung beginnt ein Offline-Paket automatisch mit dem Anwenden. Die Okkey-Zeile und, wenn das Modul installiert ist, die Enterprise-Zeile zeigen die aktuelle Version und, wenn die Installation einen Commit meldet, eine kurze SHA in Klammern, zum Beispiel `1.0.0-beta.3 (6e6ee86)`.
+Das Fenster ist in Online-Update und Offline-Paket-Upload geteilt. Nach erfolgreicher lokaler Prüfung beginnt ein Offline-Paket automatisch mit dem Anwenden. Die Zeile "Okkey" zeigt die aktuelle Version und, wenn die Installation den Core-Commit meldet, die kurze Core-SHA in Klammern: "Aktuelle Version 1.0.0-beta.3 (6e6ee86a)". Wenn das Enterprise-Modul installiert ist, gilt in der Zeile "Enterprise" dasselbe für die Enterprise-Version und die kurze Enterprise-SHA. Die kurze SHA hat immer 8 Zeichen, wie auf der Versions-Schaltfläche in der Seitenleiste. In der Zeile "Okkey" und auf der Seitenleisten-Schaltfläche wird die Enterprise-SHA nicht angezeigt.
 
 Für Okkey deckt das Fenster in diesem Release den Core-Online-Feed und ein Core-Offline-Paket ab. Für Enterprise ist der Haupt-Upgrade-Weg [Compose](#steps).
 
@@ -122,7 +122,7 @@ Der Update-Agent arbeitet mit dem Okkey-Installationsverzeichnis auf dem Host - 
 
 Der Block heißt "Online-Update".
 
-Wenn Netzwerkprüfungen aus sind (`OKKEY_UPDATE_ISOLATED=true`), werden die Zeilen ersetzt durch: "Online-Updates sind vom Serveradministrator deaktiviert. Nutzen Sie unten ein Offline-Paket." Details stehen unter [Isolierter Modus](#isolated-mode).
+Wenn Netzwerkprüfungen aus sind (`OKKEY_UPDATE_ISOLATED=true`), steht im Block "Online-Update": "Online-Updates sind vom Serveradministrator deaktiviert. Nutzen Sie unten ein Offline-Paket." Die Zeilen "Okkey" und, wenn das Modul installiert ist, "Enterprise" bleiben: darin sind die aktuelle Version und die kurze SHA zu sehen. Schaltflächen "Aktualisieren" und "Ignorieren" gibt es in diesem Modus nicht. Details stehen unter [Isolierter Modus](#isolated-mode).
 
 Sonst zeigt das Fenster eine Zeile "Okkey". Eine Zeile "Enterprise" ist vorhanden, wenn das Enterprise-Modul installiert ist: Sie zeigt die aktuelle Version und eine kurze SHA, wenn die Installation eine meldet.
 
@@ -177,6 +177,16 @@ Nehmen Sie das Core-Paket `okkey-<version>.okpkg` aus den [öffentlichen okkey R
 ## Isolierter Modus {#isolated-mode}
 
 `OKKEY_UPDATE_ISOLATED=true` schaltet Online-Prüfungen aus, einschließlich des Standard-Core-Feeds. Updates laufen dann über ein Offline-Paket oder Compose.
+
+### So schalten Sie ihn ein
+
+In `~/okkey/.env` setzen Sie `OKKEY_UPDATE_ISOLATED=true`. Bei einer frischen Installation ist die Zeile bereits mit `false` vorhanden; bei einer älteren Installation fügen Sie sie hinzu, falls sie fehlt. Erstellen Sie dann api und update-agent neu:
+
+```bash
+docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+```
+
+Die Variable wird beim Start des Containers gelesen; ein einfaches `restart` liest `.env` nicht erneut. Im Update-Fenster bleiben die Zeilen mit aktueller Version und kurzer SHA sichtbar, es gibt keine Schaltflächen "Aktualisieren" oder "Ignorieren", das Offline-Paket bleibt, und Images werden nicht aus dem Netzwerk gezogen.
 
 ### Was heruntergeladen wird
 
@@ -273,7 +283,7 @@ curl -fsS http://127.0.0.1:4000/health
 | `password authentication failed for user "okkey"` | `POSTGRES_PASSWORD` gehört nicht zu diesem Volume. Stellen Sie `.env` aus dem Backup wieder her. |
 | Der Installer sagt, der Tag in `.env` sei unverändert geblieben | Das passiert, wenn `.env` bereits existiert. Bearbeiten Sie den Tag in der Datei selbst. |
 | `OKKEY_RESET_VOLUMES=1` ist in `.env` gesetzt | Entfernen Sie es vor `up`. Sonst werden Datenbank, Redis und MinIO gelöscht. |
-| Online-Zeilen im Fenster sind leer bei `OKKEY_UPDATE_ISOLATED=true` | Nutzen Sie ein Core-[Offline-Paket](#isolated-mode) oder Compose. |
+| Keine Schaltflächen "Aktualisieren" und "Ignorieren" bei `OKKEY_UPDATE_ISOLATED=true` | Die Zeilen mit Version und kurzer SHA bleiben. Aktualisieren Sie über ein Core-[Offline-Paket](#isolated-mode) oder Compose. |
 
 ## Nächste Schritte
 

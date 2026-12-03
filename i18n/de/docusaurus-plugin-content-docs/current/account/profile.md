@@ -20,7 +20,7 @@ Die Seitenüberschrift lautet "Allgemeine Einstellungen". Der Block "Kontosicher
 | --- | --- |
 | "Vorname", "Nachname" | Die Felder speichern von selbst. Toast: "Gespeichert". |
 | E-Mail | "E-Mail ändern" öffnet "E-Mail ändern". |
-| "Sprache" | Russisch und Englisch. Derselbe Schalter "Sprache" steht im Web-Header. |
+| "Sprache" | Deutsch, English, Español, Français, Nederlands, Português (Brasil), Русский. Derselbe Schalter "Sprache" steht im Web-Header. |
 | "Wohnregion" | Eine Liste mit der Suche "Region suchen…". |
 
 ### E-Mail ändern

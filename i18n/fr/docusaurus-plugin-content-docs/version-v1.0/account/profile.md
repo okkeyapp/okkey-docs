@@ -20,7 +20,7 @@ Le titre de page est "Paramètres généraux". Le bloc "Sécurité du compte" es
 | --- | --- |
 | "Prénom", "Nom" | Les champs s'enregistrent tout seuls. Toast : "Enregistré". |
 | E-mail | "Changer l'e-mail" ouvre "Changer l'e-mail". |
-| "Langue" | Russe et anglais. Le même commutateur "Langue" est dans l'en-tête web. |
+| "Langue" | Deutsch, English, Español, Français, Nederlands, Português (Brasil), Русский. Le même commutateur "Langue" est dans l'en-tête web. |
 | "Région de résidence" | Une liste avec la recherche "Rechercher une région…". |
 
 ### Changer l'e-mail

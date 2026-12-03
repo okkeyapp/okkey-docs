@@ -84,7 +84,7 @@ Groupe "Par alphabet :" :
 
 | Élément | Ordre |
 | --- | --- |
-| "Alphabet" | Par titre. L'ordre des lettres suit la langue de l'interface. |
+| "Alphabet" | Par titre. L'ordre des lettres suit l'alphabet russe aussi dans l'interface anglaise. |
 | "Alphabet inversé" | L'ordre inverse. |
 
 Les sections alphabétiques sont la première lettre du titre en majuscule de la langue de l'interface. Si le premier caractère n'est pas une lettre, la section est `#`. `#` vient toujours avant les lettres dans l'ordre des sections. Dans une section, l'ordre des lignes est le tri sélectionné.

@@ -84,7 +84,7 @@ Gruppe "Nach Alphabet:":
 
 | Eintrag | Reihenfolge |
 | --- | --- |
-| "Alphabet" | Nach Titel. Die Buchstabenreihenfolge folgt der Sprache der Oberfläche. |
+| "Alphabet" | Nach Titel. Die Buchstabenreihenfolge folgt auch in der englischen Oberfläche dem russischen Alphabet. |
 | "Umgekehrtes Alphabet" | Die umgekehrte Reihenfolge. |
 
 Alphabetabschnitte sind der erste Buchstabe des Titels in Großschreibung der Oberflächensprache. Wenn das erste Zeichen kein Buchstabe ist, ist der Abschnitt `#`. `#` kommt in der Abschnittsreihenfolge immer vor Buchstaben. Innerhalb eines Abschnitts ist die Zeilenreihenfolge die gewählte Sortierung.

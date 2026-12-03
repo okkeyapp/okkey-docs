@@ -84,7 +84,7 @@ Group "By alphabet:":
 
 | Item | Order |
 | --- | --- |
-| "Alphabet" | By title. Letter order follows the Russian alphabet in the English interface too. |
+| "Alphabet" | By title. Letter order follows the interface language. |
 | "Reverse alphabet" | The reverse order. |
 
 Alphabet sections are the first letter of the title in the uppercase of the interface language. If the first character is not a letter, the section is `#`. `#` always comes before letters in section order. Inside a section, row order is the selected sort.

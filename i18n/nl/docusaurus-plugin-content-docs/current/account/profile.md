@@ -20,7 +20,7 @@ De paginakop is "Algemene instellingen". Het blok "Accountbeveiliging" staat bov
 | --- | --- |
 | "Voornaam", "Achternaam" | De velden slaan vanzelf op. Toast: "Opgeslagen". |
 | E-mail | "E-mailadres wijzigen" opent "E-mailadres wijzigen". |
-| "Taal" | Russisch en Engels. Dezelfde schakelaar "Taal" staat in de webheader. |
+| "Taal" | Deutsch, English, Español, Français, Nederlands, Português (Brasil), Русский. Dezelfde schakelaar "Taal" staat in de webheader. |
 | "Woonregio" | Een lijst met de zoekopdracht "Regio zoeken...". |
 
 ### E-mailadres wijzigen

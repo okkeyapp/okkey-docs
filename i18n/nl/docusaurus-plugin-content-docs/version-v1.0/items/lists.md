@@ -84,7 +84,7 @@ Groep "Op alfabet:":
 
 | Item | Volgorde |
 | --- | --- |
-| "Alfabet" | Op titel. De lettervolgorde volgt ook in de Engelse interface het Russische alfabet. |
+| "Alfabet" | Op titel. De lettervolgorde volgt de interfacetaal. |
 | "Omgekeerd alfabet" | De omgekeerde volgorde. |
 
 Alfabetsecties zijn de eerste letter van de titel in hoofdletters van de interfacetaal. Als het eerste teken geen letter is, is de sectie `#`. `#` komt in de sectievolgorde altijd vóór letters. Binnen een sectie is de rijvolgorde de gekozen sortering.

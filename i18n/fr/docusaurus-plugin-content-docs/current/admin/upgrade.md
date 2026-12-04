@@ -225,6 +225,21 @@ En mode isolé les images ne sont pas téléchargées depuis le réseau. Les ima
 
 Seul un propriétaire de l'espace de travail peut appliquer. Faites d'abord une [sauvegarde](./backup-restore.md). Pour Enterprise sur une installation isolée, utilisez [Compose](#steps) et les packages délivrés avec la release Enterprise.
 
+## Changement de la clé publique de confiance pour les packages de mise à jour core
+
+Si la clé publique de confiance utilisée pour vérifier les packages de mise à jour core a changé, sur un système déjà installé remplacez-la dans `~/okkey/.env` avant d'appliquer un package signé avec la nouvelle clé.
+
+1. Dans `~/okkey/.env`, remplacez la valeur de `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` par la nouvelle clé publique. C'est une clé SPKI PEM Ed25519, avec les lignes `-----BEGIN PUBLIC KEY-----` et `-----END PUBLIC KEY-----`. Dans `.env`, vous pouvez écrire la clé sur une seule ligne, avec `\n` à la place des sauts de ligne.
+2. Recréez `api` et `update-agent`. Un simple `docker compose restart` ne recharge pas le fichier `.env`.
+
+```bash
+docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+```
+
+3. Appliquez ensuite le package de mise à jour core.
+
+L'installation vérifie un package avec une seule clé de confiance. Après le remplacement, cette installation n'acceptera pas un package signé avec la clé précédente. `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` ne fait pas partie de ce changement.
+
 ## Versions et releases {#versions-and-releases}
 
 Les versions Okkey suivent SemVer : `X.Y.Z`. Les préversions ajoutent un suffixe, par exemple `1.0.0-beta.3` ou `1.0.0-rc.1`.

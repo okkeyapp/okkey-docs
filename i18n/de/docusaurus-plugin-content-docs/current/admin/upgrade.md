@@ -225,6 +225,21 @@ Im isolierten Modus werden Images nicht aus dem Netzwerk heruntergeladen. Die be
 
 Nur ein Eigentümer des Arbeitsbereichs kann anwenden. Erstellen Sie zuerst ein [Backup](./backup-restore.md). Für Enterprise auf einer isolierten Installation nutzen Sie [Compose](#steps) und die mit dem Enterprise-Release ausgegebenen Pakete.
 
+## Wechsel des vertrauenswürdigen öffentlichen Schlüssels für Core-Update-Pakete
+
+Wenn sich der vertrauenswürdige öffentliche Schlüssel zur Prüfung von Core-Update-Paketen geändert hat, ersetzen Sie ihn auf einem bereits installierten System in `~/okkey/.env`, bevor Sie ein Paket anwenden, das mit dem neuen Schlüssel signiert ist.
+
+1. Ersetzen Sie in `~/okkey/.env` den Wert von `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` durch den neuen öffentlichen Schlüssel. Das ist ein SPKI PEM Ed25519, einschließlich der Zeilen `-----BEGIN PUBLIC KEY-----` und `-----END PUBLIC KEY-----`. In `.env` können Sie den Schlüssel in einer Zeile schreiben, mit `\n` statt Zeilenumbrüchen.
+2. Erstellen Sie `api` und `update-agent` neu. Ein einfaches `docker compose restart` lädt die Datei `.env` nicht neu.
+
+```bash
+docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+```
+
+3. Wenden Sie danach das Core-Update-Paket an.
+
+Die Installation prüft ein Paket nur mit einem vertrauenswürdigen Schlüssel. Nach dem Austausch akzeptiert diese Installation kein Paket, das mit dem vorherigen Schlüssel signiert ist. `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` ist von diesem Wechsel nicht betroffen.
+
 ## Versionen und Releases {#versions-and-releases}
 
 Okkey-Versionen folgen SemVer: `X.Y.Z`. Vorabversionen fügen ein Suffix hinzu, zum Beispiel `1.0.0-beta.3` oder `1.0.0-rc.1`.

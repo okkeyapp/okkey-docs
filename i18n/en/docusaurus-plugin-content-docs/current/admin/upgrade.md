@@ -225,6 +225,21 @@ In isolated mode images are not downloaded from the network. The required images
 
 Only a workspace owner can apply. Take a [backup](./backup-restore.md) first. For Enterprise on an isolated install, use [Compose](#steps) and the packages issued with the Enterprise release.
 
+## Changing the trusted public key for core update packages
+
+If the trusted public key used to verify core update packages has changed, on an already installed system replace it in `~/okkey/.env` before you apply a package signed with the new key.
+
+1. In `~/okkey/.env`, replace the value of `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` with the new public key. This is an SPKI PEM Ed25519 key, including the lines `-----BEGIN PUBLIC KEY-----` and `-----END PUBLIC KEY-----`. In `.env` you can write the key on one line, with `\n` instead of line breaks.
+2. Recreate `api` and `update-agent`. A plain `docker compose restart` does not reload `.env`.
+
+```bash
+docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+```
+
+3. After that, apply the core update package.
+
+The installation verifies a package with only one trusted key. After the replacement, this installation will not accept a package signed with the previous key. `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` is not part of this change.
+
 ## Versions and releases {#versions-and-releases}
 
 Okkey versions follow SemVer: `X.Y.Z`. Pre-releases add a suffix, for example `1.0.0-beta.3` or `1.0.0-rc.1`.

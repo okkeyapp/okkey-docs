@@ -225,6 +225,21 @@ In geïsoleerde modus worden images niet vanaf het netwerk gedownload. De vereis
 
 Alleen een werkruimteeigenaar kan toepassen. Maak eerst een [back-up](./backup-restore.md). Voor Enterprise op een geïsoleerde installatie gebruikt u [Compose](#steps) en de pakketten die bij de Enterprise-release zijn uitgegeven.
 
+## Wijzigen van de vertrouwde openbare sleutel voor core-updatepakketten
+
+Als de vertrouwde openbare sleutel voor het controleren van core-updatepakketten is gewijzigd, vervang die dan op een al geïnstalleerd systeem in `~/okkey/.env` voordat u een pakket toepast dat met de nieuwe sleutel is ondertekend.
+
+1. Vervang in `~/okkey/.env` de waarde van `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` door de nieuwe openbare sleutel. Dit is een SPKI PEM Ed25519, samen met de regels `-----BEGIN PUBLIC KEY-----` en `-----END PUBLIC KEY-----`. In `.env` kunt u de sleutel op één regel schrijven, met `\n` in plaats van regeleinden.
+2. Maak `api` en `update-agent` opnieuw aan. Een gewone `docker compose restart` leest het bestand `.env` niet opnieuw.
+
+```bash
+docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+```
+
+3. Pas daarna het core-updatepakket toe.
+
+De installatie controleert een pakket met slechts één vertrouwde sleutel. Na de vervanging accepteert deze installatie geen pakket dat met de vorige sleutel is ondertekend. `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` hoort niet bij deze wijziging.
+
 ## Versies en releases {#versions-and-releases}
 
 Okkey-versies volgen SemVer: `X.Y.Z`. Pre-releases voegen een suffix toe, bijvoorbeeld `1.0.0-beta.3` of `1.0.0-rc.1`.

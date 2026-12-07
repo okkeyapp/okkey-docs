@@ -46,7 +46,7 @@ Fichier : "Téléverser un fichier", "Supprimer le fichier". La limite de taille
 
 Une date ouvre un calendrier.
 
-Le texte multiligne peut être mis en forme. Sélectionnez le texte et une barre apparaît au-dessus : style de paragraphe (normal et trois niveaux de titre), gras, italique, barré, souligné, listes à puces et numérotées, lien, surlignage, code en ligne, bloc de code, citation. Le texte est enregistré en Markdown. En mode lecture, la mise en forme s'affiche prête, et un bloc de code a un bouton de copie. L'extension montre le texte mis en forme, et la modification de l'élément s'ouvre dans le web.
+Le texte multiligne peut être mis en forme. Sélectionnez le texte et une barre apparaît au-dessus : style de paragraphe (normal et trois niveaux de titre), gras, italique, barré, souligné, listes à puces et numérotées, lien, surlignage, code en ligne, bloc de code, citation. Le texte est enregistré en Markdown. En mode lecture, la mise en forme s'affiche prête, et un bloc de code a un bouton de copie. L'extension montre le texte mis en forme, et la modification de l'élément s'ouvre dans l'application web.
 
 Le TOTP montre le code et le temps restant. Dans le menu du champ : "Saisir un nouveau secret TOTP".
 

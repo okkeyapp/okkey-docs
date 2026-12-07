@@ -64,7 +64,7 @@ When the server is back, the banner goes away and the actions work again without
 
 "HTTP basic authentication" - when a site shows the browser's own username and password window (not a form on the page), Okkey can offer a matching login. This setting exists only in the extension, not in the web app. It is off by default: the extension stays out of the way, and the browser shows its own dialog.
 
-When it is on, every such request opens "Sign in with a saved login?" with the site address and the matching item. The password is sent only after "Use this login". "Not now", closing the window, or no response for about a minute and a half leaves the browser's own dialog; the secret is not filled. The match is the scheme, host, and port: http does not match https, and a different port does not match. On http, "Unencrypted connection" appears first; without a second confirmation ("Send password anyway") the secret is not sent. There is no "always for this site" option.
+When it is on, "Sign in with a saved login?" with the site address and the matching item opens only when there is a matching saved login for the site (same scheme, host, and port). Without a matching login, the browser shows its usual prompt. The password is sent only after "Use this login". "Not now", closing the window, or no response for about a minute and a half leaves the browser's own dialog; the secret is not filled. The match is the scheme, host, and port: http does not match https, and a different port does not match. On http, "Unencrypted connection" appears first; without a second confirmation ("Send password anyway") the secret is not sent. There is no "always for this site" option.
 
 ### Unlock
 
@@ -94,7 +94,7 @@ The three generators match [Tools](../tools/generator.md): "Password", "Passphra
 
 ## Autofill
 
-On a page, the extension fills values from a matching item while the vault is unlocked. For the "Login / Password" category this is the username, password, and one-time code: on sign-in, registration, and password-change forms, including a sign-in that spans several steps or a one-time code split across several boxes. After filling a sign-in form, the extension submits it. Hidden fields and fields on another site's page are not filled.
+On a page, the extension fills values from a matching item while the vault is unlocked. For the "Login / Password" category this is the username and password on the sign-in form, and the one-time code on the code step, including a sign-in that spans several steps or a one-time code split across several boxes. On registration and password-change forms the extension offers "Personal data" and the password generator instead. After filling a sign-in form, the extension submits it. Hidden fields and fields on another site's page are not filled.
 
 The same suggestions also work for other categories, including "Credit card", "Personal data", "Passport", "Bank account", "Database", "Loyalty card", "Vehicle", and "Travel booking". The list offers only items of the matching category: usernames and passwords are not filled into these fields. "Loyalty card", "Vehicle", and "Travel booking" have no "Website URL" field, so they are offered on any page where the extension recognizes that kind of form. The "notes" field is not filled. After filling these three categories, the form is not submitted.
 

@@ -36,7 +36,7 @@ Libellés des types que vous pouvez ajouter :
 
 "Mot de passe" et CVC sont déjà sur les préréglages "Identifiant / Mot de passe" et "Carte de crédit".
 
-"Carte de fidélité", "Véhicule" et "Réservation de voyage" sont construits à partir de "Texte", "Date", "Sélection" et "Texte multiligne". Ils n'ont pas de champ URL, donc les modes de remplissage automatique de l'extension ne s'y appliquent pas.
+"Carte de fidélité", "Véhicule" et "Réservation de voyage" sont construits à partir de "Texte", "Date", "Sélection" et "Texte multiligne". "Carte de fidélité", "Véhicule" et "Réservation de voyage" n'ont pas de champ "URL du site". Les modes "Remplir sur tout le site", "Remplir uniquement sur cette URL" et "Pas de remplissage automatique" ne s'y appliquent pas : l'extension propose ces éléments sur toute page où elle reconnaît un formulaire de cette catégorie.
 
 Une adresse se découpe en "Rue", "Maison / bâtiment", "Appartement", "Ville / commune", "État / province", "Code postal", "Pays". Recherche de pays : "Rechercher des pays", vide - "Aucun pays trouvé".
 

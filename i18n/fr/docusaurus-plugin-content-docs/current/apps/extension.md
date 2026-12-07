@@ -50,6 +50,13 @@ Le menu a le changement d'espace de travail, les coffres, les dossiers et la dé
 | "Délai d'inactivité de l'appareil" | Après une pause, le coffre se verrouille. | 60, 300, 900, 1800, 3600 ou 14400 secondes. |
 | "Verrouiller le coffre lorsque l'appareil se verrouille" | Le coffre se verrouille lorsque l'appareil entre en veille. | Un interrupteur. |
 | "Vider le presse-papiers" | Un mot de passe copié est effacé du presse-papiers. | "Jamais", 10, 30, 60, 120 ou 300 secondes. |
+| "HTTP basic authentication" | Quand un site affiche la fenêtre du navigateur pour le nom d'utilisateur et le mot de passe, Okkey peut proposer un identifiant correspondant. Uniquement dans l'extension, pas dans l'application web. | Désactivé par défaut. |
+
+#### HTTP basic authentication
+
+"HTTP basic authentication" - quand un site affiche la fenêtre propre du navigateur pour le nom d'utilisateur et le mot de passe (pas un formulaire sur la page), Okkey peut proposer un identifiant correspondant. Ce paramètre n'existe que dans l'extension, pas dans l'application web. Il est désactivé par défaut : l'extension n'intervient pas, et le navigateur affiche sa propre boîte de dialogue.
+
+Lorsqu'il est activé, chaque demande de ce type ouvre "Sign in with a saved login?" avec l'adresse du site et l'élément correspondant. Le mot de passe n'est envoyé qu'après "Use this login". "Pas maintenant", la fermeture de la fenêtre ou l'absence de réponse pendant environ une minute et demie laisse la boîte de dialogue propre du navigateur ; le secret n'est pas rempli. La correspondance porte sur le schéma, l'hôte et le port : http ne correspond pas à https, et un port différent ne correspond pas. En http, "Unencrypted connection" apparaît d'abord ; sans une seconde confirmation ("Send password anyway"), le secret n'est pas envoyé. Il n'y a pas d'option "always for this site".
 
 ### Déverrouiller
 
@@ -79,7 +86,11 @@ Les trois générateurs correspondent à [Outils](../tools/generator.md) : "Mot 
 
 ## Remplissage automatique
 
-Sur une page, l'extension remplit l'identifiant, le mot de passe et le code à usage unique pour la catégorie "Identifiant / Mot de passe". Le champ "URL du site" a trois modes :
+Sur une page, l'extension remplit les valeurs d'un élément correspondant tant que le coffre est déverrouillé. Pour la catégorie "Identifiant / Mot de passe", il s'agit de l'identifiant, du mot de passe et du code à usage unique : sur les formulaires de connexion, d'inscription et de changement de mot de passe, y compris une connexion en plusieurs étapes ou un code à usage unique réparti sur plusieurs cases. Après avoir rempli un formulaire de connexion, l'extension l'envoie. Les champs masqués et les champs sur la page d'un autre site ne sont pas remplis.
+
+Les mêmes suggestions fonctionnent aussi pour d'autres catégories, dont "Carte de crédit", "Données personnelles", "Passeport", "Compte bancaire", "Base de données", "Carte de fidélité", "Véhicule" et "Réservation de voyage". La liste ne propose que des éléments de la catégorie correspondante : les identifiants et les mots de passe ne sont pas remplis dans ces champs. "Carte de fidélité", "Véhicule" et "Réservation de voyage" n'ont pas de champ "URL du site", ils sont donc proposés sur toute page où l'extension reconnaît ce type de formulaire. Le champ "notes" n'est pas rempli. Après le remplissage de ces trois catégories, le formulaire n'est pas envoyé.
+
+Le champ "URL du site" a trois modes :
 
 - "Remplir sur tout le site"
 - "Remplir uniquement sur cette URL"

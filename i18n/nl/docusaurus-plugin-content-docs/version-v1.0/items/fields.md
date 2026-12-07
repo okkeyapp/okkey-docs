@@ -36,7 +36,7 @@ Labels van typen die u kunt toevoegen:
 
 "Wachtwoord" en CVC staan al op de presets "Login / Wachtwoord" en "Creditcard".
 
-"Klantenkaart", "Voertuig" en "Reisboeking" zijn opgebouwd uit "Tekst", "Datum", "Selectie" en "Tekst over meerdere regels". Ze hebben geen URL-veld, dus automatische invulmodi van de extensie gelden niet voor hen.
+"Klantenkaart", "Voertuig" en "Reisboeking" zijn opgebouwd uit "Tekst", "Datum", "Selectie" en "Tekst over meerdere regels". "Klantenkaart", "Voertuig" en "Reisboeking" hebben geen veld "Website-URL". De modi "Op de hele site toepassen", "Alleen op deze URL invullen" en "Niet automatisch invullen" gelden niet voor hen: de extensie biedt deze items aan op elke pagina waar ze een formulier van die categorie herkent.
 
 Een adres splits zich in "Straat", "Huis / gebouw", "Appartement", "Plaats/stad/wijk", "Provincie/staat", "Postcode", "Land". Landen zoeken: "Landen zoeken", leeg - "Geen landen gevonden".
 

@@ -36,7 +36,7 @@ Labels of types you can add:
 
 "Password" and CVC are already on the "Login / Password" and "Credit card" presets.
 
-"Loyalty card", "Vehicle", and "Travel booking" are built from "Text", "Date", "Select", and "Multiline text". They have no URL field, so extension autofill modes do not apply to them.
+"Loyalty card", "Vehicle", and "Travel booking" are built from "Text", "Date", "Select", and "Multiline text". "Loyalty card", "Vehicle", and "Travel booking" have no "Website URL" field. The "Fill on entire site", "Fill only on this URL", and "No autofill" modes do not apply to them: the extension offers these items on any page where it recognizes a form of that category.
 
 An address splits into "Street", "House / building", "Apartment", "City/Town/Suburb", "State/Province", "ZIP/Postal code", "Country". Country search: "Search countries", empty - "No countries found".
 

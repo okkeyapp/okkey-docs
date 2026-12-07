@@ -46,7 +46,7 @@ Datei: "Datei hochladen", "Datei löschen". Größenlimit und Erweiterungen komm
 
 Ein Datum öffnet einen Kalender.
 
-Mehrzeiliger Text kann formatiert werden. Markieren Sie den Text, darüber erscheint eine Leiste: Absatzstil (normal und drei Überschriftenebenen), fett, kursiv, durchgestrichen, unterstrichen, Aufzählungs- und nummerierte Liste, Link, Hervorhebung, Inline-Code, Codeblock, Zitat. Der Text wird als Markdown gespeichert. Im Ansichtsmodus wird die Formatierung fertig angezeigt, und ein Codeblock hat eine Kopier-Schaltfläche. Die Erweiterung zeigt den formatierten Text, und das Bearbeiten des Eintrags öffnet sich im Web.
+Mehrzeiliger Text kann formatiert werden. Markieren Sie den Text, darüber erscheint eine Leiste: Absatzstil (normal und drei Überschriftenebenen), fett, kursiv, durchgestrichen, unterstrichen, Aufzählungs- und nummerierte Liste, Link, Hervorhebung, Inline-Code, Codeblock, Zitat. Der Text wird als Markdown gespeichert. Im Ansichtsmodus wird die Formatierung fertig angezeigt, und ein Codeblock hat eine Kopier-Schaltfläche. Die Erweiterung zeigt den formatierten Text, und das Bearbeiten des Eintrags öffnet sich in der Web-App.
 
 TOTP zeigt den Code und die verbleibende Zeit. Im Feldmenü: "Neues TOTP-Geheimnis eingeben".
 

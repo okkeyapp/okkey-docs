@@ -46,7 +46,7 @@ File: "Upload file", "Delete file". Size limit and extensions come from the work
 
 A date opens a calendar.
 
-Multiline text can be formatted. Select the text and a bar appears above it: paragraph style (normal and three heading levels), bold, italic, strikethrough, underline, bulleted and numbered lists, link, highlight, inline code, code block, quote. The text is saved as Markdown. In view mode the formatting is shown ready-made, and a code block has a copy button. The extension shows the formatted text, and editing the item opens in web.
+Multiline text can be formatted. Select the text and a bar appears above it: paragraph style (normal and three heading levels), bold, italic, strikethrough, underline, bulleted and numbered lists, link, highlight, inline code, code block, quote. The text is saved as Markdown. In view mode the formatting is shown ready-made, and a code block has a copy button. The extension shows the formatted text, and editing the item opens in the web app.
 
 TOTP shows the code and the remaining time. In the field menu: "Enter new TOTP secret".
 

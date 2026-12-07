@@ -46,7 +46,7 @@ Bestand: "Bestand uploaden", "Bestand wissen". Grootte limiet en extensies komen
 
 Een datum opent een kalender.
 
-Tekst over meerdere regels kan worden opgemaakt. Selecteer de tekst en er verschijnt een balk erboven: alinea-stijl (normaal en drie kopniveaus), vet, cursief, doorhalen, onderstrepen, lijsten met opsommingstekens en genummerde lijsten, link, markering, inline-code, codeblok, citaat. De tekst wordt als Markdown opgeslagen. In weergavemodus wordt de opmaak kant-en-klaar getoond, en een codeblok heeft een kopieerknop. De extensie toont de opgemaakte tekst, en het bewerken van het item opent in web.
+Tekst over meerdere regels kan worden opgemaakt. Selecteer de tekst en er verschijnt een balk erboven: alinea-stijl (normaal en drie kopniveaus), vet, cursief, doorhalen, onderstrepen, lijsten met opsommingstekens en genummerde lijsten, link, markering, inline-code, codeblok, citaat. De tekst wordt als Markdown opgeslagen. In weergavemodus wordt de opmaak kant-en-klaar getoond, en een codeblok heeft een kopieerknop. De extensie toont de opgemaakte tekst, en het bewerken van het item opent in de web-app.
 
 TOTP toont de code en de resterende tijd. In het veldmenu: "Voer een nieuw TOTP-geheim in".
 

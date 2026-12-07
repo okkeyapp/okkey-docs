@@ -38,6 +38,8 @@ Login and website fields:
 
 A URL defaults to "Fill on entire site". More URLs are added with "Add URL". TOTP is not in the preset; it is added separately ("Add TOTP") when needed.
 
+In edit mode, the "Sign in with" button adds a section for signing in through another account, for example Google. In the section pick a login in "Search items", the list shows logins only. "Add account" adds another login, there can be several. If at least one account is selected, the login and password can stay empty. In view mode the linked login has "Open item".
+
 ### API credentials
 
 | Field | Type | Required | Deletable |

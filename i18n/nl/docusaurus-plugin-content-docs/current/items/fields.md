@@ -32,6 +32,7 @@ Labels van typen die u kunt toevoegen:
 | "TOTP" |
 | "Herstelcodes" |
 | "Bestand" |
+| "Item" |
 
 "Wachtwoord" en CVC staan al op de presets "Login / Wachtwoord" en "Creditcard".
 
@@ -41,7 +42,11 @@ Een adres splits zich in "Straat", "Huis / gebouw", "Appartement", "Plaats/stad/
 
 Bestand: "Bestand uploaden", "Bestand wissen". Grootte limiet en extensies komen uit de werkruimte-instellingen. De hint toont het maximum.
 
+"Item": een koppeling naar een ander item in de werkruimte. Typ een titel in "Items zoeken" en kies een item uit de lijst. Het tandwiel bij het veld opent een filter op categorie. In weergavemodus heeft het geselecteerde item "Item openen". Als het gekoppelde item niet beschikbaar is, toont het veld "Koppeling verloren".
+
 Een datum opent een kalender.
+
+Tekst over meerdere regels kan worden opgemaakt. Selecteer de tekst en er verschijnt een balk erboven: alinea-stijl (normaal en drie kopniveaus), vet, cursief, doorhalen, onderstrepen, lijsten met opsommingstekens en genummerde lijsten, link, markering, inline-code, codeblok, citaat. De tekst wordt als Markdown opgeslagen. In weergavemodus wordt de opmaak kant-en-klaar getoond, en een codeblok heeft een kopieerknop. De extensie toont de opgemaakte tekst, en het bewerken van het item opent in web.
 
 TOTP toont de code en de resterende tijd. In het veldmenu: "Voer een nieuw TOTP-geheim in".
 
@@ -62,7 +67,7 @@ Het tandwiel opent extra instellingen voor het veld. Het menu hangt af van het t
 | Telefoon | "Masker inschakelen" / "Masker Uitschakelen". Het masker verbergt het nummer tot het wordt uitgeschakeld. |
 | CVC/PIN | "CVC/CVV weergeven" / "CVC/CVV verbergen". |
 | Selectie | "Naar bewerkingsmodus" / "Bewerk-modus afsluiten". In bewerkingsmodus zijn de opties "Een waarde per regel". Lege lijst: "Geen items". |
-| Tekst over meerdere regels | "Klikken om te kopiëren inschakelen" / "Klikken om te kopiëren uitschakelen". Met kopiëren uit kopieert één klik niet de hele tekst. |
+| Tekst over meerdere regels | "Klikken om te kopiëren inschakelen" / "Klikken om te kopiëren uitschakelen", "Rich-text-editor inschakelen" / "Rich-text-editor uitschakelen". Tekst over meerdere regels werkt als een open document met opmaak, daarom staat klikken om het hele veld te kopiëren standaard uit: u kunt delen van de tekst selecteren en kopiëren. U kunt klikken om te kopiëren inschakelen in de veldinstellingen, met het tandwiel, wanneer u dat nodig hebt. De editor staat standaard aan. Met de editor uit blijft het veld een gewoon tekstvak en blijven Markdown-tekens zichtbaar zoals getypt. |
 
 De generator in het veld: lengte 4-128, sets "A-Z", "a-z", "0-9", "!@#$%^&*", "Kracht: ", "Tijd voor een pauze:", "Opnieuw genereren", "Invoegen", "Annuleren".
 

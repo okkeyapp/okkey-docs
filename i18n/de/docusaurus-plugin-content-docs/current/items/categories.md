@@ -38,6 +38,8 @@ Login- und Website-Felder:
 
 Eine URL ist standardmäßig "Auf gesamter Website ausfüllen". Weitere URLs werden mit "URL hinzufügen" hinzugefügt. TOTP ist nicht im Preset; es wird bei Bedarf separat hinzugefügt ("TOTP hinzufügen").
 
+Im Bearbeitungsmodus fügt die Schaltfläche "Anmelden mit" einen Abschnitt zum Anmelden über ein anderes Konto hinzu, zum Beispiel Google. Im Abschnitt wählen Sie einen Login in "Einträge suchen", die Liste zeigt nur Logins. "Konto hinzufügen" fügt einen weiteren Login hinzu, es können mehrere sein. Wenn mindestens ein Konto ausgewählt ist, können Login und Passwort leer bleiben. Im Ansichtsmodus hat der verknüpfte Login "Eintrag öffnen".
+
 ### API-Zugangsdaten
 
 | Feld | Typ | Erforderlich | Löschbar |

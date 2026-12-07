@@ -38,6 +38,8 @@ Champs d'identifiant et de site :
 
 Une URL est par défaut "Remplir sur tout le site". D'autres URL s'ajoutent avec "Ajouter une URL". Le TOTP n'est pas dans le préréglage ; il s'ajoute séparément ("Ajouter un TOTP") au besoin.
 
+En mode édition, le bouton "Se connecter avec" ajoute une section pour se connecter via un autre compte, par exemple Google. Dans la section, choisissez un identifiant dans "Rechercher des éléments", la liste n'affiche que des identifiants. "Ajouter un compte" ajoute un autre identifiant, il peut y en avoir plusieurs. Si au moins un compte est sélectionné, l'identifiant et le mot de passe peuvent rester vides. En mode lecture, l'identifiant lié a "Ouvrir l’élément".
+
 ### Identifiants API
 
 | Champ | Type | Requis | Supprimable |

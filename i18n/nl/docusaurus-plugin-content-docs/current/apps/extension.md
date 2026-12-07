@@ -50,11 +50,11 @@ Het menu heeft de werkruimtewisselaar, kluizen, mappen en uitloggen. De knop "Ma
 | "Time-out bij inactiviteit" | Na een pauze vergrendelt de kluis. | 60, 300, 900, 1800, 3600 of 14400 seconden. |
 | "Kluis vergrendelen wanneer het apparaat vergrendelt" | De kluis vergrendelt wanneer het apparaat in slaap valt. | Een schakelaar. |
 | "Klembord wissen" | Een gekopieerd wachtwoord wordt van het klembord gewist. | "Nooit", 10, 30, 60, 120 of 300 seconden. |
-| "HTTP basic authentication" | Wanneer een site het eigen venster van de browser voor gebruikersnaam en wachtwoord toont, kan Okkey een passende login aanbieden. Alleen in de extensie, niet in de webapp. | Standaard uit. |
+| "HTTP basic authentication" | Wanneer een site het eigen venster van de browser voor gebruikersnaam en wachtwoord toont, kan Okkey een passende login aanbieden. Alleen in de extensie, niet in de web-app. | Standaard uit. |
 
 #### HTTP basic authentication
 
-"HTTP basic authentication" - wanneer een site het eigen venster van de browser voor gebruikersnaam en wachtwoord toont (geen formulier op de pagina), kan Okkey een passende login aanbieden. Deze instelling bestaat alleen in de extensie, niet in de webapp. Ze staat standaard uit: de extensie grijpt niet in, en de browser toont zijn eigen dialoog.
+"HTTP basic authentication" - wanneer een site het eigen venster van de browser voor gebruikersnaam en wachtwoord toont (geen formulier op de pagina), kan Okkey een passende login aanbieden. Deze instelling bestaat alleen in de extensie, niet in de web-app. Ze staat standaard uit: de extensie grijpt niet in, en de browser toont zijn eigen dialoog.
 
 Als ze aan staat, opent elk zo'n verzoek "Sign in with a saved login?" met het adres van de site en het passende item. Het wachtwoord wordt pas verstuurd na "Use this login". "Niet nu", het sluiten van het venster of geen antwoord gedurende ongeveer anderhalve minuut laat de eigen dialoog van de browser staan; het geheim wordt niet ingevuld. De overeenkomst is het schema, de host en de poort: http komt niet overeen met https, en een andere poort komt niet overeen. Bij http verschijnt eerst "Unencrypted connection"; zonder een tweede bevestiging ("Send password anyway") wordt het geheim niet verstuurd. Er is geen optie "always for this site".
 

@@ -50,6 +50,13 @@ Het menu heeft de werkruimtewisselaar, kluizen, mappen en uitloggen. De knop "Ma
 | "Time-out bij inactiviteit" | Na een pauze vergrendelt de kluis. | 60, 300, 900, 1800, 3600 of 14400 seconden. |
 | "Kluis vergrendelen wanneer het apparaat vergrendelt" | De kluis vergrendelt wanneer het apparaat in slaap valt. | Een schakelaar. |
 | "Klembord wissen" | Een gekopieerd wachtwoord wordt van het klembord gewist. | "Nooit", 10, 30, 60, 120 of 300 seconden. |
+| "HTTP basic authentication" | Wanneer een site het eigen venster van de browser voor gebruikersnaam en wachtwoord toont, kan Okkey een passende login aanbieden. Alleen in de extensie, niet in de webapp. | Standaard uit. |
+
+#### HTTP basic authentication
+
+"HTTP basic authentication" - wanneer een site het eigen venster van de browser voor gebruikersnaam en wachtwoord toont (geen formulier op de pagina), kan Okkey een passende login aanbieden. Deze instelling bestaat alleen in de extensie, niet in de webapp. Ze staat standaard uit: de extensie grijpt niet in, en de browser toont zijn eigen dialoog.
+
+Als ze aan staat, opent elk zo'n verzoek "Sign in with a saved login?" met het adres van de site en het passende item. Het wachtwoord wordt pas verstuurd na "Use this login". "Niet nu", het sluiten van het venster of geen antwoord gedurende ongeveer anderhalve minuut laat de eigen dialoog van de browser staan; het geheim wordt niet ingevuld. De overeenkomst is het schema, de host en de poort: http komt niet overeen met https, en een andere poort komt niet overeen. Bij http verschijnt eerst "Unencrypted connection"; zonder een tweede bevestiging ("Send password anyway") wordt het geheim niet verstuurd. Er is geen optie "always for this site".
 
 ### Ontgrendelen
 
@@ -79,7 +86,11 @@ De drie generatoren komen overeen met [Hulpmiddelen](../tools/generator.md): "Wa
 
 ## Automatisch invullen
 
-Op een pagina vult de extensie login, wachtwoord en eenmalige code in voor de categorie "Login / Wachtwoord". Het veld "Website-URL" heeft drie modi:
+Op een pagina vult de extensie waarden uit een passend item in zolang de kluis is ontgrendeld. Voor de categorie "Login / Wachtwoord" zijn dat de login, het wachtwoord en de eenmalige code: op formulieren voor aanmelden, registratie en wachtwoord wijzigen, ook als het aanmelden meerdere stappen heeft of de eenmalige code over meerdere vakjes is verdeeld. Na het invullen van een aanmeldformulier verstuurt de extensie het zelf. Verborgen velden en velden op de pagina van een andere site worden niet ingevuld.
+
+Dezelfde suggesties werken ook voor andere categorieën, waaronder "Creditcard", "Persoonsgegevens", "Paspoort", "Bankrekening", "Database", "Klantenkaart", "Voertuig" en "Reisboeking". De lijst biedt alleen items van de passende categorie: logins en wachtwoorden worden niet in deze velden ingevuld. "Klantenkaart", "Voertuig" en "Reisboeking" hebben geen veld "Website-URL", dus ze worden aangeboden op elke pagina waar de extensie dit soort formulier herkent. Het veld "notities" wordt niet ingevuld. Na het invullen van deze drie categorieën wordt het formulier niet verstuurd.
+
+Het veld "Website-URL" heeft drie modi:
 
 - "Op de hele site toepassen"
 - "Alleen op deze URL invullen"

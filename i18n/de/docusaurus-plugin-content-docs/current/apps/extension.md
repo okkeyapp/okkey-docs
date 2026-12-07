@@ -50,6 +50,13 @@ Das Menü hat den Arbeitsbereichswechsel, Tresore, Ordner und Abmelden. Die Scha
 | "Zeitüberschreitung bei Inaktivität" | Nach einer Pause sperrt der Tresor. | 60, 300, 900, 1800, 3600 oder 14400 Sekunden. |
 | "Tresor sperren, wenn das Gerät gesperrt wird" | Der Tresor sperrt, wenn das Gerät schläft. | Ein Schalter. |
 | "Zwischenablage leeren" | Ein kopiertes Passwort wird aus der Zwischenablage entfernt. | "Nie", 10, 30, 60, 120 oder 300 Sekunden. |
+| "HTTP basic authentication" | Wenn eine Website das eigene Fenster des Browsers für Benutzername und Passwort zeigt, kann Okkey einen passenden Login anbieten. Nur in der Erweiterung, nicht in der Web-App. | Standardmäßig aus. |
+
+#### HTTP basic authentication
+
+"HTTP basic authentication" - wenn eine Website das eigene Fenster des Browsers für Benutzername und Passwort zeigt (kein Formular auf der Seite), kann Okkey einen passenden Login anbieten. Diese Einstellung gibt es nur in der Erweiterung, nicht in der Web-App. Sie ist standardmäßig aus: die Erweiterung greift nicht ein, und der Browser zeigt seinen eigenen Dialog.
+
+Wenn sie eingeschaltet ist, öffnet jede solche Anfrage "Sign in with a saved login?" mit der Adresse der Website und dem passenden Eintrag. Das Passwort wird erst nach "Use this login" gesendet. "Nicht jetzt", das Schließen des Fensters oder keine Antwort für etwa anderthalb Minuten lässt den eigenen Dialog des Browsers stehen; das Geheimnis wird nicht eingesetzt. Die Übereinstimmung gilt für Schema, Host und Port: http passt nicht zu https, und ein anderer Port passt nicht. Bei http erscheint zuerst "Unencrypted connection"; ohne eine zweite Bestätigung ("Send password anyway") wird das Geheimnis nicht gesendet. Eine Option "always for this site" gibt es nicht.
 
 ### Entsperren
 
@@ -79,7 +86,11 @@ Die drei Generatoren entsprechen [Werkzeuge](../tools/generator.md): "Passwort",
 
 ## Autofill
 
-Auf einer Seite füllt die Erweiterung Login, Passwort und Einmalcode für die Kategorie "Login / Passwort" aus. Das Feld "Website-URL" hat drei Modi:
+Auf einer Seite füllt die Erweiterung Werte aus einem passenden Eintrag aus, solange der Tresor entsperrt ist. Für die Kategorie "Login / Passwort" sind das Login, Passwort und Einmalcode: auf Formularen für Anmeldung, Registrierung und Passwortänderung, auch wenn die Anmeldung mehrere Schritte umfasst oder der Einmalcode auf mehrere Felder verteilt ist. Nach dem Ausfüllen eines Anmeldeformulars sendet die Erweiterung es ab. Versteckte Felder und Felder auf der Seite einer anderen Website werden nicht ausgefüllt.
+
+Dieselben Vorschläge funktionieren auch für andere Kategorien, darunter "Kreditkarte", "Persönliche Daten", "Reisepass", "Bankkonto", "Datenbank", "Treuekarte", "Fahrzeug" und "Reisebuchung". Die Liste bietet nur Einträge der passenden Kategorie: Logins und Passwörter werden nicht in diese Felder eingesetzt. "Treuekarte", "Fahrzeug" und "Reisebuchung" haben kein Feld "Website-URL", daher werden sie auf jeder Seite angeboten, auf der die Erweiterung ein Formular dieser Art erkennt. Das Feld "Notizen" wird nicht ausgefüllt. Nach dem Ausfüllen dieser drei Kategorien wird das Formular nicht abgesendet.
+
+Das Feld "Website-URL" hat drei Modi:
 
 - "Auf gesamter Website ausfüllen"
 - "Nur auf dieser URL ausfüllen"

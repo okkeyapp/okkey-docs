@@ -35,7 +35,7 @@ Bezeichnungen der Typen, die Sie hinzufügen können:
 
 "Passwort" und CVC sind bereits in den Presets "Login / Passwort" und "Kreditkarte".
 
-"Treuekarte", "Fahrzeug" und "Reisebuchung" sind aus "Text", "Datum", "Auswahl" und "Mehrzeiliger Text" gebaut. Sie haben kein URL-Feld, daher gelten Autofill-Modi der Erweiterung für sie nicht.
+"Treuekarte", "Fahrzeug" und "Reisebuchung" sind aus "Text", "Datum", "Auswahl" und "Mehrzeiliger Text" gebaut. "Treuekarte", "Fahrzeug" und "Reisebuchung" haben kein Feld "Website-URL". Die Modi "Auf gesamter Website ausfüllen", "Nur auf dieser URL ausfüllen" und "Kein Autofill" gelten für sie nicht: die Erweiterung bietet diese Einträge auf jeder Seite an, auf der sie ein Formular dieser Kategorie erkennt.
 
 Eine Adresse teilt sich in "Straße", "Haus / Gebäude", "Wohnung", "Stadt/Ort/Vorort", "Bundesland/Provinz", "PLZ", "Land". Ländersuche: "Länder suchen", leer - "Keine Länder gefunden".
 

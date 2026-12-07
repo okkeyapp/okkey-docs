@@ -157,7 +157,7 @@ Under a failure message, the same sentence or a more specific one:
 | "The package has no signature, so it was not applied." | The package has no signature. |
 | "The package signature is invalid, so it was not applied." | The signature did not match. |
 | "Signature verification was interrupted, so the package was not applied." | The check stopped. |
-| "No trusted public key is configured, so the package was not applied." | `.env` has no key the window uses to check the package. For Okkey that is `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY`. For Enterprise it is `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY`. |
+| "No trusted public key is configured, so the package was not applied." | There is no key the window can use to check the package. For Okkey, an empty `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` uses the built-in key. For Enterprise it is `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` in `.env`. |
 | "The update agent is not available. Nothing was applied." | The service that installs the package did not answer. |
 | "The enterprise package signature was checked, but this installation cannot apply the enterprise module. Okkey was not changed." | There is nowhere to install the Enterprise package on this instance. |
 | "Update core first. This enterprise package needs a newer core, so nothing was changed." | The Enterprise package is newer than the installed Okkey. |
@@ -213,7 +213,7 @@ If a `.sha256` file was issued with the combined archive, check the checksum:
 echo "$(cat okkey-offline-<version>.okbundle.sha256)  okkey-offline-<version>.okbundle" | sha256sum -c -
 ```
 
-Or compare the hash of the downloaded file with the single line in `.sha256`. After upload, the window checks the package signature again with the trusted keys in `.env`. For a core package, `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` is enough. For an Enterprise package and for a combined `.okbundle` archive, `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` is also required. Without the needed key the package is not applied.
+Or compare the hash of the downloaded file with the single line in `.sha256`. After upload, the window checks the package signature again. For a core package, the built-in key or `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` from `.env` is used. For an Enterprise package and for a combined `.okbundle` archive, `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` is also required. Without the needed key the package is not applied.
 
 In isolated mode images are not downloaded from the network. The required images must already be on the machine, or apply stops.
 
@@ -227,18 +227,27 @@ Only a workspace owner can apply. Take a [backup](./backup-restore.md) first. Fo
 
 ## Changing the trusted public key for core update packages
 
-If the trusted public key used to verify core update packages has changed, on an already installed system replace it in `~/okkey/.env` before you apply a package signed with the new key.
+Starting with 1.0.0-beta.4, the public key used to verify core update packages is built into Okkey. If `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` in `.env` is empty, the built-in key is used. A non-empty value overrides it. Fingerprint of the built-in key (SHA-256 of SPKI):
 
-1. In `~/okkey/.env`, replace the value of `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` with the new public key. This is an SPKI PEM Ed25519 key, including the lines `-----BEGIN PUBLIC KEY-----` and `-----END PUBLIC KEY-----`. In `.env` you can write the key on one line, with `\n` instead of line breaks.
-2. Recreate `api` and `update-agent`. A plain `docker compose restart` does not reload `.env`.
-
-```bash
-docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+```text
+1f76d178a93e9b29f0182dc7ced8785b71c814b984d112f3833956910df1fec6
 ```
 
-3. After that, apply the core update package.
+### Upgrading from 1.0.0-beta.3
 
-The installation verifies a package with only one trusted key. After the replacement, this installation will not accept a package signed with the previous key. `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` is not part of this change.
+1.0.0-beta.3 is signed with the previous key, and 1.0.0-beta.4 and later versions with the new one. If `~/okkey/.env` still contains the previous key, the update window rejects the package. Before upgrading, do one of the following:
+
+1. Clear `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` in `~/okkey/.env` (recommended) or set it to the new public key. This is an SPKI PEM Ed25519 key, including the lines `-----BEGIN PUBLIC KEY-----` and `-----END PUBLIC KEY-----`; in `.env` you can write it on one line, with `\n` instead of line breaks. Then recreate `api` and `update-agent`:
+
+   ```bash
+   docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+   ```
+
+2. Or upgrade to 1.0.0-beta.4 manually with [Compose](#steps).
+
+After the upgrade, recreate `api` and `update-agent` with the same command. A plain `docker compose restart` does not reload `.env`.
+
+The installation verifies a core package with only one key: the built-in one or the one set in `.env`. `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` is not part of this change.
 
 ## Versions and releases {#versions-and-releases}
 

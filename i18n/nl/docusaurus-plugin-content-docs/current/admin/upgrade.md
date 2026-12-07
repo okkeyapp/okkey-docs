@@ -157,7 +157,7 @@ Onder een foutmelding dezelfde zin of een specifiekere:
 | "Het pakket heeft geen handtekening, dus het is niet toegepast." | Het pakket heeft geen handtekening. |
 | "De pakketondertekening is ongeldig, dus het is niet toegepast." | De handtekening kwam niet overeen. |
 | "Verificatie van de handtekening is onderbroken, dus het pakket is niet toegepast." | De controle is gestopt. |
-| "Er is geen vertrouwde openbare sleutel geconfigureerd, dus het pakket is niet toegepast." | `.env` heeft geen sleutel die het venster gebruikt om het pakket te controleren. Voor Okkey is dat `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY`. Voor Enterprise is het `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY`. |
+| "Er is geen vertrouwde openbare sleutel geconfigureerd, dus het pakket is niet toegepast." | Er is geen sleutel die het venster kan gebruiken om het pakket te controleren. Voor Okkey gebruikt een lege `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` de ingebouwde sleutel. Voor Enterprise is het `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` in `.env`. |
 | "De update-agent is niet beschikbaar. Er is niets toegepast." | De service die het pakket installeert, heeft niet geantwoord. |
 | "De enterprise-pakketondertekening is gecontroleerd, maar deze installatie kan de enterprise-module niet toepassen. Okkey is niet gewijzigd." | Er is nergens om het Enterprise-pakket op deze instantie te installeren. |
 | "Werk eerst de core bij. Dit enterprise-pakket vereist een nieuwere core, dus er is niets gewijzigd." | Het Enterprise-pakket is nieuwer dan de geïnstalleerde Okkey. |
@@ -213,7 +213,7 @@ Als er een `.sha256`-bestand bij het gecombineerde archief is uitgegeven, contro
 echo "$(cat okkey-offline-<version>.okbundle.sha256)  okkey-offline-<version>.okbundle" | sha256sum -c -
 ```
 
-Of vergelijk de hash van het gedownloade bestand met de enkele regel in `.sha256`. Na upload controleert het venster de pakketondertekening opnieuw met de vertrouwde sleutels in `.env`. Voor een core-pakket volstaat `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY`. Voor een Enterprise-pakket en voor een gecombineerd `.okbundle`-archief is ook `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` vereist. Zonder de benodigde sleutel wordt het pakket niet toegepast.
+Of vergelijk de hash van het gedownloade bestand met de enkele regel in `.sha256`. Na upload controleert het venster de pakketondertekening opnieuw. Voor een core-pakket wordt de ingebouwde sleutel of `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` uit `.env` gebruikt. Voor een Enterprise-pakket en voor een gecombineerd `.okbundle`-archief is ook `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` vereist. Zonder de benodigde sleutel wordt het pakket niet toegepast.
 
 In geïsoleerde modus worden images niet vanaf het netwerk gedownload. De vereiste images moeten al op de machine staan, anders stopt het toepassen.
 
@@ -227,18 +227,27 @@ Alleen een werkruimteeigenaar kan toepassen. Maak eerst een [back-up](./backup-r
 
 ## Wijzigen van de vertrouwde openbare sleutel voor core-updatepakketten
 
-Als de vertrouwde openbare sleutel voor het controleren van core-updatepakketten is gewijzigd, vervang die dan op een al geïnstalleerd systeem in `~/okkey/.env` voordat u een pakket toepast dat met de nieuwe sleutel is ondertekend.
+Vanaf 1.0.0-beta.4 is de openbare sleutel voor het controleren van core-updatepakketten ingebouwd in Okkey. Als `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` in `.env` leeg is, wordt de ingebouwde sleutel gebruikt. Een niet-lege waarde overschrijft die. Vingerafdruk van de ingebouwde sleutel (SHA-256 van SPKI):
 
-1. Vervang in `~/okkey/.env` de waarde van `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` door de nieuwe openbare sleutel. Dit is een SPKI PEM Ed25519, samen met de regels `-----BEGIN PUBLIC KEY-----` en `-----END PUBLIC KEY-----`. In `.env` kunt u de sleutel op één regel schrijven, met `\n` in plaats van regeleinden.
-2. Maak `api` en `update-agent` opnieuw aan. Een gewone `docker compose restart` leest het bestand `.env` niet opnieuw.
-
-```bash
-docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+```text
+1f76d178a93e9b29f0182dc7ced8785b71c814b984d112f3833956910df1fec6
 ```
 
-3. Pas daarna het core-updatepakket toe.
+### Upgraden vanaf 1.0.0-beta.3
 
-De installatie controleert een pakket met slechts één vertrouwde sleutel. Na de vervanging accepteert deze installatie geen pakket dat met de vorige sleutel is ondertekend. `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` hoort niet bij deze wijziging.
+1.0.0-beta.3 is ondertekend met de vorige sleutel, en 1.0.0-beta.4 en latere versies met de nieuwe. Als in `~/okkey/.env` nog de vorige sleutel staat, weigert het updatevenster het pakket. Doe vóór de upgrade een van de volgende twee:
+
+1. Maak `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` in `~/okkey/.env` leeg (aanbevolen) of zet daar de nieuwe openbare sleutel. Dit is een SPKI PEM Ed25519, samen met de regels `-----BEGIN PUBLIC KEY-----` en `-----END PUBLIC KEY-----`; in `.env` kunt u die op één regel schrijven, met `\n` in plaats van regeleinden. Maak daarna `api` en `update-agent` opnieuw aan:
+
+   ```bash
+   docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+   ```
+
+2. Of upgrade handmatig naar 1.0.0-beta.4 met [Compose](#steps).
+
+Na de upgrade maakt u `api` en `update-agent` opnieuw aan met dezelfde opdracht. Een gewone `docker compose restart` leest het bestand `.env` niet opnieuw.
+
+De installatie controleert een core-pakket met slechts één sleutel: de ingebouwde of die in `.env` is gezet. `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` hoort niet bij deze wijziging.
 
 ## Versies en releases {#versions-and-releases}
 

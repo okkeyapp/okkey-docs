@@ -38,6 +38,8 @@ Login- en websitevelden:
 
 Een URL is standaard "Op de hele site toepassen". Meer URL's voegt u toe met "Voeg URL toe". TOTP zit niet in de preset; die voegt u apart toe ("TOTP toevoegen") wanneer nodig.
 
+In bewerkingsmodus voegt de knop "Inloggen met" een sectie toe om in te loggen via een ander account, bijvoorbeeld Google. In de sectie kiest u een login in "Items zoeken", de lijst toont alleen logins. "Account toevoegen" voegt nog een login toe, er kunnen er meerdere zijn. Als er minstens één account is geselecteerd, mogen login en wachtwoord leeg blijven. In weergavemodus heeft de gekoppelde login "Item openen".
+
 ### API-referenties
 
 | Veld | Type | Verplicht | Verwijderbaar |

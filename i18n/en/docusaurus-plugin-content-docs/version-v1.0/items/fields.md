@@ -32,6 +32,7 @@ Labels of types you can add:
 | "TOTP" |
 | "Recovery codes" |
 | "File" |
+| "Item" |
 
 "Password" and CVC are already on the "Login / Password" and "Credit card" presets.
 
@@ -41,7 +42,11 @@ An address splits into "Street", "House / building", "Apartment", "City/Town/Sub
 
 File: "Upload file", "Delete file". Size limit and extensions come from the workspace settings. The hint shows the maximum.
 
+"Item": a link to another item in the workspace. Type a title in "Search items" and pick an item from the list. The gear on the field opens a filter by category. In view mode the selected item has "Open item". If the linked item is not available, the field shows "Link lost".
+
 A date opens a calendar.
+
+Multiline text can be formatted. Select the text and a bar appears above it: paragraph style (normal and three heading levels), bold, italic, strikethrough, underline, bulleted and numbered lists, link, highlight, inline code, code block, quote. The text is saved as Markdown. In view mode the formatting is shown ready-made, and a code block has a copy button. The extension shows the formatted text, and editing the item opens in web.
 
 TOTP shows the code and the remaining time. In the field menu: "Enter new TOTP secret".
 
@@ -62,7 +67,7 @@ The gear opens extra settings for the field. The menu depends on the type.
 | Phone | "Enable mask" / "Disable mask". The mask hides the number until it is turned off. |
 | CVC/PIN | "Show CVC/CVV" / "Hide CVC/CVV". |
 | Select | "Enter edit mode" / "Exit edit mode". In edit mode the options are "One value per line". Empty list: "No items". |
-| Multiline text | "Enable click-to-copy" / "Disable click-to-copy". With copy off, one click does not copy the whole text. |
+| Multiline text | "Enable click-to-copy" / "Disable click-to-copy", "Enable rich text editor" / "Disable rich text editor". Multiline text works like an open document with formatting, so click-to-copy of the whole field is off by default: you can select and copy parts of the text. You can turn click-to-copy on in the field settings, with the gear, when you need it. The editor is on by default. With the editor off, the field stays a plain text box and Markdown marks stay visible as typed. |
 
 The in-field generator: length 4-128, sets "A-Z", "a-z", "0-9", "!@#$%^&*", "Strength:", "Crack time:", "Regenerate", "Insert", "Cancel".
 

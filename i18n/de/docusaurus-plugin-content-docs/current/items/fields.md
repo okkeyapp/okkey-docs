@@ -32,6 +32,7 @@ Bezeichnungen der Typen, die Sie hinzufügen können:
 | "TOTP" |
 | "Wiederherstellungscodes" |
 | "Datei" |
+| "Eintrag" |
 
 "Passwort" und CVC sind bereits in den Presets "Login / Passwort" und "Kreditkarte".
 
@@ -41,7 +42,11 @@ Eine Adresse teilt sich in "Straße", "Haus / Gebäude", "Wohnung", "Stadt/Ort/V
 
 Datei: "Datei hochladen", "Datei löschen". Größenlimit und Erweiterungen kommen aus den Arbeitsbereichseinstellungen. Der Hinweis zeigt das Maximum.
 
+"Eintrag": ein Link zu einem anderen Eintrag im Arbeitsbereich. Geben Sie in "Einträge suchen" einen Titel ein und wählen Sie einen Eintrag aus der Liste. Das Zahnrad am Feld öffnet einen Filter nach Kategorie. Im Ansichtsmodus hat der ausgewählte Eintrag "Eintrag öffnen". Wenn der verknüpfte Eintrag nicht verfügbar ist, zeigt das Feld "Link verloren".
+
 Ein Datum öffnet einen Kalender.
+
+Mehrzeiliger Text kann formatiert werden. Markieren Sie den Text, darüber erscheint eine Leiste: Absatzstil (normal und drei Überschriftenebenen), fett, kursiv, durchgestrichen, unterstrichen, Aufzählungs- und nummerierte Liste, Link, Hervorhebung, Inline-Code, Codeblock, Zitat. Der Text wird als Markdown gespeichert. Im Ansichtsmodus wird die Formatierung fertig angezeigt, und ein Codeblock hat eine Kopier-Schaltfläche. Die Erweiterung zeigt den formatierten Text, und das Bearbeiten des Eintrags öffnet sich im Web.
 
 TOTP zeigt den Code und die verbleibende Zeit. Im Feldmenü: "Neues TOTP-Geheimnis eingeben".
 
@@ -62,7 +67,7 @@ Das Zahnrad öffnet zusätzliche Einstellungen für das Feld. Das Menü hängt v
 | Telefon | "Maskierung aktivieren" / "Maskierung deaktivieren". Die Maskierung versteckt die Nummer, bis sie ausgeschaltet wird. |
 | CVC/PIN | "CVC/CVV anzeigen" / "CVC/CVV ausblenden". |
 | Auswahl | "Bearbeitungsmodus öffnen" / "Bearbeitungsmodus beenden". Im Bearbeitungsmodus sind die Optionen "Ein Wert pro Zeile". Leere Liste: "Keine Einträge". |
-| Mehrzeiliger Text | "Klicken zum Kopieren aktivieren" / "Klicken zum Kopieren deaktivieren". Mit ausgeschaltetem Kopieren kopiert ein Klick nicht den gesamten Text. |
+| Mehrzeiliger Text | "Klicken zum Kopieren aktivieren" / "Klicken zum Kopieren deaktivieren", "Rich-Text-Editor aktivieren" / "Rich-Text-Editor deaktivieren". Mehrzeiliger Text funktioniert wie ein offenes Dokument mit Formatierung, daher ist Klicken zum Kopieren des gesamten Felds standardmäßig aus: Sie können Teile des Texts auswählen und kopieren. Bei Bedarf schalten Sie Klicken zum Kopieren in den Feldeinstellungen über das Zahnrad ein. Der Editor ist standardmäßig an. Bei ausgeschaltetem Editor bleibt das Feld ein normales Textfeld und Markdown-Zeichen bleiben so sichtbar, wie sie eingegeben wurden. |
 
 Der Generator im Feld: Länge 4-128, Mengen "A-Z", "a-z", "0-9", "!@#$%^&*", "Stärke:", "Knackzeit:", "Neu generieren", "Einfügen", "Abbrechen".
 

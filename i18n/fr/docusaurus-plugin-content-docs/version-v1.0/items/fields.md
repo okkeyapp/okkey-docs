@@ -32,6 +32,7 @@ Libellés des types que vous pouvez ajouter :
 | "TOTP" |
 | "Codes de récupération" |
 | "Fichier" |
+| "Élément" |
 
 "Mot de passe" et CVC sont déjà sur les préréglages "Identifiant / Mot de passe" et "Carte de crédit".
 
@@ -41,7 +42,11 @@ Une adresse se découpe en "Rue", "Maison / bâtiment", "Appartement", "Ville / 
 
 Fichier : "Téléverser un fichier", "Supprimer le fichier". La limite de taille et les extensions viennent des paramètres de l'espace de travail. L'indication montre le maximum.
 
+"Élément" : un lien vers un autre élément de l'espace de travail. Saisissez un titre dans "Rechercher des éléments" et choisissez un élément dans la liste. L'engrenage du champ ouvre un filtre par catégorie. En mode lecture, l'élément sélectionné a "Ouvrir l’élément". Si l'élément lié n'est pas disponible, le champ affiche "Lien perdu".
+
 Une date ouvre un calendrier.
+
+Le texte multiligne peut être mis en forme. Sélectionnez le texte et une barre apparaît au-dessus : style de paragraphe (normal et trois niveaux de titre), gras, italique, barré, souligné, listes à puces et numérotées, lien, surlignage, code en ligne, bloc de code, citation. Le texte est enregistré en Markdown. En mode lecture, la mise en forme s'affiche prête, et un bloc de code a un bouton de copie. L'extension montre le texte mis en forme, et la modification de l'élément s'ouvre dans le web.
 
 Le TOTP montre le code et le temps restant. Dans le menu du champ : "Saisir un nouveau secret TOTP".
 
@@ -62,7 +67,7 @@ L'engrenage ouvre des réglages supplémentaires pour le champ. Le menu dépend 
 | Téléphone | "Activer le masque" / "Désactiver le masque". Le masque cache le numéro jusqu'à désactivation. |
 | CVC/PIN | "Afficher le CVC/CVV" / "Masquer le CVC/CVV". |
 | Sélection | "Entrer en mode édition" / "Quitter le mode édition". En mode édition, les options sont "Une valeur par ligne". Liste vide : "Aucun élément". |
-| Texte multiligne | "Activer le clic pour copier" / "Désactiver le clic pour copier". Avec la copie désactivée, un clic ne copie pas tout le texte. |
+| Texte multiligne | "Activer le clic pour copier" / "Désactiver le clic pour copier", "Activer l’éditeur enrichi" / "Désactiver l’éditeur enrichi". Le texte multiligne fonctionne comme un document ouvert avec mise en forme, donc le clic pour copier tout le champ est désactivé par défaut : vous pouvez sélectionner et copier des parties du texte. Vous pouvez activer le clic pour copier dans les réglages du champ, avec l'engrenage, lorsque vous en avez besoin. L'éditeur est activé par défaut. Avec l'éditeur désactivé, le champ reste une zone de texte simple et les marques Markdown restent visibles telles que saisies. |
 
 Le générateur dans le champ : longueur 4-128, jeux "A-Z", "a-z", "0-9", "!@#$%^&*", "Robustesse :", "Temps de cassage :", "Régénérer", "Insérer", "Annuler".
 

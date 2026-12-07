@@ -157,7 +157,7 @@ Sous un message d'échec, la même phrase ou une plus précise :
 | "Le package n’a pas de signature, il n’a donc pas été appliqué." | Le package n'a pas de signature. |
 | "La signature du package n’est pas valide, il n’a donc pas été appliqué." | La signature n'a pas correspondu. |
 | "La vérification de la signature a été interrompue, le package n’a donc pas été appliqué." | La vérification s'est arrêtée. |
-| "Aucune clé publique de confiance n’est configurée, le package n’a donc pas été appliqué." | `.env` n'a pas de clé que la fenêtre utilise pour vérifier le package. Pour Okkey c'est `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY`. Pour Enterprise c'est `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY`. |
+| "Aucune clé publique de confiance n’est configurée, le package n’a donc pas été appliqué." | Il n'y a pas de clé que la fenêtre puisse utiliser pour vérifier le package. Pour Okkey, si `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` est vide, la clé intégrée est utilisée. Pour Enterprise c'est `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` dans `.env`. |
 | "L’agent de mise à jour n’est pas disponible. Rien n’a été appliqué." | Le service qui installe le package n'a pas répondu. |
 | "La signature du package Enterprise a été vérifiée, mais cette installation ne peut pas appliquer le module Enterprise. Okkey n’a pas été modifié." | Il n'y a nulle part où installer le package Enterprise sur cette instance. |
 | "Mettez d’abord à jour le core. Ce package Enterprise nécessite un core plus récent, rien n’a donc été modifié." | Le package Enterprise est plus récent que l'Okkey installé. |
@@ -213,7 +213,7 @@ Si un fichier `.sha256` a été délivré avec l'archive combinée, vérifiez la
 echo "$(cat okkey-offline-<version>.okbundle.sha256)  okkey-offline-<version>.okbundle" | sha256sum -c -
 ```
 
-Ou comparez le hash du fichier téléchargé avec la seule ligne dans `.sha256`. Après téléversement, la fenêtre revérifie la signature du package avec les clés de confiance dans `.env`. Pour un package core, `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` suffit. Pour un package Enterprise et pour une archive combinée `.okbundle`, `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` est aussi requis. Sans la clé nécessaire le package n'est pas appliqué.
+Ou comparez le hash du fichier téléchargé avec la seule ligne dans `.sha256`. Après téléversement, la fenêtre revérifie la signature du package. Pour un package core, la clé intégrée ou `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` depuis `.env` est utilisée. Pour un package Enterprise et pour une archive combinée `.okbundle`, `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` est aussi requis. Sans la clé nécessaire le package n'est pas appliqué.
 
 En mode isolé les images ne sont pas téléchargées depuis le réseau. Les images requises doivent déjà être sur la machine, sinon l'application s'arrête.
 
@@ -227,18 +227,27 @@ Seul un propriétaire de l'espace de travail peut appliquer. Faites d'abord une 
 
 ## Changement de la clé publique de confiance pour les packages de mise à jour core
 
-Si la clé publique de confiance utilisée pour vérifier les packages de mise à jour core a changé, sur un système déjà installé remplacez-la dans `~/okkey/.env` avant d'appliquer un package signé avec la nouvelle clé.
+À partir de 1.0.0-beta.4, la clé publique utilisée pour vérifier les packages de mise à jour core est intégrée dans Okkey. Si `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` dans `.env` est vide, la clé intégrée est utilisée. Une valeur non vide la remplace. Empreinte de la clé intégrée (SHA-256 de SPKI) :
 
-1. Dans `~/okkey/.env`, remplacez la valeur de `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` par la nouvelle clé publique. C'est une clé SPKI PEM Ed25519, avec les lignes `-----BEGIN PUBLIC KEY-----` et `-----END PUBLIC KEY-----`. Dans `.env`, vous pouvez écrire la clé sur une seule ligne, avec `\n` à la place des sauts de ligne.
-2. Recréez `api` et `update-agent`. Un simple `docker compose restart` ne recharge pas le fichier `.env`.
-
-```bash
-docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+```text
+1f76d178a93e9b29f0182dc7ced8785b71c814b984d112f3833956910df1fec6
 ```
 
-3. Appliquez ensuite le package de mise à jour core.
+### Mise à niveau depuis 1.0.0-beta.3
 
-L'installation vérifie un package avec une seule clé de confiance. Après le remplacement, cette installation n'acceptera pas un package signé avec la clé précédente. `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` ne fait pas partie de ce changement.
+1.0.0-beta.3 est signée avec la clé précédente, et 1.0.0-beta.4 et les versions suivantes avec la nouvelle. Si `~/okkey/.env` contient encore la clé précédente, la fenêtre de mise à jour refuse le package. Avant la mise à niveau, faites l'une des deux options suivantes :
+
+1. Videz `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` dans `~/okkey/.env` (recommandé) ou définissez-y la nouvelle clé publique. C'est une clé SPKI PEM Ed25519, avec les lignes `-----BEGIN PUBLIC KEY-----` et `-----END PUBLIC KEY-----` ; dans `.env`, vous pouvez l'écrire sur une seule ligne, avec `\n` à la place des sauts de ligne. Puis recréez `api` et `update-agent` :
+
+   ```bash
+   docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+   ```
+
+2. Ou mettez à niveau vers 1.0.0-beta.4 manuellement avec [Compose](#steps).
+
+Après la mise à niveau, recréez `api` et `update-agent` avec la même commande. Un simple `docker compose restart` ne recharge pas le fichier `.env`.
+
+L'installation vérifie un package core avec une seule clé : la clé intégrée ou celle définie dans `.env`. `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` ne fait pas partie de ce changement.
 
 ## Versions et releases {#versions-and-releases}
 

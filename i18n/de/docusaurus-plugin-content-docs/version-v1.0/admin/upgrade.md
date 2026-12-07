@@ -157,7 +157,7 @@ Unter einer Fehlermeldung derselbe Satz oder ein spezifischerer:
 | "Das Paket hat keine Signatur und wurde nicht angewendet." | Das Paket hat keine Signatur. |
 | "Die Paketsignatur ist ungültig und wurde nicht angewendet." | Die Signatur hat nicht gepasst. |
 | "Die Signaturprüfung wurde unterbrochen, das Paket wurde nicht angewendet." | Die Prüfung hat aufgehört. |
-| "Kein vertrauenswürdiger öffentlicher Schlüssel konfiguriert, das Paket wurde nicht angewendet." | `.env` hat keinen Schlüssel, den das Fenster zum Prüfen des Pakets nutzt. Für Okkey ist das `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY`. Für Enterprise ist es `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY`. |
+| "Kein vertrauenswürdiger öffentlicher Schlüssel konfiguriert, das Paket wurde nicht angewendet." | Es gibt keinen Schlüssel, den das Fenster zum Prüfen des Pakets nutzen kann. Für Okkey wird bei leerem `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` der eingebaute Schlüssel verwendet. Für Enterprise ist es `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` in `.env`. |
 | "Der Update-Agent ist nicht verfügbar. Nichts wurde angewendet." | Der Dienst, der das Paket installiert, hat nicht geantwortet. |
 | "Die Enterprise-Paketsignatur wurde geprüft, aber diese Installation kann das Enterprise-Modul nicht anwenden. Okkey wurde nicht geändert." | Es gibt auf dieser Instanz keinen Ort, um das Enterprise-Paket zu installieren. |
 | "Aktualisieren Sie zuerst den Core. Dieses Enterprise-Paket benötigt einen neueren Core, daher wurde nichts geändert." | Das Enterprise-Paket ist neuer als das installierte Okkey. |
@@ -213,7 +213,7 @@ Wenn mit dem kombinierten Archiv eine `.sha256`-Datei ausgegeben wurde, prüfen 
 echo "$(cat okkey-offline-<version>.okbundle.sha256)  okkey-offline-<version>.okbundle" | sha256sum -c -
 ```
 
-Oder vergleichen Sie den Hash der heruntergeladenen Datei mit der einzelnen Zeile in `.sha256`. Nach dem Upload prüft das Fenster die Paketsignatur erneut mit den vertrauenswürdigen Schlüsseln in `.env`. Für ein Core-Paket reicht `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY`. Für ein Enterprise-Paket und für ein kombiniertes Archiv `.okbundle` ist auch `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` erforderlich. Ohne den benötigten Schlüssel wird das Paket nicht angewendet.
+Oder vergleichen Sie den Hash der heruntergeladenen Datei mit der einzelnen Zeile in `.sha256`. Nach dem Upload prüft das Fenster die Paketsignatur erneut. Für ein Core-Paket wird der eingebaute Schlüssel oder `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` aus `.env` verwendet. Für ein Enterprise-Paket und für ein kombiniertes Archiv `.okbundle` ist auch `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` erforderlich. Ohne den benötigten Schlüssel wird das Paket nicht angewendet.
 
 Im isolierten Modus werden Images nicht aus dem Netzwerk heruntergeladen. Die benötigten Images müssen bereits auf der Maschine sein, sonst stoppt das Anwenden.
 
@@ -227,18 +227,27 @@ Nur ein Eigentümer des Arbeitsbereichs kann anwenden. Erstellen Sie zuerst ein 
 
 ## Wechsel des vertrauenswürdigen öffentlichen Schlüssels für Core-Update-Pakete
 
-Wenn sich der vertrauenswürdige öffentliche Schlüssel zur Prüfung von Core-Update-Paketen geändert hat, ersetzen Sie ihn auf einem bereits installierten System in `~/okkey/.env`, bevor Sie ein Paket anwenden, das mit dem neuen Schlüssel signiert ist.
+Ab 1.0.0-beta.4 ist der öffentliche Schlüssel zur Prüfung von Core-Update-Paketen in Okkey eingebaut. Wenn `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` in `.env` leer ist, wird der eingebaute Schlüssel verwendet. Ein nicht leerer Wert überschreibt ihn. Fingerabdruck des eingebauten Schlüssels (SHA-256 von SPKI):
 
-1. Ersetzen Sie in `~/okkey/.env` den Wert von `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` durch den neuen öffentlichen Schlüssel. Das ist ein SPKI PEM Ed25519, einschließlich der Zeilen `-----BEGIN PUBLIC KEY-----` und `-----END PUBLIC KEY-----`. In `.env` können Sie den Schlüssel in einer Zeile schreiben, mit `\n` statt Zeilenumbrüchen.
-2. Erstellen Sie `api` und `update-agent` neu. Ein einfaches `docker compose restart` lädt die Datei `.env` nicht neu.
-
-```bash
-docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+```text
+1f76d178a93e9b29f0182dc7ced8785b71c814b984d112f3833956910df1fec6
 ```
 
-3. Wenden Sie danach das Core-Update-Paket an.
+### Upgrade von 1.0.0-beta.3
 
-Die Installation prüft ein Paket nur mit einem vertrauenswürdigen Schlüssel. Nach dem Austausch akzeptiert diese Installation kein Paket, das mit dem vorherigen Schlüssel signiert ist. `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` ist von diesem Wechsel nicht betroffen.
+1.0.0-beta.3 ist mit dem vorherigen Schlüssel signiert, und 1.0.0-beta.4 und spätere Versionen mit dem neuen. Wenn in `~/okkey/.env` noch der vorherige Schlüssel steht, lehnt das Update-Fenster das Paket ab. Vor dem Upgrade tun Sie eines von beidem:
+
+1. Leeren Sie `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` in `~/okkey/.env` (empfohlen) oder setzen Sie dort den neuen öffentlichen Schlüssel. Das ist ein SPKI PEM Ed25519, einschließlich der Zeilen `-----BEGIN PUBLIC KEY-----` und `-----END PUBLIC KEY-----`; in `.env` können Sie ihn in einer Zeile schreiben, mit `\n` statt Zeilenumbrüchen. Erstellen Sie dann `api` und `update-agent` neu:
+
+   ```bash
+   docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d api update-agent
+   ```
+
+2. Oder aktualisieren Sie manuell auf 1.0.0-beta.4 mit [Compose](#steps).
+
+Nach dem Upgrade erstellen Sie `api` und `update-agent` mit demselben Befehl erneut. Ein einfaches `docker compose restart` lädt die Datei `.env` nicht neu.
+
+Die Installation prüft ein Core-Paket nur mit einem Schlüssel: dem eingebauten oder dem in `.env` gesetzten. `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` ist von diesem Wechsel nicht betroffen.
 
 ## Versionen und Releases {#versions-and-releases}
 

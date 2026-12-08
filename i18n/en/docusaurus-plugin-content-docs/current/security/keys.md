@@ -31,7 +31,7 @@ When access changes, the vault key is rotated.
 ## What else limits access
 
 - A new device will not open the vault until you confirm it on a device you already trust.
-- Email sign-in uses a one-time code. The very first account does not need a code.
+- On self-hosted the first account (owner) is created in the first-run wizard at `/setup` with the one-time setup code from the installer. See [First-time setup](../getting-started/first-setup.md). Email sign-in uses a one-time code.
 - Second factor: "Authenticator app" and "Backup codes".
 - The vault opens with the master password. On this device you can turn on a 6-digit PIN and biometrics. They are not copied to other devices.
 - For some zones you can ask for confirmation again: the "Capsules", "Monitoring" (on Enterprise), "Tools", and "Vault settings" sections; the "My settings", "Items", "Capsules", "Vaults", and "Folders" windows; and the "Deletion" action.

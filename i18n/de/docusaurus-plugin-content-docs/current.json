@@ -1,0 +1,46 @@
+{
+  "version.label": {
+    "message": "v1.0",
+    "description": "The label for version v1.0"
+  },
+  "sidebar.docs.category.Начало работы": {
+    "message": "Erste Schritte",
+    "description": "The label for category 'Начало работы' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Начало работы.link.generated-index.description": {
+    "message": "Erste Anmeldung und erste Schritte nach der Installation.",
+    "description": "The generated-index page description for category 'Начало работы' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Установка self-hosted": {
+    "message": "Self-hosted-Installation",
+    "description": "The label for category 'Установка self-hosted' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Администрирование": {
+    "message": "Administration",
+    "description": "The label for category 'Администрирование' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Пространство": {
+    "message": "Arbeitsbereich",
+    "description": "The label for category 'Пространство' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Записи": {
+    "message": "Einträge",
+    "description": "The label for category 'Записи' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Инструменты": {
+    "message": "Werkzeuge",
+    "description": "The label for category 'Инструменты' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Аккаунт и устройства": {
+    "message": "Konto und Geräte",
+    "description": "The label for category 'Аккаунт и устройства' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Приложения": {
+    "message": "Apps",
+    "description": "The label for category 'Приложения' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Безопасность": {
+    "message": "Sicherheit",
+    "description": "The label for category 'Безопасность' in sidebar 'docs'"
+  }
+}

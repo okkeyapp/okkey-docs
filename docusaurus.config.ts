@@ -63,7 +63,7 @@ const config: Config = {
   },
   i18n: {
     defaultLocale: 'ru',
-    locales: ['ru', 'en'],
+    locales: ['ru', 'en', 'de', 'fr', 'nl'],
     localeConfigs: {
       ru: {
         label: 'Русский',
@@ -74,6 +74,25 @@ const config: Config = {
         label: 'English',
         htmlLang: 'en',
         direction: 'ltr',
+        path: 'en',
+      },
+      de: {
+        label: 'Deutsch',
+        htmlLang: 'de',
+        direction: 'ltr',
+        path: 'de',
+      },
+      fr: {
+        label: 'Français',
+        htmlLang: 'fr',
+        direction: 'ltr',
+        path: 'fr',
+      },
+      nl: {
+        label: 'Nederlands',
+        htmlLang: 'nl',
+        direction: 'ltr',
+        path: 'nl',
       },
     },
   },
@@ -84,7 +103,7 @@ const config: Config = {
         // Pages moved in the structure change (PR1). The plugin writes a small
         // page at each old path that forwards to the new one and keeps
         // `?query` and `#hash`. Paths are relative to the locale base, so the
-        // same list covers `/` (ru) and `/en/`.
+        // same list covers `/` (ru) and `/en/`, `/de/`, `/fr/`, `/nl/`.
         // Old anchors of `/settings/workspace` and `/tools` that now live on
         // their own pages are forwarded by `src/components/HashRedirect`.
         redirects: [
@@ -161,7 +180,7 @@ const config: Config = {
     footer: {
       style: 'dark',
       copyright:
-        'Документация Okkey v1.0. Текущий релиз - 1.0.0-beta.3.',
+        'Документация Okkey v1.0. Текущий релиз - 1.0.0-beta.4.',
     },
     colorMode: {
       respectPrefersColorScheme: true,

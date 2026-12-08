@@ -1,0 +1,8 @@
+{
+  "label": "Compte et appareils",
+  "position": 10,
+  "link": {
+    "type": "doc",
+    "id": "account/index"
+  }
+}

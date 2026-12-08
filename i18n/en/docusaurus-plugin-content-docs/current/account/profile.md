@@ -20,7 +20,7 @@ The page heading is "General settings". The "Account security" block is at the t
 | --- | --- |
 | "First name", "Last name" | The fields save on their own. Toast: "Saved". |
 | Email | "Change email" opens "Change email". |
-| "Language" | Russian and English. The same "Language" switch is in the web header. |
+| "Language" | Deutsch, English, Español, Français, Nederlands, Português (Brasil), Русский. The same "Language" switch is in the web header. |
 | "Region of residence" | A list with the search "Search region...". |
 
 ### Change email

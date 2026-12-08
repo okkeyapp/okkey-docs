@@ -18,6 +18,10 @@ A wrong password: "Incorrect master password". A wrong PIN: "Incorrect PIN". Too
 
 The master password does not open the vault without a connection to the server: "Master password unlock needs a connection to your Okkey server." PIN and biometrics still work offline if you turned them on.
 
+For what the browser extension shows after unlock without a server connection, see [No server connection](../apps/extension.md#offline).
+
+In the web app the vault key lives only in page memory. After you reload the page (F5) or open it again, the web vault is locked and shows "Vault is locked". Unlock it with a PIN (if enabled), biometrics (if enabled), or the master password (needs a connection to the server). In the browser extension the vault stays unlocked while the browser is open: closing and reopening the popup does not lock it. The vault locks when you close the browser.
+
 While the password is shorter than 12 characters, a hint after sign-in can say you may keep using it. "Change master password" goes to the change, and "Dismiss" hides the hint.
 
 ## Security {#security}
@@ -27,7 +31,7 @@ The "Security" item in "Device settings". The address is `?popup=settings|device
 | Setting | What it does | Values |
 | --- | --- | --- |
 | "Device idle timeout" | After a pause the vault locks. Until you pick a duration yourself, the pause is 15 minutes. | 1, 5, 15, and 30 minutes, 1 hour, and 4 hours. |
-| "Lock vault when the device locks" | The vault locks when the device sleeps. | Off by default. If you upgraded and never changed the switch, it stays on. |
+| "Lock vault when the device locks" | The vault locks when the device sleeps. | On by default. |
 | "Clear clipboard" | A copied password is wiped from the clipboard. | "Never" (the default), 10 and 30 seconds, 1, 2, and 5 minutes. "Never" leaves the password in the clipboard. |
 
 The "Confirm access" screen for zones from the [master password](./profile.md#master-password) tries biometrics, then the PIN, then the master password, when those are turned on.
@@ -38,10 +42,16 @@ The "Unlock" item. The address is `?popup=settings|deviceUnlock`.
 
 | Setting | What it does |
 | --- | --- |
-| "Biometric unlock" | Opens the vault with the device biometrics. If the system does not provide biometrics, the switch is unavailable. "Set up biometrics" turns it on, and "Reconfigure biometrics" sets it again. |
+| "Biometric unlock" | Opens the vault with the device biometrics. Needs a passkey or authenticator that supports the PRF extension. If the system does not provide biometrics, the switch is unavailable. If the device or browser does not support PRF, biometrics cannot be turned on: "This device or browser does not support biometric unlock with the required authenticator extension. Use a PIN or master password instead". "Set up biometrics" turns it on, and "Reconfigure biometrics" sets it again. |
 | "PIN code" | The "Set PIN code" window: 6 digits and "Confirm PIN". The code is stored only on this device. The buttons are "Next", "Back", and "Save". |
 
 Biometrics need a secure context, HTTPS or localhost. If the device has none: "No biometrics on this device (Touch ID, Face ID, or Windows Hello)".
+
+The key that opens the vault with biometrics is derived from the authenticator each time and is not saved on the device.
+
+After this update, biometrics set up earlier is turned off. Set it up again.
+
+Biometric unlock also works in the browser extension popup. If you cancel confirmation, the vault stays locked; PIN and master password are still available.
 
 ## Recovery key required {#recovery-key-required}
 
@@ -54,7 +64,8 @@ The key is then shown once: "Copy" or "Download PDF", then "Continue". "Continue
 1. Lock the vault by idle time or open the lock screen. "Vault is locked" lets you in with the master password.
 2. In "Security" set "Device idle timeout" to "1 minutes" and wait. The vault locks on its own.
 3. In "Unlock" set a 6-digit PIN. The next "Vault is locked" screen opens on the PIN. "Use master password" brings back the password field.
-4. Without saving a recovery key, open the vault. "Create recovery key" appears. "Continue" stays unavailable until the key is copied or downloaded.
+4. Unlock the vault in the web app. Reload the page (F5). "Vault is locked" appears. Unlock it with the PIN if a PIN is enabled.
+5. Without saving a recovery key, open the vault. "Create recovery key" appears. "Continue" stays unavailable until the key is copied or downloaded.
 
 ## Next steps
 

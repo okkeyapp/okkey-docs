@@ -35,6 +35,49 @@ const COPY = {
       enterprise: 'Enterprise. An Okkey employee sets this plan up.',
     },
   },
+  // Tier names match packages/i18n/src/locales/web/{de,fr,nl}.json (plan.free / plan.enterprise).
+  de: {
+    label: 'Tarif',
+    missing:
+      'TODO: Diese Seite hat kein gültiges plans-Frontmatter. Das Badge ist auf jeder Seite erforderlich.',
+    invalid: 'TODO: Das plans-Frontmatter enthält einen unbekannten Wert.',
+    labels: {
+      free: 'Free',
+      enterprise: 'Enterprise',
+    },
+    hints: {
+      free: 'Free. Diesen Tarif erhalten Sie, wenn Sie Okkey selbst installieren.',
+      enterprise: 'Enterprise. Ein Okkey-Mitarbeiter richtet diesen Tarif ein.',
+    },
+  },
+  fr: {
+    label: 'Forfait',
+    missing:
+      'TODO: cette page n\'a pas de frontmatter plans valide. Le badge est requis sur chaque page.',
+    invalid: 'TODO: le frontmatter plans contient une valeur inconnue.',
+    labels: {
+      free: 'Gratuit',
+      enterprise: 'Enterprise',
+    },
+    hints: {
+      free: 'Gratuit. Vous obtenez ce forfait lorsque vous installez Okkey vous-même.',
+      enterprise: 'Enterprise. Un employé Okkey configure ce forfait.',
+    },
+  },
+  nl: {
+    label: 'Plan',
+    missing:
+      'TODO: deze pagina heeft geen geldige plans-frontmatter. De badge is vereist op elke pagina.',
+    invalid: 'TODO: de plans-frontmatter bevat een onbekende waarde.',
+    labels: {
+      free: 'Gratis',
+      enterprise: 'Enterprise',
+    },
+    hints: {
+      free: 'Gratis. U krijgt dit plan wanneer u Okkey zelf installeert.',
+      enterprise: 'Enterprise. Een Okkey-medewerker richt dit plan in.',
+    },
+  },
 } as const;
 
 function parsePlans(value: unknown): {ok: true; plans: PlanId[]} | {ok: false} {
@@ -54,7 +97,8 @@ function parsePlans(value: unknown): {ok: true; plans: PlanId[]} | {ok: false} {
 export default function PlanBadges(): ReactNode {
   const {frontMatter} = useDoc();
   const {i18n} = useDocusaurusContext();
-  const copy = i18n.currentLocale === 'en' ? COPY.en : COPY.ru;
+  const copy =
+    COPY[i18n.currentLocale as keyof typeof COPY] ?? COPY.en;
   const parsed = parsePlans(frontMatter.plans);
 
   if (!parsed.ok) {

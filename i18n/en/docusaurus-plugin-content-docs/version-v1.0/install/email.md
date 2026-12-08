@@ -6,11 +6,15 @@ plans: [free, enterprise]
 
 # Email
 
-Mail is used for sign-in codes, invitations, and the plan request. This page is for Free and for Enterprise on your machine.
+Mail is used for sign-in codes, invitations by email, and the plan request. Invite links do not need mail. This page is for Free and for Enterprise on your machine.
 
-The first account on an empty database does not need a message. See [first-time setup](../getting-started/first-setup.md).
+In the first-run wizard you can skip the "Mail" step. See [first-time setup](../getting-started/first-setup.md).
 
 Mail is active only after a test message succeeds. Until then, sign-in codes are not sent by email.
+
+## Presets in the wizard
+
+SMTP presets exist only in the wizard "Mail" step: "Custom SMTP", Gmail, Outlook / Microsoft 365, Amazon SES, Mailgun, SendGrid, Postmark. The presets use port 587 and STARTTLS. For SendGrid the "Username" field is prefilled with `apikey`. In "Settings", "Mail" there are no presets - you enter the fields by hand.
 
 ## Until mail is active
 
@@ -24,9 +28,9 @@ A wrong password says: "Could not sign in. Check your email and master password,
 
 If the second factor is not on yet, a successful master-password sign-in opens "Add an authenticator app?". The text is: "Email is not set up on this server. An authenticator app is a second step if someone learns your master password." The buttons are "Set up authenticator" and "Not now". If the second factor is already on, [two-factor authentication](../account/two-factor.md) opens immediately.
 
-On the code screen, while mail is inactive, a notice says: "Mail is not configured on this server. The confirmation code is in the worker logs." Under it: "Run:" and the command `docker compose logs worker`, and the link "sign in with your master password". In the logs, look for a line with the marker `[okkey] auth code (mail not configured)`.
+On the code screen, while mail is inactive, a notice says: "Mail is not configured on this server. The confirmation code is in the worker logs." Under it: "Run:" and the command `docker compose logs worker`, and the link "sign in with your master password".
 
-An invitation is not saved when the public app address is missing. While mail is inactive, the invitation is saved with the status "Pending delivery", and the message is not sent over SMTP. Above the invitation form, a notice says mail is not configured and the messages will go out when mail is working. The notice links to these mail settings. After a successful test message, pending invitations that have not expired are sent on their own. The list has "Resend" and "Copy invite link". Each press of "Copy invite link" creates a new link; the previous one, including the one from the email, stops working. The invitation expiry is not extended. "Resend" also issues a new link. The link gives access to accepting the invitation. Pass it only to the recipient, in person. The link lasts 14 days. See [Members](../workspace/members.md). A plan request while mail is inactive opens a prepared message in the mail program, addressed to `OKKEY_SALES_EMAIL` from `.env`. That address is not a field in "Mail". See [Change plan](../workspace/plan.md).
+An invitation is not saved when the public app address is missing. While mail is inactive, an email invitation is saved with the status "Pending delivery", and the message is not sent over SMTP. Above the form on the "Email" tab, a notice says: "Mail is not configured. Invitations will be sent when mail is working. You can still create invite links." The notice links to "Configure mail". After a successful test message, pending invitations that have not expired are sent on their own. The list has "Resend" and "Copy invite link". Each press of "Copy invite link" creates a new link; the previous one, including the one from the email, stops working. The invitation expiry is not extended. "Resend" also issues a new link. The link gives access to accepting the invitation. Pass it only to the recipient, in person. The link lasts 14 days. Invite by link does not need mail - see [Members](../workspace/members.md). A plan request while mail is inactive opens a prepared message in the mail program, addressed to `OKKEY_SALES_EMAIL` from `.env`. That address is not a field in "Mail". See [Change plan](../workspace/plan.md).
 
 ## Mail in settings
 
@@ -48,8 +52,6 @@ Above the fields is the status. Active mail: "Mail is active: sign-in codes and 
 | "Sender address" | "From address used for system emails." |
 | "Public app URL" | "Public base URL used in email links." |
 
-The first time you open the section, the fields are filled once from `.env`. After that you change them here: host, port, encryption, username, password, sender address, and public URL. For Gmail use `smtp.gmail.com`, port `465` or `587`, and a Google app password, not the account password.
-
 There is no separate "Save" button. "Send test email" both checks the server and stores the fields. While the message is sending, the label counts down: "Sending… {'{seconds}'}", from 30. Success: the toast "Test email sent; mail is active". The message goes to the email of the person who clicked the button. The subject is "Okkey SMTP test". The status becomes active.
 
 If the message does not go out, the alert is "Test failed". The text is: "The message was not sent. You can save the settings without activating mail - email sign-in codes stay off until a test succeeds." "Save anyway" appears beside it. The toast is "Server mail settings saved". Mail stays inactive. A failed save says "Could not save server mail settings". A failed send says "Could not send the test email". No answer within 30 seconds: "Could not connect to SMTP within 30 seconds. Check the host, port, and encryption."
@@ -64,7 +66,9 @@ Enter the password again and send the test email once more. The "Clear saved pas
 
 ## Invitations and the worker
 
-An invitation needs the public app address. The link in the message lasts 14 days. While mail is inactive, the invitation waits with the status "Pending delivery". After a successful test message, those invitations are sent on their own if they have not expired. Each press of "Copy invite link" creates a new link; the previous one, including the one from the email, stops working. The invitation expiry is not extended. "Resend" also issues a new link. The message is sent over SMTP when mail is active. See [Members](../workspace/members.md).
+An invitation needs the public app address. The link in the message lasts 14 days. While mail is inactive, an email invitation waits with the status "Pending delivery". After a successful test message, those invitations are sent on their own if they have not expired. The message is sent over SMTP when mail is active. Invite by link does not use mail, but the public app URL is still required. See [Members](../workspace/members.md).
+
+While mail is inactive, the workspace owner on self-hosted may see the sidebar tip "Configure server email" - it opens this section. See [First-time setup](../getting-started/first-setup.md).
 
 The API puts messages on a Redis queue. The worker sends them. If the worker is stopped, messages wait in the queue.
 
@@ -78,7 +82,7 @@ Trash retention is set in "Settings", "Items". See [Workspace settings](../works
 ## How to check
 
 1. Sign in as "Owner" or "Admin". "Settings" shows "Mail" between "General" and "Items". "User" has no "Settings" item.
-2. Until a test has succeeded, the status says "Mail is inactive: SMTP is unverified or the test failed." The next sign-in opens the master password. The confirmation code is in the worker logs (`[okkey] auth code (mail not configured)`): `docker compose logs worker`.
+2. Until a test has succeeded, the status says "Mail is inactive: SMTP is unverified or the test failed." The next sign-in opens the master password. The confirmation code is in the worker logs: `docker compose logs worker`.
 3. Fill in the host, port, encryption, and sender. Choose "Send test email". The mailbox of the person who clicked receives "Okkey SMTP test". The toast is "Test email sent; mail is active". The next sign-in asks for 6 digits.
 4. `docker compose -p okkey -f docker-compose.prod.yml --env-file .env ps` shows `worker` as running.
 

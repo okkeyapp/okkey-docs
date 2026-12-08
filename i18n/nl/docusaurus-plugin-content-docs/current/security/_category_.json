@@ -1,0 +1,8 @@
+{
+  "label": "Beveiliging",
+  "position": 12,
+  "link": {
+    "type": "doc",
+    "id": "security/index"
+  }
+}

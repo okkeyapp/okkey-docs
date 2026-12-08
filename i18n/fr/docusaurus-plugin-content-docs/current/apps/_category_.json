@@ -1,0 +1,8 @@
+{
+  "label": "Applications",
+  "position": 11,
+  "link": {
+    "type": "doc",
+    "id": "apps/index"
+  }
+}

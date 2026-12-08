@@ -12,7 +12,7 @@ plans: [free, enterprise]
 
 Прокси - nginx с OpenSSL 3.5 или новее. Слушатель по умолчанию принимает только TLS 1.3 и договаривается о гибридной группе `X25519MLKEM768`. Это постквантовый обмен ключами на линии между браузером и прокси. Клиент без этой группы на основной адрес не попадает. Отдельный адрес для старых клиентов выключен. Его включают явно, на других именах и со сроком окончания. На основной адрес классическую группу не переносят.
 
-Команды ниже закреплены на релиз `v1.0.0-beta.3`, как и [этапы установки](./free.md).
+Каталог `proxy` копируйте с релиза `v1.0.0-beta.4`. Как обновить уже установленный прокси - в разделе [Прокси nginx](../admin/upgrade.md#прокси-nginx).
 
 ## Что подготовить
 
@@ -23,7 +23,8 @@ plans: [free, enterprise]
 Скопируйте каталог из релиза:
 
 ```bash
-git clone --depth 1 --branch v1.0.0-beta.3 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
+rm -rf /tmp/okkey-src
+git clone --depth 1 --branch v1.0.0-beta.4 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
 cp -a /tmp/okkey-src/deploy/docker/proxy ~/okkey/proxy
 ```
 

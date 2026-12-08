@@ -12,7 +12,7 @@ Okkey is a password manager you install yourself. Items are encrypted on your de
 These pages are about self-hosted Okkey. You install it yourself and get the Free plan. An Okkey employee sets up Enterprise. See [Plans](./plans.md).
 
 :::note
-This is the v1.0 docs line. It currently covers release [1.0.0-beta.3](https://github.com/okkeyapp/okkey/releases/tag/v1.0.0-beta.3). Later 1.0.x betas and patches update these same pages.
+This is the v1.0 docs line. It currently covers release [1.0.0-beta.4](https://github.com/okkeyapp/okkey/releases/tag/v1.0.0-beta.4). Later 1.0.x betas and patches update these same pages.
 :::
 
 Clients: web, mobile app, desktop, and a browser extension. The open source is in [okkeyapp/okkey](https://github.com/okkeyapp/okkey).
@@ -21,7 +21,7 @@ Clients: web, mobile app, desktop, and a browser extension. The open source is i
 
 - **User** - an account.
 - **Device** - a trusted sign-in device. A new device must be confirmed explicitly.
-- **Workspace** - a group of vaults and members. On self-hosted, an owner has one workspace.
+- **Workspace** - a group of vaults and members. On self-hosted, an owner has one workspace: invited people join it, and there are no separate personal workspaces.
 - **Vault** - a container of items with its own key.
 - **Item** - a login, a card, a note, and other categories.
 - **Folder** - your own grouping of items. Only the folder owner sees it.

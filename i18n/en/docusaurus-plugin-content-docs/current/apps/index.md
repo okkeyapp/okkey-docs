@@ -8,7 +8,7 @@ plans: [free, enterprise]
 
 The web app is installed with Okkey. The mobile app and the desktop app are not published in app stores yet.
 
-How to use the [browser extension](./extension.md) is described separately. It is not in the extension stores yet either.
+How to use the [browser extension](./extension.md) is described separately. The extension is available in the [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
 
 ## Next steps
 

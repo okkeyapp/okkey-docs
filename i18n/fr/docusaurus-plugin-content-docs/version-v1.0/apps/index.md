@@ -8,7 +8,7 @@ plans: [free, enterprise]
 
 L'application web est installée avec Okkey. L'application mobile et l'application de bureau ne sont pas encore publiées dans les magasins d'applications.
 
-L'utilisation de l'[extension de navigateur](./extension.md) est décrite séparément. Elle n'est pas encore dans les magasins d'extensions non plus.
+L'utilisation de l'[extension de navigateur](./extension.md) est décrite séparément. L'extension est disponible dans le [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
 
 ## Étapes suivantes
 

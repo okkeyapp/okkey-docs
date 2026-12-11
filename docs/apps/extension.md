@@ -8,7 +8,15 @@ plans: [free, enterprise]
 
 Расширение подставляет логин и пароль на сайте, пока хранилище разблокировано. Оно называется «Okkey» и работает в Chromium (Chrome, Edge, Opera, Yandex) и в Firefox.
 
-В Chrome Web Store и Firefox Add-ons расширения пока нет.
+## Установка из Chrome Web Store
+
+Рекомендуемый способ - установить расширение из [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+
+1. Откройте [страницу расширения в Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+2. Нажмите «Установить».
+3. Подтвердите установку.
+4. Закрепите расширение на панели инструментов браузера.
+5. Подключите расширение к вашему серверу Okkey, как описано ниже в разделе «Вход».
 
 «Сменить сервер» есть в расширении. Язык переключается здесь и в вебе.
 

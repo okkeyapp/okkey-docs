@@ -8,7 +8,15 @@ plans: [free, enterprise]
 
 The extension fills the login and password on a site while the vault is unlocked. It is named "Okkey" and works in Chromium (Chrome, Edge, Opera, Yandex) and in Firefox.
 
-It is not in the Chrome Web Store or Firefox Add-ons yet.
+## Install from Chrome Web Store
+
+The recommended way is to install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+
+1. Open the [extension page in the Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+2. Click "Add to Chrome".
+3. Confirm the install.
+4. Pin the extension to the browser toolbar.
+5. Connect the extension to your Okkey server as described under Sign-in below.
 
 "Change server" is in the extension. Language switches here and in the web app.
 

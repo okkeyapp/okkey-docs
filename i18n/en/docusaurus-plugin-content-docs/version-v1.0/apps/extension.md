@@ -10,7 +10,7 @@ The extension fills the login and password on a site while the vault is unlocked
 
 ## Install from Chrome Web Store
 
-The recommended way is to install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+Install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
 
 1. Open the [extension page in the Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
 2. Click "Add to Chrome".

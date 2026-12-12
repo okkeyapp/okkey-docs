@@ -10,10 +10,10 @@ L'extension remplit l'identifiant et le mot de passe sur un site tant que le cof
 
 ## Installation depuis le Chrome Web Store
 
-La méthode recommandée - installer l'extension depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+Installez l'extension depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
 
 1. Ouvrez la [page de l'extension dans le Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
-2. Cliquez sur "Ajouter à Chrome".
+2. Cliquez sur "Ajouter à Google Chrome".
 3. Confirmez l'installation.
 4. Épinglez l'extension à la barre d'outils du navigateur.
 5. Connectez l'extension à votre serveur Okkey comme décrit ci-dessous dans Connexion.

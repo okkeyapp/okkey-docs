@@ -10,7 +10,7 @@ Die Erweiterung füllt Login und Passwort auf einer Website aus, solange der Tre
 
 ## Installation aus dem Chrome Web Store
 
-Der empfohlene Weg - die Erweiterung aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj) zu installieren.
+Installieren Sie die Erweiterung aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
 
 1. Öffnen Sie die [Erweiterungsseite im Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
 2. Klicken Sie auf "Hinzufügen".

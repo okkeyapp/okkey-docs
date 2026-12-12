@@ -10,7 +10,7 @@ plans: [free, enterprise]
 
 ## Установка из Chrome Web Store
 
-Рекомендуемый способ - установить расширение из [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+Установите расширение из [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
 
 1. Откройте [страницу расширения в Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
 2. Нажмите «Установить».

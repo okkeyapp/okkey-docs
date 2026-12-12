@@ -10,10 +10,10 @@ De extensie vult login en wachtwoord in op een site terwijl de kluis is ontgrend
 
 ## Installatie vanuit de Chrome Web Store
 
-De aanbevolen manier - de extensie installeren vanuit de [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+Installeer de extensie vanuit de [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
 
 1. Open de [extensiepagina in de Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
-2. Klik op "Toevoegen aan Chrome".
+2. Klik op "Toev. aan Chrome".
 3. Bevestig de installatie.
 4. Zet de extensie vast op de werkbalk van de browser.
 5. Koppel de extensie aan uw Okkey-server zoals hieronder beschreven onder Aanmelden.

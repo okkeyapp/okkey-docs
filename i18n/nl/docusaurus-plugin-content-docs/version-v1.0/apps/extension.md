@@ -8,7 +8,15 @@ plans: [free, enterprise]
 
 De extensie vult login en wachtwoord in op een site terwijl de kluis is ontgrendeld. Ze heet "Okkey" en werkt in Chromium (Chrome, Edge, Opera, Yandex) en in Firefox.
 
-Ze staat nog niet in de Chrome Web Store of Firefox Add-ons.
+## Installatie vanuit de Chrome Web Store
+
+Installeer de extensie vanuit de [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+
+1. Open de [extensiepagina in de Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+2. Klik op "Toev. aan Chrome".
+3. Bevestig de installatie.
+4. Zet de extensie vast op de werkbalk van de browser.
+5. Koppel de extensie aan uw Okkey-server zoals hieronder beschreven onder Aanmelden.
 
 "Server wijzigen" zit in de extensie. Taal schakelt u hier en in de webapp.
 

@@ -8,7 +8,7 @@ plans: [free, enterprise]
 
 Веб ставится вместе с Okkey. Мобильное приложение и десктоп в магазинах приложений пока не опубликованы.
 
-Как пользоваться [браузерным расширением](./extension.md), описано отдельно. В магазинах расширений его тоже пока нет.
+Как пользоваться [браузерным расширением](./extension.md), описано отдельно. Расширение доступно в [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
 
 ## Дальше
 

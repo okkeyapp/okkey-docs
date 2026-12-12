@@ -8,7 +8,7 @@ plans: [free, enterprise]
 
 Die Web-App wird mit Okkey installiert. Die mobile App und die Desktop-App sind noch nicht in App-Stores veröffentlicht.
 
-Die Nutzung der [Browsererweiterung](./extension.md) ist separat beschrieben. Auch sie ist noch nicht in den Erweiterungs-Stores.
+Die Nutzung der [Browsererweiterung](./extension.md) ist separat beschrieben. Die Erweiterung ist im [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj) verfügbar.
 
 ## Nächste Schritte
 

@@ -34,9 +34,13 @@ The Enterprise card in Change plan also lists "Unlimited storage". Self-hosted a
 
 ## When the Enterprise license ends {#when-the-enterprise-license-ends}
 
-The workspace moves to the Free plan. Your data stays available. Shared vaults and members work within the Free plan limits: one shared vault and up to 10 additional members. Enterprise features (advanced capsule settings, custom roles and profiles, trusted devices and contacts, monitoring) stop receiving updates. You cannot create or change Enterprise features; you can still view and delete what is already there.
+The license is paid once: after the subscription ends, all Enterprise features keep working with no time limit. Nothing becomes read-only; data and members stay as they are.
 
-For the last 30 days before expiry, a reminder appears in Change plan. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail - the same path as one-time codes and invitations. The owner renews with a new license file - see [Change plan](./workspace/plan.md) and [Enterprise](./install/enterprise.md).
+While the subscription is active, you receive updates of the Enterprise features. Enterprise versions released after the subscription ended do not turn on Enterprise features; the version you already have keeps working. To keep Enterprise features when updating, stay on the last Enterprise version released during the subscription, or renew and then update further.
+
+Okkey core updates (the free part) always keep working.
+
+30, 7, and 1 day before the subscription ends, the workspace owner sees a "License renewal" banner in the web app. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail - the same path as one-time codes and invitations. The owner renews with a new license - see [Change plan](./workspace/plan.md) and [Enterprise](./install/enterprise.md).
 
 ## How to check
 

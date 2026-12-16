@@ -14,13 +14,17 @@ The commands below assume the directory `~/okkey` and the project `okkey`. For a
 
 ## Update feeds {#update-feeds}
 
-**Okkey (core).** The feed is published in GitHub Releases of the public [okkeyapp/okkey](https://github.com/okkeyapp/okkey/releases) repository. A public release includes `feed.json` and the `okkey-<version>.okpkg` package. By default the window reads `https://github.com/okkeyapp/okkey/releases/latest/download/feed.json`. An empty `OKKEY_UPDATE_CORE_FEED_URL` means that feed. The previous name of the same setting is `OKKEY_UPDATE_FEED_URL`.
+**Okkey (core).** The feed is published in GitHub Releases of the public [okkeyapp/okkey](https://github.com/okkeyapp/okkey/releases) repository. A release tag publishes a signed `okkey-<version>.okpkg` package and `feed.json` as release assets. The stable URL for the newest feed is `https://github.com/okkeyapp/okkey/releases/latest/download/feed.json`. By default the window reads that URL. An empty `OKKEY_UPDATE_CORE_FEED_URL` means that feed. To override it, set `OKKEY_UPDATE_CORE_FEED_URL` in `.env` and recreate `api` (and `update-agent` if needed). The previous name of the same setting is `OKKEY_UPDATE_FEED_URL`. The core package is signature-checked before it is applied.
 
-**Enterprise.** The window reads the Enterprise feed separately from the core feed. Set the address in `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Empty means do not check the Enterprise feed. The variable is used when the Enterprise module is installed.
+**Enterprise.** Online Enterprise updates require a valid license. Set `OKKEY_LICENSE_KEY` in `.env` - the standard `docker-compose.prod.yml` passes it to the `api` and `update-agent` services. After you change the key, recreate those services. The separate Enterprise feed address is `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Empty means do not check a separate Enterprise feed. The variable is used when the Enterprise module is installed. If the feed is set and `OKKEY_LICENSE_KEY` is missing, the window shows: "OKKEY_LICENSE_KEY is not set. Add it to .env, restart api and update-agent, then retry. Nothing was changed."
+
+With a valid license, the Enterprise feed and Enterprise image pulls go through `license.okkey.io`. For online Enterprise updates, allow outbound HTTPS from the server to `license.okkey.io`.
+
+Enterprise packages are signed separately from core: verification uses `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` in `.env`. The package declares a minimum core version. If the installed core is older, the Enterprise package is not applied until you update Okkey. The window may show: "Enterprise needs Okkey {'{min}'} or newer. Okkey updates first." or "Enterprise needs Okkey {'{min}'} or newer, so that package is not included."
 
 Only a feed redirect to the same origin (scheme, host and port) is allowed, and not from https to http. A redirect to another origin stops the request. A package URL may point to another host (for example a CDN): the package is downloaded from there.
 
-What to do as an admin: point the feed URL at the final address or keep redirects on the same origin over https, or update with [Docker Compose](#steps) or an offline package. For credentials or license errors, contact Okkey or upload a new license file in "Change plan".
+What to do as an admin: check or set the core feed URL; for Enterprise set `OKKEY_UPDATE_ENTERPRISE_FEED_URL` and `OKKEY_LICENSE_KEY`, allow outbound HTTPS to `license.okkey.io` for online Enterprise updates, or update with [Docker Compose](#steps) or an offline package. For feed errors, contact Okkey.
 
 In the System update window the row is named "Okkey". An "Enterprise" row appears when the module is installed. The full screen is in [The window in the app](#the-window-in-the-app).
 
@@ -76,7 +80,7 @@ Verify the Enterprise images with cosign using the command in [Versions and rele
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 ```
 
-An Enterprise package or image needs a new enough Okkey. Update core first when the installation says so.
+An Enterprise package or image needs a new enough Okkey: the package declares a minimum core version. If core is older, the package is not applied until you update Okkey. Update core first when the installation says so.
 
 ## Proxy nginx {#proxy-nginx}
 
@@ -118,7 +122,7 @@ The title is "System update". The text is: "Review online feed updates, or uploa
 
 The window is split into online update and offline package upload. After a successful local check, an offline package starts applying automatically. The "Okkey" row shows the current version and, when the install reports the core commit, the short core SHA in parentheses: "Current version 1.0.0-beta.4 (6e6ee86a)". When the Enterprise module is installed, the "Enterprise" row does the same for the Enterprise version and short Enterprise SHA. The short SHA is always 8 characters, the same as on the sidebar version button. The "Okkey" row and the sidebar button do not show the Enterprise SHA.
 
-For Okkey in this release the window covers the core online feed and a core offline package. For Enterprise the window reads a separate online feed when `OKKEY_UPDATE_ENTERPRISE_FEED_URL` is set; [Compose](#steps) and an offline package remain available.
+For Okkey in this release the window covers the core online feed and a core offline package. For Enterprise the window reads a separate online feed when `OKKEY_UPDATE_ENTERPRISE_FEED_URL` and `OKKEY_LICENSE_KEY` are set; [Compose](#steps) and an offline package remain available.
 
 The update agent works with the Okkey install directory on the host - the directory that holds `docker-compose.prod.yml` and `.env` (default `~/okkey`; `.env` stores the host path in `OKKEY_HOST_INSTALL_DIR` and the project name in `OKKEY_COMPOSE_PROJECT`). That directory is mounted into the `update-agent` service, so keep `.env` with the trusted verification keys there, along with the cosign materials in `cosign-offline` for an isolated install. Offline packages (`.okpkg`, `.okbundle`) are uploaded through the "System update" window from any path.
 
@@ -158,9 +162,10 @@ Under a failure message, the same sentence or a more specific one:
 | "The package signature is invalid, so it was not applied." | The signature did not match. |
 | "Signature verification was interrupted, so the package was not applied." | The check stopped. |
 | "No trusted public key is configured, so the package was not applied." | There is no key the window can use to check the package. For Okkey, an empty `OKKEY_UPDATE_TRUSTED_PUBLIC_KEY` uses the built-in key. For Enterprise it is `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` in `.env`. |
+| "OKKEY_LICENSE_KEY is not set. Add it to .env, restart api and update-agent, then retry. Nothing was changed." | `OKKEY_LICENSE_KEY` is missing from `.env` for the Enterprise feed or images. Set the key and recreate `api` and `update-agent`. |
 | "The update agent is not available. Nothing was applied." | The service that installs the package did not answer. |
 | "The enterprise package signature was checked, but this installation cannot apply the enterprise module. Okkey was not changed." | There is nowhere to install the Enterprise package on this instance. |
-| "Update core first. This enterprise package needs a newer core, so nothing was changed." | The Enterprise package is newer than the installed Okkey. |
+| "Update core first. This enterprise package needs a newer core, so nothing was changed." | The Enterprise package declares a minimum core version, and the installed Okkey is older. Update core first. |
 | "Okkey was applied. Enterprise was not applied and was rolled back." | The combined archive installed Okkey, and Enterprise rolled back. |
 | "The update feed redirected to a different host, so the request was stopped. Nothing was applied." | The feed went to another origin, or from https to http. Point the feed URL at the final address, keep redirects on the same origin over https, or update with Compose or an offline package. |
 | "The update feed redirected too many times. Nothing was applied." | The feed redirect chain was too long. Simplify the feed URL or update with Compose or an offline package. |

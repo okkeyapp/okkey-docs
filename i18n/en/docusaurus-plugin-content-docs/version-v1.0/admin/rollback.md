@@ -31,7 +31,7 @@ cd ~/okkey
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d --wait postgres
 ```
 
-Then drop and recreate the `okkey` database and load the dump with the commands on [Backup and restore](./backup-restore.md), without `stop api worker` and without the final `up -d`. Restore the MinIO volume from the archive with the same commands on that page. Restore Redis only when the backup includes it and you need the old sessions and mail queue.
+Then drop and recreate the `okkey` database and load the dump with the commands on [Backup and restore](./backup-restore.md), without `stop api worker` and without the final `up -d`. Restore the MinIO volume from the archive with the same commands on that page, also without the final `up -d` - the full start is step 6. Restore Redis only when the backup includes it and you need the old sessions and mail queue.
 6. Start the stack without `OKKEY_RESET_VOLUMES`:
 
 ```bash
@@ -46,11 +46,12 @@ If the directory is not `~/okkey`, the project name in `-p` is the lowercase dir
 
 ```bash
 cd ~/okkey
+set -a && . ./.env && set +a
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env ps
 curl -fsS "http://127.0.0.1:${API_PORT:-4000}/health"
 ```
 
-The port is `API_PORT` from `.env`, default `4000`. If the variable is not in the shell yet, use the value from the file or run `set -a && . ./.env && set +a` before `curl`. The body contains `"status": "ok"`. Open the web app at `PUBLIC_APP_URL` and unlock the vault. An item from before the upgrade is there. If mail is not configured on this server, the confirmation code is in the worker logs. Run `docker compose logs worker`. Or sign in with your master password. See [Email](../install/email.md).
+The port is `API_PORT` from `.env`, default `4000`. The body contains `"status": "ok"`. Open the web app at `PUBLIC_APP_URL` and unlock the vault. An item from before the upgrade is there. If mail is not configured on this server, the confirmation code is in the worker logs. Run `docker compose logs worker`. Or sign in with your master password. See [Email](../install/email.md).
 
 If you changed `SESSION_SECRET` before the upgrade, the SMTP password in Settings, Mail may be unreadable. Enter it again and send the test email. See [Email](../install/email.md).
 

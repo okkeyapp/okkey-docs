@@ -45,7 +45,7 @@ Verify `api`, `worker`, and `web` with the cosign command in [Versions and relea
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 ```
 
-On this machine, open `http://127.0.0.1:${API_PORT:-4000}/health` - port `API_PORT` from `.env`, default `4000`.
+On this machine, open `http://127.0.0.1:4000/health`, or the port from `API_PORT` in `.env`.
 
 `OKKEY_RESET_VOLUMES=1` deletes Postgres, Redis, and MinIO data. Do not set it during an upgrade.
 
@@ -302,11 +302,12 @@ Release notes are on the GitHub releases page: [github.com/okkeyapp/okkey/releas
 
 ```bash
 cd ~/okkey
+set -a && . ./.env && set +a
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env ps
 curl -fsS "http://127.0.0.1:${API_PORT:-4000}/health"
 ```
 
-The port is `API_PORT` from `.env`, default `4000`. If the variable is not in the shell yet, use the value from the file or run `set -a && . ./.env && set +a` before `curl`. `api`, `web`, and `worker` are running, and `api` is healthy. The `/health` body contains `"status": "ok"`. Open the web app and sign in. In System update, the current Okkey version matches the release you installed.
+The port is `API_PORT` from `.env`, default `4000`. `api`, `web`, and `worker` are running, and `api` is healthy. The `/health` body contains `"status": "ok"`. Open the web app and sign in. In System update, the current Okkey version matches the release you installed.
 
 ## Common errors
 

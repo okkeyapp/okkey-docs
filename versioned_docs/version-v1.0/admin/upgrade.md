@@ -49,7 +49,7 @@ docker compose -p okkey -f docker-compose.prod.yml --env-file .env pull
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 ```
 
-На этой машине откройте `http://127.0.0.1:4000/health` или порт из `API_PORT` в `.env`.
+На этой машине откройте `http://127.0.0.1:<порт>/health`, где порт - значение `API_PORT` из `.env`, по умолчанию `4000`.
 
 `OKKEY_RESET_VOLUMES=1` удаляет данные Postgres, Redis и MinIO. При обновлении его не задавайте.
 

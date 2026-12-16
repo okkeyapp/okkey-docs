@@ -49,7 +49,7 @@ Verify `api`, `worker`, and `web` with the cosign command in [Versions and relea
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 ```
 
-On this machine, open `http://127.0.0.1:4000/health`, or the port from `API_PORT` in `.env`.
+On this machine, open `http://127.0.0.1:<port>/health`, where the port is `API_PORT` from `.env` (default `4000`).
 
 `OKKEY_RESET_VOLUMES=1` deletes Postgres, Redis, and MinIO data. Do not set it during an upgrade.
 

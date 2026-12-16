@@ -134,7 +134,7 @@ The project name must match the volume names in the commands. For the directory 
 
 ## How to check
 
-On the same machine, open `http://127.0.0.1:4000/health`, or the port from `API_PORT` in `.env`. The body contains `"status": "ok"`. Open the web URL from `.env` (`PUBLIC_APP_URL`, default `http://localhost:8080`) and unlock the vault with the same master password.
+On the same machine, open `http://127.0.0.1:<port>/health`, where the port is `API_PORT` from `.env` (default `4000`). The body contains `"status": "ok"`. Open the web URL from `.env` (`PUBLIC_APP_URL`, default `http://localhost:8080`) and unlock the vault with the same master password.
 
 A test restore repeats these steps on a spare machine, or in a second directory with a copy of the files. Signing in and opening an item shows that the dump and the file archive match `.env`.
 

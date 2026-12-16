@@ -20,7 +20,7 @@ The commands below assume the directory `~/okkey` and the project `okkey`. For a
 
 With a valid license, the Enterprise feed and Enterprise image pulls go through `license.okkey.io`. For online Enterprise updates, allow outbound HTTPS from the server to `license.okkey.io`.
 
-Enterprise packages are signed separately from core: verification uses `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` in `.env`. The package declares a minimum core version. If the installed core is older, the Enterprise package is not applied until you update Okkey. The window may show: "Enterprise needs Okkey {'{min}'} or newer. Okkey updates first." or "Enterprise needs Okkey {'{min}'} or newer, so that package is not included."
+Enterprise packages are signed separately from core: verification uses `OKKEY_UPDATE_ENTERPRISE_TRUSTED_PUBLIC_KEY` in `.env`. The package declares a minimum core version. If the installed core is older, the Enterprise package is not applied until you update Okkey. The window then says that Enterprise needs a newer Okkey version: Okkey is updated first, or the Enterprise package is left out of the update.
 
 Only a feed redirect to the same origin (scheme, host and port) is allowed, and not from https to http. A redirect to another origin stops the request. A package URL may point to another host (for example a CDN): the package is downloaded from there.
 

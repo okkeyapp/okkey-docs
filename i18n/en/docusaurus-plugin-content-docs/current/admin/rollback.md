@@ -31,7 +31,7 @@ cd ~/okkey
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d --wait postgres
 ```
 
-Then drop and recreate the `okkey` database and load the dump with the commands on [Backup and restore](./backup-restore.md), without `stop api worker` and without the final `up -d`. Restore the MinIO volume from the archive with the same commands on that page, also without the final `up -d` - the full start is step 6. Restore Redis only when the backup includes it and you need the old sessions and mail queue.
+Then drop and recreate the `okkey` database and load the dump with the commands on [Backup and restore](./backup-restore.md), without `stop api worker` and without the final `up -d`. Restore the MinIO volume from the archive with the same commands on that page, also without the final `up -d` - the full start is step 6. Restore Redis with the same commands on that page, also without the final `up -d`, only when the backup includes it and you need the old sessions and mail queue.
 6. Start the stack without `OKKEY_RESET_VOLUMES`:
 
 ```bash

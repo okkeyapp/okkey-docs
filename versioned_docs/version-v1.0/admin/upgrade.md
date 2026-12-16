@@ -49,7 +49,7 @@ docker compose -p okkey -f docker-compose.prod.yml --env-file .env pull
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 ```
 
-На этой машине откройте `http://127.0.0.1:4000/health`.
+На этой машине откройте `http://127.0.0.1:4000/health` или порт из `API_PORT` в `.env`.
 
 `OKKEY_RESET_VOLUMES=1` удаляет данные Postgres, Redis и MinIO. При обновлении его не задавайте.
 
@@ -307,11 +307,12 @@ done
 
 ```bash
 cd ~/okkey
+set -a && . ./.env && set +a
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env ps
-curl -fsS http://127.0.0.1:4000/health
+curl -fsS "http://127.0.0.1:${API_PORT:-4000}/health"
 ```
 
-Сервисы `api`, `web` и `worker` запущены, у `api` состояние healthy. В ответе `/health` есть `"status": "ok"`. Откройте веб и войдите. В окне «Обновление системы» текущая версия Okkey совпадает с поставленным релизом.
+Порт - `API_PORT` из `.env`, по умолчанию `4000`. Сервисы `api`, `web` и `worker` запущены, у `api` состояние healthy. В ответе `/health` есть `"status": "ok"`. Откройте веб и войдите. В окне «Обновление системы» текущая версия Okkey совпадает с поставленным релизом.
 
 ## Частые ошибки
 

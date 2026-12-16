@@ -24,12 +24,13 @@ The stack must be up. From the install directory:
 
 ```bash
 cd ~/okkey
+umask 077
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env exec -T postgres \
   sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom --no-owner --no-acl' \
   > "$HOME/okkey-postgres.dump"
 ```
 
-`POSTGRES_USER` and `POSTGRES_DB` default to `okkey`.
+`umask 077` makes the dump readable only by the owner. `POSTGRES_USER` and `POSTGRES_DB` default to `okkey`.
 
 You can archive the volume `okkey_okkey-postgres` with the same `tar` command as the files below. When you restore into a new Postgres volume, use the logical `pg_dump`.
 
@@ -45,9 +46,10 @@ docker run --rm \
   -v "$HOME":/backup \
   postgres:16-alpine \
   tar -C /volume -czf /backup/okkey-minio.tgz .
+chmod 600 "$HOME/okkey-minio.tgz"
 ```
 
-Redis data is the volume `okkey_okkey-redis`. Archive it the same way when you want to keep sessions and queued mail:
+The archive is created inside the container, so run `chmod 600` after `tar` so only the owner can read it. Redis data is the volume `okkey_okkey-redis`. Archive it the same way when you want to keep sessions and queued mail:
 
 ```bash
 docker run --rm \
@@ -55,6 +57,7 @@ docker run --rm \
   -v "$HOME":/backup \
   postgres:16-alpine \
   tar -C /volume -czf /backup/okkey-redis.tgz .
+chmod 600 "$HOME/okkey-redis.tgz"
 ```
 
 Copy `.env` and the Compose file, then start the stack again:
@@ -84,6 +87,11 @@ If `DROP DATABASE` fails because a connection is still open, run the `pg_termina
 ```bash
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env exec -T postgres \
   pg_restore -U okkey -d okkey --no-owner --exit-on-error < "$HOME/okkey-postgres.dump"
+```
+
+Do not run a full `up -d` here if you still need to restore MinIO or Redis: finish the volumes first, then start the stack once with `up -d`. If you only restored the dump on a stack that was already running (after `stop api worker`), start the services again:
+
+```bash
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 ```
 
@@ -126,7 +134,7 @@ The project name must match the volume names in the commands. For the directory 
 
 ## How to check
 
-On the same machine, open `http://127.0.0.1:4000/health`. The body contains `"status": "ok"`. Open the web URL from `.env` (`PUBLIC_APP_URL`, default `http://localhost:8080`) and unlock the vault with the same master password.
+On the same machine, open `http://127.0.0.1:${API_PORT:-4000}/health` - port `API_PORT` from `.env`, default `4000`. The body contains `"status": "ok"`. Open the web URL from `.env` (`PUBLIC_APP_URL`, default `http://localhost:8080`) and unlock the vault with the same master password.
 
 A test restore repeats these steps on a spare machine, or in a second directory with a copy of the files. Signing in and opening an item shows that the dump and the file archive match `.env`.
 

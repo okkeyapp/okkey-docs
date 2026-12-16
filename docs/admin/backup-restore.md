@@ -24,12 +24,13 @@ plans: [free, enterprise]
 
 ```bash
 cd ~/okkey
+umask 077
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env exec -T postgres \
   sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom --no-owner --no-acl' \
   > "$HOME/okkey-postgres.dump"
 ```
 
-`POSTGRES_USER` и `POSTGRES_DB` по умолчанию равны `okkey`.
+`umask 077` делает дамп читаемым только владельцем. `POSTGRES_USER` и `POSTGRES_DB` по умолчанию равны `okkey`.
 
 Том `okkey_okkey-postgres` можно снять тем же `tar`, что и файлы ниже. Для новой базы Postgres берите логический `pg_dump`: его и восстанавливают в новый том.
 
@@ -45,9 +46,10 @@ docker run --rm \
   -v "$HOME":/backup \
   postgres:16-alpine \
   tar -C /volume -czf /backup/okkey-minio.tgz .
+chmod 600 "$HOME/okkey-minio.tgz"
 ```
 
-Redis, том `okkey_okkey-redis`, копируйте так же, если нужно сохранить сессии и очередь писем:
+Архив создаёт контейнер, поэтому после `tar` поставьте `chmod 600`, чтобы файл был только у владельца. Redis, том `okkey_okkey-redis`, копируйте так же, если нужно сохранить сессии и очередь писем:
 
 ```bash
 docker run --rm \
@@ -55,6 +57,7 @@ docker run --rm \
   -v "$HOME":/backup \
   postgres:16-alpine \
   tar -C /volume -czf /backup/okkey-redis.tgz .
+chmod 600 "$HOME/okkey-redis.tgz"
 ```
 
 Скопируйте `.env` и файл Compose, затем снова запустите стек:
@@ -84,6 +87,11 @@ docker compose -p okkey -f docker-compose.prod.yml --env-file .env exec -T postg
 ```bash
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env exec -T postgres \
   pg_restore -U okkey -d okkey --no-owner --exit-on-error < "$HOME/okkey-postgres.dump"
+```
+
+Полный `up -d` здесь не запускайте, если ещё нужно восстановить MinIO или Redis: сначала закончите тома, затем поднимите стек одним `up -d`. Если восстанавливали только дамп на уже работающем стеке (после `stop api worker`), запустите сервисы снова:
+
+```bash
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 ```
 
@@ -126,7 +134,7 @@ docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 
 ## Как проверить
 
-На той же машине откройте `http://127.0.0.1:4000/health`. В ответе `"status": "ok"`. Откройте веб по `PUBLIC_APP_URL` из `.env` (по умолчанию `http://localhost:8080`) и разблокируйте хранилище прежним мастер-паролем.
+На той же машине откройте `http://127.0.0.1:${API_PORT:-4000}/health` - порт `API_PORT` из `.env`, по умолчанию `4000`. В ответе `"status": "ok"`. Откройте веб по `PUBLIC_APP_URL` из `.env` (по умолчанию `http://localhost:8080`) и разблокируйте хранилище прежним мастер-паролем.
 
 Пробное восстановление: повторите шаги на запасной машине или во втором каталоге с копией файлов. Вход и открытие записи подтверждают, что дамп и архив файлов сошлись с `.env`.
 

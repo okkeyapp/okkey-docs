@@ -49,7 +49,7 @@ docker compose -p okkey -f docker-compose.prod.yml --env-file .env up -d
 
 `OKKEY_RESET_VOLUMES=1` löscht Postgres-, Redis- und MinIO-Daten. Setzen Sie es während eines Upgrades nicht.
 
-Für das Release, auf das diese Installationsseite gepinnt ist, ist `<tag>` `1.0.0-beta.4` und der Git-Tag `v1.0.0-beta.4`.
+Für das Release, auf das diese Installationsseite gepinnt ist, ist `<tag>` `1.0.0-beta.5` und der Git-Tag `v1.0.0-beta.5`.
 
 ### Enterprise
 
@@ -82,11 +82,11 @@ Ein Enterprise-Paket oder -Image braucht ein ausreichend neues Okkey. Aktualisie
 
 Ab 1.0.0-beta.4 nutzt das Proxy-Image nginx 1.30.8. Das behebt CVE-2026-123007 und CVE-2026-123633 (HTTP/2, Remote Code Execution). Das Ziehen der Core-Images (`api`, `web`, `worker`) mit `docker compose pull` aktualisiert den Proxy nicht: Das Proxy-Image wird auf Ihrer Maschine gebaut.
 
-Wenn Sie den Okkey-Proxy betreiben, aktualisieren Sie auf 1.0.0-beta.4: kopieren Sie das Verzeichnis `proxy` vom Git-Tag `v1.0.0-beta.4` und bauen Sie das Image neu. Behalten Sie die Zertifikatsdateien in `~/okkey/proxy/certs`.
+Wenn Sie den Okkey-Proxy betreiben, aktualisieren Sie auf 1.0.0-beta.5: kopieren Sie das Verzeichnis `proxy` vom Git-Tag `v1.0.0-beta.5` und bauen Sie das Image neu. Behalten Sie die Zertifikatsdateien in `~/okkey/proxy/certs`.
 
 ```bash
 rm -rf /tmp/okkey-src
-git clone --depth 1 --branch v1.0.0-beta.4 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
+git clone --depth 1 --branch v1.0.0-beta.5 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
 cp -a /tmp/okkey-src/deploy/docker/proxy/. ~/okkey/proxy/
 ```
 
@@ -110,13 +110,13 @@ Dieser Startpfad hat keine Skripte, die eine bereits eingetragene Migration rüc
 
 ## Das Fenster in der App {#the-window-in-the-app}
 
-Das Fenster gibt es nur auf self-hosted, auf Free und auf Enterprise. Jeder Angemeldete kann es öffnen. Unten in der Seitenleiste steht die Version, zum Beispiel `v1.0.0-beta.4`. Wenn der Server den Commit kennt, aus dem der Core gebaut wurde, folgen die ersten 8 Zeichen seiner SHA in Klammern: `v1.0.0-beta.4 (2bf668f3)`. Die volle SHA steht nur im Attribut `data-commit-sha`. Wenn die Version eine reine Commit-SHA ist, zeigt die Seitenleiste `v0.0.0-dev` gefolgt von der kurzen SHA in Klammern, zum Beispiel `v0.0.0-dev (2bf668f3)`. Die Adresse ist `?popup=systemUpdate`.
+Das Fenster gibt es nur auf self-hosted, auf Free und auf Enterprise. Jeder Angemeldete kann es öffnen. Unten in der Seitenleiste steht die Version, zum Beispiel `v1.0.0-beta.5`. Wenn der Server den Commit kennt, aus dem der Core gebaut wurde, folgen die ersten 8 Zeichen seiner SHA in Klammern: `v1.0.0-beta.5 (2bf668f3)`. Die volle SHA steht nur im Attribut `data-commit-sha`. Wenn die Version eine reine Commit-SHA ist, zeigt die Seitenleiste `v0.0.0-dev` gefolgt von der kurzen SHA in Klammern, zum Beispiel `v0.0.0-dev (2bf668f3)`. Die Adresse ist `?popup=systemUpdate`.
 
 Solange der Feed eine neuere Version hat als die in diesem Fenster bereits geöffnete, ändert sich das Versions-Icon. Ein Screenreader hört auch "Update verfügbar". In der eingeklappten Seitenleiste bleibt das Icon, und der Versionstext ist ausgeblendet. Das Öffnen des Fensters löscht diesen Zustand für die angezeigten Versionen.
 
 Der Titel lautet "Systemupdate". Der Text lautet: "Prüfen Sie Online-Feed-Updates oder laden Sie ein Offline-Paket hoch, das nach erfolgreicher Prüfung angewendet wird." "Schließen" kann während eines laufenden Updates nicht verwendet werden.
 
-Das Fenster ist in Online-Update und Offline-Paket-Upload geteilt. Nach erfolgreicher lokaler Prüfung beginnt ein Offline-Paket automatisch mit dem Anwenden. Die Zeile "Okkey" zeigt die aktuelle Version und, wenn die Installation den Core-Commit meldet, die kurze Core-SHA in Klammern: "Aktuelle Version 1.0.0-beta.4 (6e6ee86a)". Wenn das Enterprise-Modul installiert ist, gilt in der Zeile "Enterprise" dasselbe für die Enterprise-Version und die kurze Enterprise-SHA. Die kurze SHA hat immer 8 Zeichen, wie auf der Versions-Schaltfläche in der Seitenleiste. In der Zeile "Okkey" und auf der Seitenleisten-Schaltfläche wird die Enterprise-SHA nicht angezeigt.
+Das Fenster ist in Online-Update und Offline-Paket-Upload geteilt. Nach erfolgreicher lokaler Prüfung beginnt ein Offline-Paket automatisch mit dem Anwenden. Die Zeile "Okkey" zeigt die aktuelle Version und, wenn die Installation den Core-Commit meldet, die kurze Core-SHA in Klammern: "Aktuelle Version 1.0.0-beta.5 (6e6ee86a)". Wenn das Enterprise-Modul installiert ist, gilt in der Zeile "Enterprise" dasselbe für die Enterprise-Version und die kurze Enterprise-SHA. Die kurze SHA hat immer 8 Zeichen, wie auf der Versions-Schaltfläche in der Seitenleiste. In der Zeile "Okkey" und auf der Seitenleisten-Schaltfläche wird die Enterprise-SHA nicht angezeigt.
 
 Für Okkey deckt das Fenster in diesem Release den Core-Online-Feed und ein Core-Offline-Paket ab. Für Enterprise liest das Fenster einen eigenen Online-Feed, wenn `OKKEY_UPDATE_ENTERPRISE_FEED_URL` gesetzt ist; [Compose](#steps) und ein Offline-Paket bleiben verfügbar.
 
@@ -258,7 +258,7 @@ Okkey-Versionen folgen SemVer: `X.Y.Z`. Vorabversionen fügen ein Suffix hinzu, 
 | Git-Tag `vX.Y.Z` ohne Suffix | `:X.Y.Z`, `:X.Y` und `:X` |
 | Ein Pre-Release-Git-Tag, zum Beispiel `v1.0.0-beta.3` | nur `:1.0.0-beta.3` |
 
-Eine Installation pinnt sowohl den Git-Ref als auch den Image-Tag. Für die Befehle auf den Installationsseiten ist dieser Pin `OKKEY_REF=v1.0.0-beta.4` und `OKKEY_IMAGE_TAG=1.0.0-beta.4`. Installationen nutzen nicht den floating Tag `latest`.
+Eine Installation pinnt sowohl den Git-Ref als auch den Image-Tag. Für die Befehle auf den Installationsseiten ist dieser Pin `OKKEY_REF=v1.0.0-beta.5` und `OKKEY_IMAGE_TAG=1.0.0-beta.5`. Installationen nutzen nicht den floating Tag `latest`.
 
 Okkey-Images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` und `ghcr.io/okkeyapp/worker`. Sie können sie ohne Anmeldung an der Registry ziehen.
 
@@ -266,10 +266,10 @@ Okkey-Images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` und `ghcr.io/okkeya
 
 `docker compose pull` prüft keine Image-Signaturen. Der Installer `install.sh` prüft sie nach `pull` und vor `up`. Für ein manuelles Upgrade führt der Administrator cosign aus.
 
-Der Befehl unten prüft nur Core-Images (`ghcr.io/okkeyapp/api`, `web`, `worker`). Ersetzen Sie `1.0.0-beta.4` durch Ihren Tag:
+Der Befehl unten prüft nur Core-Images (`ghcr.io/okkeyapp/api`, `web`, `worker`). Ersetzen Sie `1.0.0-beta.5` durch Ihren Tag:
 
 ```bash
-digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.4)"
+digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.5)"
 cosign verify \
   --certificate-identity-regexp '^https://github\.com/okkeyapp/okkey/\.github/workflows/publish-images\.yml@refs/(?:heads/dev|tags/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \

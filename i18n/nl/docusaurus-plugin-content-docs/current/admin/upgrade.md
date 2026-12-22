@@ -49,7 +49,7 @@ Open op deze machine `http://127.0.0.1:4000/health`.
 
 `OKKEY_RESET_VOLUMES=1` verwijdert Postgres-, Redis- en MinIO-gegevens. Zet die niet tijdens een upgrade.
 
-Voor de release waaraan deze installatiepagina is gepind, is `<tag>` `1.0.0-beta.4` en de git-tag `v1.0.0-beta.4`.
+Voor de release waaraan deze installatiepagina is gepind, is `<tag>` `1.0.0-beta.5` en de git-tag `v1.0.0-beta.5`.
 
 ### Enterprise
 
@@ -82,11 +82,11 @@ Een Enterprise-pakket of -image heeft een voldoende nieuwe Okkey nodig. Werk eer
 
 Vanaf 1.0.0-beta.4 gebruikt het proxy-image nginx 1.30.8. Dat lost CVE-2026-123007 en CVE-2026-123633 op (HTTP/2, remote code execution). Het pullen van de core-images (`api`, `web`, `worker`) met `docker compose pull` werkt de proxy niet bij: het proxy-image wordt op uw machine gebouwd.
 
-Als u de Okkey-proxy draait, werk bij naar 1.0.0-beta.4: kopieer de map `proxy` vanaf git-tag `v1.0.0-beta.4` en bouw het image opnieuw. Bewaar de certificaatbestanden in `~/okkey/proxy/certs`.
+Als u de Okkey-proxy draait, werk bij naar 1.0.0-beta.5: kopieer de map `proxy` vanaf git-tag `v1.0.0-beta.5` en bouw het image opnieuw. Bewaar de certificaatbestanden in `~/okkey/proxy/certs`.
 
 ```bash
 rm -rf /tmp/okkey-src
-git clone --depth 1 --branch v1.0.0-beta.4 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
+git clone --depth 1 --branch v1.0.0-beta.5 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
 cp -a /tmp/okkey-src/deploy/docker/proxy/. ~/okkey/proxy/
 ```
 
@@ -110,13 +110,13 @@ Dit startpad heeft geen scripts die een al geregistreerde migratie ongedaan make
 
 ## Het venster in de app {#the-window-in-the-app}
 
-Het venster bestaat alleen op self-hosted, op Free en op Enterprise. Iedereen die is ingelogd kan het openen. Onderaan de zijbalk staat de versie, bijvoorbeeld `v1.0.0-beta.4`. Wanneer de server de commit kent waaruit de core is gebouwd, volgen de eerste 8 tekens van de SHA tussen haakjes: `v1.0.0-beta.4 (2bf668f3)`. De volledige SHA staat alleen in het attribuut `data-commit-sha`. Wanneer de versie een kale commit-SHA is, toont de zijbalk `v0.0.0-dev` gevolgd door de korte SHA tussen haakjes, bijvoorbeeld `v0.0.0-dev (2bf668f3)`. Het adres is `?popup=systemUpdate`.
+Het venster bestaat alleen op self-hosted, op Free en op Enterprise. Iedereen die is ingelogd kan het openen. Onderaan de zijbalk staat de versie, bijvoorbeeld `v1.0.0-beta.5`. Wanneer de server de commit kent waaruit de core is gebouwd, volgen de eerste 8 tekens van de SHA tussen haakjes: `v1.0.0-beta.5 (2bf668f3)`. De volledige SHA staat alleen in het attribuut `data-commit-sha`. Wanneer de versie een kale commit-SHA is, toont de zijbalk `v0.0.0-dev` gevolgd door de korte SHA tussen haakjes, bijvoorbeeld `v0.0.0-dev (2bf668f3)`. Het adres is `?popup=systemUpdate`.
 
 Zolang de feed een nieuwere versie heeft dan die al in dit venster is geopend, verandert het versiepictogram. Een schermlezer hoort ook "Update beschikbaar". In de ingeklapte zijbalk blijft het pictogram en is de versietekst verborgen. Het openen van het venster wist die status voor de versies die het toont.
 
 De titel is "Systeemupdate". De tekst is: "Bekijk updates uit de online feed, of upload een offlinepakket om het toe te passen na een geslaagde controle." "Sluiten" kan niet worden gebruikt terwijl een update loopt.
 
-Het venster is gesplitst in online-update en upload van offlinepakket. Na een geslaagde lokale controle begint een offlinepakket automatisch toe te passen. In de rij "Okkey" ziet u de huidige versie en, wanneer de installatie de core-commit meldt, de korte core-SHA tussen haakjes: "Huidige versie 1.0.0-beta.4 (6e6ee86a)". Als de Enterprise-module is geïnstalleerd, doet de rij "Enterprise" hetzelfde voor de Enterprise-versie en de korte Enterprise-SHA. De korte SHA is altijd 8 tekens, zoals op de versieknop in de zijbalk. In de rij "Okkey" en op de zijbalkknop wordt de Enterprise-SHA niet getoond.
+Het venster is gesplitst in online-update en upload van offlinepakket. Na een geslaagde lokale controle begint een offlinepakket automatisch toe te passen. In de rij "Okkey" ziet u de huidige versie en, wanneer de installatie de core-commit meldt, de korte core-SHA tussen haakjes: "Huidige versie 1.0.0-beta.5 (6e6ee86a)". Als de Enterprise-module is geïnstalleerd, doet de rij "Enterprise" hetzelfde voor de Enterprise-versie en de korte Enterprise-SHA. De korte SHA is altijd 8 tekens, zoals op de versieknop in de zijbalk. In de rij "Okkey" en op de zijbalkknop wordt de Enterprise-SHA niet getoond.
 
 Voor Okkey dekt het venster in deze release de core-onlinefeed en een core-offlinepakket. Voor Enterprise leest het venster een aparte onlinefeed wanneer `OKKEY_UPDATE_ENTERPRISE_FEED_URL` is gezet; [Compose](#steps) en een offlinepakket blijven beschikbaar.
 
@@ -258,7 +258,7 @@ Okkey-versies volgen SemVer: `X.Y.Z`. Pre-releases voegen een suffix toe, bijvoo
 | Git-tag `vX.Y.Z` zonder suffix | `:X.Y.Z`, `:X.Y` en `:X` |
 | Een pre-release git-tag, bijvoorbeeld `v1.0.0-beta.3` | alleen `:1.0.0-beta.3` |
 
-Een installatie pint zowel de git-ref als de imagetag. Voor de opdrachten op de installatiepagina's is die pin `OKKEY_REF=v1.0.0-beta.4` en `OKKEY_IMAGE_TAG=1.0.0-beta.4`. Installaties gebruiken niet de floating tag `latest`.
+Een installatie pint zowel de git-ref als de imagetag. Voor de opdrachten op de installatiepagina's is die pin `OKKEY_REF=v1.0.0-beta.5` en `OKKEY_IMAGE_TAG=1.0.0-beta.5`. Installaties gebruiken niet de floating tag `latest`.
 
 Okkey-images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` en `ghcr.io/okkeyapp/worker`. U kunt ze pullen zonder in te loggen op de registry.
 
@@ -266,10 +266,10 @@ Openbare okkey Releases publiceren `feed.json` en `okkey-<version>.okpkg`. Een g
 
 `docker compose pull` verifieert geen imagehandtekeningen. De installer `install.sh` controleert ze na `pull` en vóór `up`. Voor een handmatige upgrade voert de beheerder cosign uit.
 
-De opdracht hieronder verifieert alleen core-images (`ghcr.io/okkeyapp/api`, `web`, `worker`). Vervang `1.0.0-beta.4` door uw tag:
+De opdracht hieronder verifieert alleen core-images (`ghcr.io/okkeyapp/api`, `web`, `worker`). Vervang `1.0.0-beta.5` door uw tag:
 
 ```bash
-digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.4)"
+digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.5)"
 cosign verify \
   --certificate-identity-regexp '^https://github\.com/okkeyapp/okkey/\.github/workflows/publish-images\.yml@refs/(?:heads/dev|tags/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \

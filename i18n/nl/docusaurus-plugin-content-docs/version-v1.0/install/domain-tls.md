@@ -12,7 +12,7 @@ De API-poort wordt alleen gepubliceerd op `127.0.0.1`. Een browser op diezelfde 
 
 De proxy is nginx met OpenSSL 3.5 of nieuwer. De standaardlistener accepteert alleen TLS 1.3 en onderhandelt de hybride groep `X25519MLKEM768`. Dat is de post-quantum-sleuteluitwisseling op het pad tussen browser en proxy. Een client zonder die groep maakt geen verbinding met de hoofdnaam. Een aparte naam voor oudere clients staat uit. U zet die expliciet aan, op andere namen, en met een einddatum. De klassieke groep wordt niet aan de hoofdnaam toegevoegd.
 
-Kopieer de map `proxy` uit release `v1.0.0-beta.4`. Hoe u een al geïnstalleerde proxy bijwerkt, staat onder [Proxy nginx](../admin/upgrade.md#proxy-nginx).
+Kopieer de map `proxy` uit release `v1.0.0-beta.5`. Hoe u een al geïnstalleerde proxy bijwerkt, staat onder [Proxy nginx](../admin/upgrade.md#proxy-nginx).
 
 ## Wat u voorbereidt
 
@@ -24,7 +24,7 @@ Kopieer de map uit de release:
 
 ```bash
 rm -rf /tmp/okkey-src
-git clone --depth 1 --branch v1.0.0-beta.4 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
+git clone --depth 1 --branch v1.0.0-beta.5 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
 cp -a /tmp/okkey-src/deploy/docker/proxy ~/okkey/proxy
 ```
 

@@ -53,7 +53,7 @@ On this machine, open `http://127.0.0.1:<port>/health`, where the port is `API_P
 
 `OKKEY_RESET_VOLUMES=1` deletes Postgres, Redis, and MinIO data. Do not set it during an upgrade.
 
-For the release this install page is pinned to, `<tag>` is `1.0.0-beta.4` and the git tag is `v1.0.0-beta.4`.
+For the release this install page is pinned to, `<tag>` is `1.0.0-beta.5` and the git tag is `v1.0.0-beta.5`.
 
 ### Enterprise
 
@@ -86,11 +86,11 @@ An Enterprise package or image needs a new enough Okkey: the package declares a 
 
 Starting with 1.0.0-beta.4 the proxy image uses nginx 1.30.8. That fixes CVE-2026-123007 and CVE-2026-123633 (HTTP/2, remote code execution). Pulling the core images (`api`, `web`, `worker`) with `docker compose pull` does not update the proxy: the proxy image is built on your machine.
 
-If you run the Okkey proxy, update to 1.0.0-beta.4: copy the `proxy` directory from git tag `v1.0.0-beta.4` and rebuild the image. Keep the certificate files in `~/okkey/proxy/certs`.
+If you run the Okkey proxy, update to 1.0.0-beta.5: copy the `proxy` directory from git tag `v1.0.0-beta.5` and rebuild the image. Keep the certificate files in `~/okkey/proxy/certs`.
 
 ```bash
 rm -rf /tmp/okkey-src
-git clone --depth 1 --branch v1.0.0-beta.4 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
+git clone --depth 1 --branch v1.0.0-beta.5 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
 cp -a /tmp/okkey-src/deploy/docker/proxy/. ~/okkey/proxy/
 ```
 
@@ -114,13 +114,13 @@ This start path has no scripts that undo a migration already recorded. Take a [b
 
 ## The window in the app {#the-window-in-the-app}
 
-The window exists only on self-hosted, on Free and on Enterprise. Anyone who is signed in can open it. The bottom of the sidebar shows the version, for example `v1.0.0-beta.4`. When the server knows the commit the core was built from, the first 8 characters of its SHA follow in parentheses: `v1.0.0-beta.4 (2bf668f3)`. The full SHA is only in the `data-commit-sha` attribute. When the version is a bare commit SHA, the sidebar shows `v0.0.0-dev` followed by the short SHA in parentheses, for example `v0.0.0-dev (2bf668f3)`. The address is `?popup=systemUpdate`.
+The window exists only on self-hosted, on Free and on Enterprise. Anyone who is signed in can open it. The bottom of the sidebar shows the version, for example `v1.0.0-beta.5`. When the server knows the commit the core was built from, the first 8 characters of its SHA follow in parentheses: `v1.0.0-beta.5 (2bf668f3)`. The full SHA is only in the `data-commit-sha` attribute. When the version is a bare commit SHA, the sidebar shows `v0.0.0-dev` followed by the short SHA in parentheses, for example `v0.0.0-dev (2bf668f3)`. The address is `?popup=systemUpdate`.
 
 While the feed has a version newer than the one already opened in this window, the version icon changes. A screen reader also hears "Update available". In the collapsed sidebar the icon stays and the version text is hidden. Opening the window clears that state for the versions it shows.
 
 The title is "System update". The text is: "Review online feed updates, or upload an offline package to apply it after a successful check." "Close" cannot be used while an update is running.
 
-The window is split into online update and offline package upload. After a successful local check, an offline package starts applying automatically. The "Okkey" row shows the current version and, when the install reports the core commit, the short core SHA in parentheses: "Current version 1.0.0-beta.4 (6e6ee86a)". When the Enterprise module is installed, the "Enterprise" row does the same for the Enterprise version and short Enterprise SHA. The short SHA is always 8 characters, the same as on the sidebar version button. The "Okkey" row and the sidebar button do not show the Enterprise SHA.
+The window is split into online update and offline package upload. After a successful local check, an offline package starts applying automatically. The "Okkey" row shows the current version and, when the install reports the core commit, the short core SHA in parentheses: "Current version 1.0.0-beta.5 (6e6ee86a)". When the Enterprise module is installed, the "Enterprise" row does the same for the Enterprise version and short Enterprise SHA. The short SHA is always 8 characters, the same as on the sidebar version button. The "Okkey" row and the sidebar button do not show the Enterprise SHA.
 
 For Okkey in this release the window covers the core online feed and a core offline package. For Enterprise the window reads a separate online feed when `OKKEY_UPDATE_ENTERPRISE_FEED_URL` and `OKKEY_LICENSE_KEY` are set; [Compose](#steps) and an offline package remain available.
 
@@ -263,7 +263,7 @@ Okkey versions follow SemVer: `X.Y.Z`. Pre-releases add a suffix, for example `1
 | Git tag `vX.Y.Z` with no suffix | `:X.Y.Z`, `:X.Y`, and `:X` |
 | A pre-release git tag, for example `v1.0.0-beta.3` | `:1.0.0-beta.3` only |
 
-An install pins both the git ref and the image tag. For the commands on the install pages that pin is `OKKEY_REF=v1.0.0-beta.4` and `OKKEY_IMAGE_TAG=1.0.0-beta.4`. Installs do not use the floating tag `latest`.
+An install pins both the git ref and the image tag. For the commands on the install pages that pin is `OKKEY_REF=v1.0.0-beta.5` and `OKKEY_IMAGE_TAG=1.0.0-beta.5`. Installs do not use the floating tag `latest`.
 
 Okkey images: `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web`, and `ghcr.io/okkeyapp/worker`. You can pull them without signing in to the registry.
 
@@ -271,10 +271,10 @@ Public okkey Releases publish `feed.json` and `okkey-<version>.okpkg`. A combine
 
 `docker compose pull` does not verify image signatures. The `install.sh` installer checks them after `pull` and before `up`. For a manual upgrade the administrator runs cosign.
 
-The command below verifies core images only (`ghcr.io/okkeyapp/api`, `web`, `worker`). Replace `1.0.0-beta.4` with your tag:
+The command below verifies core images only (`ghcr.io/okkeyapp/api`, `web`, `worker`). Replace `1.0.0-beta.5` with your tag:
 
 ```bash
-digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.4)"
+digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.5)"
 cosign verify \
   --certificate-identity-regexp '^https://github\.com/okkeyapp/okkey/\.github/workflows/publish-images\.yml@refs/(?:heads/dev|tags/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \

@@ -12,7 +12,7 @@ Le port de l'API n'est publié que sur `127.0.0.1`. Un navigateur sur cette mêm
 
 Le proxy est nginx avec OpenSSL 3.5 ou plus récent. L'écouteur par défaut n'accepte que TLS 1.3 et négocie le groupe hybride `X25519MLKEM768`. C'est l'échange de clés post-quantique sur le chemin entre le navigateur et le proxy. Un client sans ce groupe ne se connecte pas au nom principal. Un nom séparé pour les clients plus anciens est désactivé. Vous l'activez explicitement, sur des noms différents, et avec une date de fin. Le groupe classique n'est pas ajouté au nom principal.
 
-Copiez le répertoire `proxy` depuis la version `v1.0.0-beta.4`. Comment mettre à jour un proxy déjà installé est décrit dans [Proxy nginx](../admin/upgrade.md#proxy-nginx).
+Copiez le répertoire `proxy` depuis la version `v1.0.0-beta.5`. Comment mettre à jour un proxy déjà installé est décrit dans [Proxy nginx](../admin/upgrade.md#proxy-nginx).
 
 ## Ce qu'il faut préparer
 
@@ -24,7 +24,7 @@ Copiez le répertoire depuis la version :
 
 ```bash
 rm -rf /tmp/okkey-src
-git clone --depth 1 --branch v1.0.0-beta.4 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
+git clone --depth 1 --branch v1.0.0-beta.5 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
 cp -a /tmp/okkey-src/deploy/docker/proxy ~/okkey/proxy
 ```
 

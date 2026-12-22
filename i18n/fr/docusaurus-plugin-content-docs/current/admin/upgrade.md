@@ -49,7 +49,7 @@ Sur cette machine, ouvrez `http://127.0.0.1:4000/health`.
 
 `OKKEY_RESET_VOLUMES=1` supprime les données Postgres, Redis et MinIO. Ne le réglez pas pendant une mise à niveau.
 
-Pour la release à laquelle cette page d'installation est épinglée, `<tag>` est `1.0.0-beta.4` et le tag git est `v1.0.0-beta.4`.
+Pour la release à laquelle cette page d'installation est épinglée, `<tag>` est `1.0.0-beta.5` et le tag git est `v1.0.0-beta.5`.
 
 ### Enterprise
 
@@ -82,11 +82,11 @@ Un package ou une image Enterprise a besoin d'un Okkey assez récent. Mettez d'a
 
 À partir de 1.0.0-beta.4 l'image proxy utilise nginx 1.30.8. Cela corrige CVE-2026-123007 et CVE-2026-123633 (HTTP/2, exécution de code à distance). Tirer les images core (`api`, `web`, `worker`) avec `docker compose pull` ne met pas à jour le proxy : l'image proxy est construite sur votre machine.
 
-Si vous faites tourner le proxy Okkey, mettez à jour vers 1.0.0-beta.4 : copiez le répertoire `proxy` depuis le tag git `v1.0.0-beta.4` et reconstruisez l'image. Conservez les fichiers de certificat dans `~/okkey/proxy/certs`.
+Si vous faites tourner le proxy Okkey, mettez à jour vers 1.0.0-beta.5 : copiez le répertoire `proxy` depuis le tag git `v1.0.0-beta.5` et reconstruisez l'image. Conservez les fichiers de certificat dans `~/okkey/proxy/certs`.
 
 ```bash
 rm -rf /tmp/okkey-src
-git clone --depth 1 --branch v1.0.0-beta.4 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
+git clone --depth 1 --branch v1.0.0-beta.5 https://github.com/okkeyapp/okkey.git /tmp/okkey-src
 cp -a /tmp/okkey-src/deploy/docker/proxy/. ~/okkey/proxy/
 ```
 
@@ -110,13 +110,13 @@ Ce chemin de démarrage n'a pas de scripts qui annuleraient une migration déjà
 
 ## La fenêtre dans l'app {#the-window-in-the-app}
 
-La fenêtre n'existe que sur self-hosted, sur Free et sur Enterprise. Quiconque est connecté peut l'ouvrir. Le bas de la barre latérale montre la version, par exemple `v1.0.0-beta.4`. Quand le serveur connaît le commit à partir duquel le core a été construit, les 8 premiers caractères de son SHA suivent entre parenthèses : `v1.0.0-beta.4 (2bf668f3)`. Le SHA complet n'est que dans l'attribut `data-commit-sha`. Quand la version est un SHA de commit nu, la barre latérale montre `v0.0.0-dev` suivi du SHA court entre parenthèses, par exemple `v0.0.0-dev (2bf668f3)`. L'adresse est `?popup=systemUpdate`.
+La fenêtre n'existe que sur self-hosted, sur Free et sur Enterprise. Quiconque est connecté peut l'ouvrir. Le bas de la barre latérale montre la version, par exemple `v1.0.0-beta.5`. Quand le serveur connaît le commit à partir duquel le core a été construit, les 8 premiers caractères de son SHA suivent entre parenthèses : `v1.0.0-beta.5 (2bf668f3)`. Le SHA complet n'est que dans l'attribut `data-commit-sha`. Quand la version est un SHA de commit nu, la barre latérale montre `v0.0.0-dev` suivi du SHA court entre parenthèses, par exemple `v0.0.0-dev (2bf668f3)`. L'adresse est `?popup=systemUpdate`.
 
 Tant que le flux a une version plus récente que celle déjà ouverte dans cette fenêtre, l'icône de version change. Un lecteur d'écran entend aussi "Mise à jour disponible". Dans la barre latérale repliée l'icône reste et le texte de version est masqué. Ouvrir la fenêtre efface cet état pour les versions qu'elle montre.
 
 Le titre est "Mise à jour système". Le texte est : "Consultez les mises à jour du flux en ligne, ou téléversez un package hors ligne pour l’appliquer après une vérification réussie." "Fermer" ne peut pas être utilisé pendant qu'une mise à jour tourne.
 
-La fenêtre est partagée entre mise à jour en ligne et téléversement de package hors ligne. Après une vérification locale réussie, un package hors ligne commence à s'appliquer automatiquement. La ligne "Okkey" montre la version actuelle et, quand l'installation rapporte le commit du core, le SHA court du core entre parenthèses : "Version actuelle 1.0.0-beta.4 (6e6ee86a)". Quand le module Enterprise est installé, la ligne "Enterprise" fait de même pour la version Enterprise et le SHA court Enterprise. Le SHA court fait toujours 8 caractères, comme sur le bouton de version de la barre latérale. La ligne "Okkey" et le bouton de la barre latérale n'affichent pas le SHA Enterprise.
+La fenêtre est partagée entre mise à jour en ligne et téléversement de package hors ligne. Après une vérification locale réussie, un package hors ligne commence à s'appliquer automatiquement. La ligne "Okkey" montre la version actuelle et, quand l'installation rapporte le commit du core, le SHA court du core entre parenthèses : "Version actuelle 1.0.0-beta.5 (6e6ee86a)". Quand le module Enterprise est installé, la ligne "Enterprise" fait de même pour la version Enterprise et le SHA court Enterprise. Le SHA court fait toujours 8 caractères, comme sur le bouton de version de la barre latérale. La ligne "Okkey" et le bouton de la barre latérale n'affichent pas le SHA Enterprise.
 
 Pour Okkey dans cette release la fenêtre couvre le flux en ligne core et un package hors ligne core. Pour Enterprise la fenêtre lit un flux en ligne séparé quand `OKKEY_UPDATE_ENTERPRISE_FEED_URL` est défini ; [Compose](#steps) et un package hors ligne restent disponibles.
 
@@ -258,7 +258,7 @@ Les versions Okkey suivent SemVer : `X.Y.Z`. Les préversions ajoutent un suffix
 | Tag git `vX.Y.Z` sans suffixe | `:X.Y.Z`, `:X.Y` et `:X` |
 | Un tag git préversion, par exemple `v1.0.0-beta.3` | `:1.0.0-beta.3` seulement |
 
-Une installation épingle à la fois la ref git et le tag d'image. Pour les commandes des pages d'installation cet épinglage est `OKKEY_REF=v1.0.0-beta.4` et `OKKEY_IMAGE_TAG=1.0.0-beta.4`. Les installations n'utilisent pas le tag flottant `latest`.
+Une installation épingle à la fois la ref git et le tag d'image. Pour les commandes des pages d'installation cet épinglage est `OKKEY_REF=v1.0.0-beta.5` et `OKKEY_IMAGE_TAG=1.0.0-beta.5`. Les installations n'utilisent pas le tag flottant `latest`.
 
 Images Okkey : `ghcr.io/okkeyapp/api`, `ghcr.io/okkeyapp/web` et `ghcr.io/okkeyapp/worker`. Vous pouvez les tirer sans vous connecter au registre.
 
@@ -266,10 +266,10 @@ Les Releases publiques okkey publient `feed.json` et `okkey-<version>.okpkg`. Un
 
 `docker compose pull` ne vérifie pas les signatures d'images. L'installateur `install.sh` les vérifie après `pull` et avant `up`. Pour une mise à niveau manuelle l'administrateur exécute cosign.
 
-La commande ci-dessous vérifie uniquement les images core (`ghcr.io/okkeyapp/api`, `web`, `worker`). Remplacez `1.0.0-beta.4` par votre tag :
+La commande ci-dessous vérifie uniquement les images core (`ghcr.io/okkeyapp/api`, `web`, `worker`). Remplacez `1.0.0-beta.5` par votre tag :
 
 ```bash
-digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.4)"
+digest="$(docker image inspect --format '{{index .RepoDigests 0}}' ghcr.io/okkeyapp/api:1.0.0-beta.5)"
 cosign verify \
   --certificate-identity-regexp '^https://github\.com/okkeyapp/okkey/\.github/workflows/publish-images\.yml@refs/(?:heads/dev|tags/v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)$' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \

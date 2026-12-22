@@ -8,7 +8,15 @@ plans: [free, enterprise]
 
 L'extension remplit l'identifiant et le mot de passe sur un site tant que le coffre est déverrouillé. Elle s'appelle "Okkey" et fonctionne dans Chromium (Chrome, Edge, Opera, Yandex) et dans Firefox.
 
-Elle n'est pas encore dans le Chrome Web Store ni dans Firefox Add-ons.
+## Installation depuis le Chrome Web Store
+
+Installez l'extension depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+
+1. Ouvrez la [page de l'extension dans le Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+2. Cliquez sur "Ajouter à Google Chrome".
+3. Confirmez l'installation.
+4. Épinglez l'extension à la barre d'outils du navigateur.
+5. Connectez l'extension à votre serveur Okkey comme décrit ci-dessous dans Connexion.
 
 "Changer de serveur" est dans l'extension. La langue se change ici et dans l'application web.
 

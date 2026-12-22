@@ -6,15 +6,15 @@ plans: [free, enterprise]
 
 # Change plan
 
-The "Change plan" section in Settings depends on whether an Okkey employee has connected Enterprise and whether a valid license file is in place.
+The "Change plan" section in Settings depends on whether an Okkey employee has connected Enterprise and whether a valid license is in place.
 
 On an install that is Free only, the block title is "Current plan: Free". Under it: "You have access to all basic Okkey features." Next to it is the "Enterprise" card. The text is "All available features for teams and enterprises". The card lines are "Unlimited members", "Unlimited shared vaults", "Unlimited storage", "Custom roles", "Custom profiles", and "And more....". What actually differs from Free is on [Plans](../plans.md).
 
-After an Okkey employee has connected Enterprise, but before a valid license file (or if the file is not accepted), the owner sees a single "Enterprise license" title and the status "No signed license yet. Enterprise modules stay off until a verified license token is installed." or "Signed license is invalid - Enterprise modules stay off until a valid token is installed." Then the instance fingerprint, the hint "Copy the fingerprint and paste it on the license portal to issue a token. Then upload the license file below.", and the buttons "Copy fingerprint" and "Upload license file". Enterprise features stay off, and Free plan limits apply. There is no "Send a request" card on this screen.
+After an Okkey employee has connected Enterprise, but before a valid license (or if the license is not accepted), the owner sees a single "Enterprise license" title and the status "No signed license yet. Enterprise modules stay off until a verified license token is installed." or "Signed license is invalid - Enterprise modules stay off until a valid token is installed." Then the instance fingerprint, the hint "Copy the fingerprint and paste it on the license portal to issue a token. Then upload the license file below.", the "Copy fingerprint" button, the "File" and "JSON" tabs, and "Install license". Enterprise features stay off, and Free plan limits apply. There is no "Send a request" card on this screen.
 
-If the license has expired, the same block shows the "Enterprise license" title and the status "Signed license has expired - Enterprise create and edit are soft-locked. Existing data stays readable and deletable." You cannot create or change Enterprise features; you can still view and delete. "Monitoring" stays in the sidebar.
+If the subscription has ended, Enterprise features keep working on the version already installed. Nothing becomes read-only; data and members stay as they are. "Monitoring" stays in the sidebar. More detail is on [Plans](../plans.md#when-the-enterprise-license-ends) and [Enterprise](../install/enterprise.md#when-the-license-ends).
 
-After a valid file is uploaded, the title is "Current plan: Enterprise". Under it: "You have access to all Okkey features for teams and enterprises". The status is "Signed license is active." Enterprise features are on.
+After a valid license is installed, the title is "Current plan: Enterprise". Under it: "You have access to all Okkey features for teams and enterprises". The status is "Signed license is active." Enterprise features are on. The plan in the sidebar updates without reloading the page.
 
 The section is visible when the role allows the "Billing" row. Built-in "Owner" and "Admin" have it. "User" cannot open workspace settings. The request button works when the role allows changes on that row.
 
@@ -32,22 +32,22 @@ A bad email in the window shows "Enter a valid email." If sending fails: "Could 
 
 ## License file
 
-After an Okkey employee has connected Enterprise, only the workspace owner sees the "Enterprise license" panel: the instance fingerprint, the hint "Copy the fingerprint and paste it on the license portal to issue a token. Then upload the license file below.", the "Copy fingerprint" button, and "Upload license file". Admins and regular members do not get this block. The panel is available before a file is uploaded and when the file is invalid or expired. Without a file, or if the file is not accepted, Enterprise features stay off and Free plan limits apply. If the license has expired, you cannot create or change Enterprise features; you can still view and delete. Enterprise features turn on only with a valid file.
+After an Okkey employee has connected Enterprise, only the workspace owner sees the "Enterprise license" panel: the instance fingerprint, the hint "Copy the fingerprint and paste it on the license portal to issue a token. Then upload the license file below.", the "Copy fingerprint" button, and license install. The plan page has two tabs: "File" (drop a license file or browse; accepted .lic, .jwt, .txt, .json) and "JSON" (paste the license token or JSON with a `token` field), then click "Install license". After install, the plan in the sidebar updates without reloading the page. Admins and regular members do not get this block. The panel is available before a license is installed and when the license is invalid or the subscription has ended. Without a license, or if it is not accepted, Enterprise features stay off and Free plan limits apply. After the subscription ends, Enterprise features keep working on the version already installed. Enterprise features turn on for the first time only with a valid license.
 
-Panel status texts: no file - "No signed license yet. Enterprise modules stay off until a verified license token is installed."; invalid file - "Signed license is invalid - Enterprise modules stay off until a valid token is installed."; expired - "Signed license has expired - Enterprise create and edit are soft-locked. Existing data stays readable and deletable."; active - "Signed license is active."
+Panel status texts: no license - "No signed license yet. Enterprise modules stay off until a verified license token is installed."; invalid license - "Signed license is invalid - Enterprise modules stay off until a valid token is installed."; active - "Signed license is active."
 
-The file is checked on your server; day-to-day work does not need internet access to the license portal. Success: "License accepted." Failure: "License rejected ({'{reason}'})." When the license is about to expire, the text is: "License expires in {'{days}'} day(s). Renew with a new offline license file."
+The license is checked on your server; day-to-day work does not need internet access to the license portal. Success: "License accepted." Failure: "License rejected ({'{reason}'})."
 
-Renewal is a new file, uploaded again by the owner. How to get the file and which public address you need are on [Enterprise](../install/enterprise.md).
+Renewal is a new license, installed again by the owner. 30, 7, and 1 day before the subscription ends, the owner sees an "Enterprise updates" banner with the updates end date in the web app. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail. How to get the license and which public address you need are on [Enterprise](../install/enterprise.md).
 
 ## How to check
 
 1. Sign in as the owner on an install that is Free only. Settings, Change plan shows "Current plan: Free" and the "Enterprise" card with "Send a request".
 2. Sign in as a member with the "User" role. There is no "Settings" item.
 3. Send a request with a working email and a member count. The card shows the sent time and "Send again".
-4. After an Okkey employee has connected Enterprise, but before a valid file, sign in as the owner: Change plan shows "Enterprise license", the no-file or invalid-file status, the fingerprint, the license portal hint, "Copy fingerprint", and "Upload license file". Enterprise features are still off, and Free plan limits apply. An admin who is not the owner does not see the fingerprint and upload block.
-5. When the license has expired: the expired status; you cannot create or change Enterprise features; you can still view and delete.
-6. After a valid file is uploaded: "Signed license is active." and "Current plan: Enterprise"; Enterprise features are on.
+4. After an Okkey employee has connected Enterprise, but before a valid license, sign in as the owner: Change plan shows "Enterprise license", the no-license or invalid-license status, the fingerprint, the license portal hint, "Copy fingerprint", the "File" and "JSON" tabs, and "Install license". Enterprise features are still off, and Free plan limits apply. An admin who is not the owner does not see the fingerprint and install block.
+5. When the subscription has ended: Enterprise features keep working on the version already installed; data and members stay unchanged.
+6. After a valid license is installed: "Signed license is active." and "Current plan: Enterprise"; Enterprise features are on; the plan in the sidebar updates without reloading the page.
 
 ## Next steps
 

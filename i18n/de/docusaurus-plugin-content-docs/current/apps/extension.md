@@ -8,7 +8,15 @@ plans: [free, enterprise]
 
 Die Erweiterung füllt Login und Passwort auf einer Website aus, solange der Tresor entsperrt ist. Sie heißt "Okkey" und funktioniert in Chromium (Chrome, Edge, Opera, Yandex) und in Firefox.
 
-Sie ist noch nicht im Chrome Web Store oder bei Firefox Add-ons.
+## Installation aus dem Chrome Web Store
+
+Installieren Sie die Erweiterung aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+
+1. Öffnen Sie die [Erweiterungsseite im Chrome Web Store](https://chromewebstore.google.com/detail/okkey/nfpenbabhggobikelncliiidopdfomnj).
+2. Klicken Sie auf "Hinzufügen".
+3. Bestätigen Sie die Installation.
+4. Heften Sie die Erweiterung an die Browser-Symbolleiste.
+5. Verbinden Sie die Erweiterung mit Ihrem Okkey-Server wie unten unter Anmeldung beschrieben.
 
 "Server wechseln" liegt in der Erweiterung. Die Sprache wird hier und in der Web-App umgeschaltet.
 

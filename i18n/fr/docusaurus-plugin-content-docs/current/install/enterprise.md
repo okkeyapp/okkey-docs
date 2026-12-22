@@ -18,7 +18,6 @@ Les chiffres et la liste complète sont sur [Forfaits](../plans.md). En bref, En
 | --- | --- |
 | Membres supplémentaires | sans limite |
 | Coffres partagés | sans limite |
-| Surveillance | oui |
 | Rôles et profils personnalisés | oui |
 | Appareils de confiance et contacts de confiance | oui |
 | Paramètres avancés des capsules : expiration, mot de passe et limite de tentatives, accès membres uniquement, approbation du propriétaire | oui |
@@ -44,7 +43,7 @@ Seul le propriétaire de l'espace de travail téléverse le fichier, dans la mê
 
 Le renouvellement est un nouveau fichier, téléversé à nouveau par le propriétaire. Pendant les 30 derniers jours avant l'expiration, un rappel apparaît dans la section forfait. Les e-mails de rappel à 30, 7 et 1 jour vont au propriétaire via le même mail vérifié configuré dans l'assistant et dans Paramètres, Messagerie - le même chemin que les codes à usage unique et les invitations. Tant que le mail est inactif, seul le rappel dans l'application reste.
 
-Les fonctions Enterprise ne s'activent qu'après que le propriétaire a téléversé un fichier de licence valide. Sans fichier, ou si le fichier n'est pas accepté, les limites Free s'appliquent et ces fonctions restent désactivées. Après qu'un collaborateur Okkey a déjà connecté le forfait, le propriétaire voit le titre "Licence Enterprise" dans Changer de forfait, l'empreinte d'instance, et peut téléverser un fichier même sans licence encore ; "Surveillance" est déjà dans la barre latérale. Si la licence a expiré, vous ne pouvez pas créer ni modifier les fonctions Enterprise ; vous pouvez toujours voir et supprimer ce qui est déjà là ; "Surveillance" reste dans la barre latérale. Plus de détail sous [Quand la licence se termine](#when-the-license-ends).
+Les fonctions Enterprise ne s'activent qu'après que le propriétaire a téléversé un fichier de licence valide. Sans fichier, ou si le fichier n'est pas accepté, les limites Free s'appliquent et ces fonctions restent désactivées. Après qu'un collaborateur Okkey a déjà connecté le forfait, le propriétaire voit le titre "Licence Enterprise" dans Changer de forfait, l'empreinte d'instance, et peut téléverser un fichier même sans licence encore. Si la licence a expiré, vous ne pouvez pas créer ni modifier les fonctions Enterprise ; vous pouvez toujours voir et supprimer ce qui est déjà là. Plus de détail sous [Quand la licence se termine](#when-the-license-ends).
 
 Les détails d'écran sont sur [Changer de forfait](../workspace/plan.md).
 
@@ -56,16 +55,16 @@ Toute personne connectée voit la version en bas de la barre latérale. "Mise à
 
 ## Quand la licence se termine {#when-the-license-ends}
 
-L'espace de travail passe au forfait Free. Vos données restent disponibles. Les coffres partagés et les membres fonctionnent dans les limites Free : un coffre partagé et jusqu'à 10 membres supplémentaires. Les fonctions Enterprise (paramètres avancés des capsules, rôles et profils personnalisés, appareils et contacts de confiance, surveillance) ne reçoivent plus de mises à jour. Vous ne pouvez pas créer ni modifier les fonctions Enterprise ; vous pouvez toujours voir et supprimer ce qui est déjà là.
+L'espace de travail passe au forfait Free. Vos données restent disponibles. Les coffres partagés et les membres fonctionnent dans les limites Free : un coffre partagé et jusqu'à 10 membres supplémentaires. Les fonctions Enterprise (paramètres avancés des capsules, rôles et profils personnalisés, appareils et contacts de confiance) ne reçoivent plus de mises à jour. Vous ne pouvez pas créer ni modifier les fonctions Enterprise ; vous pouvez toujours voir et supprimer ce qui est déjà là.
 
 Le même texte est sur [Forfaits](../plans.md#when-the-enterprise-license-ends).
 
 ## Comment vérifier
 
-1. Sur une installation Free uniquement, la barre latérale n'a pas "Surveillance", et Changer de forfait montre la carte "Enterprise" et "Envoyer une demande".
-2. Après qu'un collaborateur Okkey a connecté Enterprise, mais avant un fichier de licence valide (ou si le fichier n'est pas accepté), le propriétaire voit le titre "Licence Enterprise" dans Changer de forfait et le statut "Aucune licence signée pour le moment. Les modules Enterprise restent désactivés jusqu’à l’installation d’un jeton de licence vérifié." ou "La licence signée est invalide — les modules Enterprise restent désactivés jusqu’à l’installation d’un jeton valide." Puis l'empreinte d'instance, l'indication "Copiez l’empreinte et collez-la sur le portail des licences pour émettre un jeton. Ensuite, téléversez le fichier de licence ci-dessous.", et les boutons "Copier l’empreinte" et "Téléverser le fichier de licence". Les fonctions Enterprise sont encore désactivées, les limites Free s'appliquent ; la barre latérale a "Surveillance".
-3. Si la licence a expiré : le même bloc avec le titre "Licence Enterprise" et le statut "La licence signée a expiré — la création et la modification des fonctions Enterprise sont verrouillées en douceur. Les données existantes restent lisibles et suppressibles." Vous ne pouvez pas créer ni modifier les fonctions Enterprise ; vous pouvez toujours voir et supprimer ; "Surveillance" reste dans la barre latérale.
-4. Après téléversement d'un fichier valide : Changer de forfait montre "La licence signée est active." et le titre "Forfait actuel : Enterprise" ; la barre latérale a "Surveillance".
+1. Sur une installation Free uniquement, Changer de forfait montre la carte "Enterprise" et "Envoyer une demande".
+2. Après qu'un collaborateur Okkey a connecté Enterprise, mais avant un fichier de licence valide (ou si le fichier n'est pas accepté), le propriétaire voit le titre "Licence Enterprise" dans Changer de forfait et le statut "Aucune licence signée pour le moment. Les modules Enterprise restent désactivés jusqu’à l’installation d’un jeton de licence vérifié." ou "La licence signée est invalide — les modules Enterprise restent désactivés jusqu’à l’installation d’un jeton valide." Puis l'empreinte d'instance, l'indication "Copiez l’empreinte et collez-la sur le portail des licences pour émettre un jeton. Ensuite, téléversez le fichier de licence ci-dessous.", et les boutons "Copier l’empreinte" et "Téléverser le fichier de licence". Les fonctions Enterprise sont encore désactivées, les limites Free s'appliquent.
+3. Si la licence a expiré : le même bloc avec le titre "Licence Enterprise" et le statut "La licence signée a expiré — la création et la modification des fonctions Enterprise sont verrouillées en douceur. Les données existantes restent lisibles et suppressibles." Vous ne pouvez pas créer ni modifier les fonctions Enterprise ; vous pouvez toujours voir et supprimer.
+4. Après téléversement d'un fichier valide : Changer de forfait montre "La licence signée est active." et le titre "Forfait actuel : Enterprise".
 
 ## Étapes suivantes
 

@@ -18,7 +18,6 @@ The numbers and the full list are on [Plans](../plans.md). In short, Enterprise 
 | --- | --- |
 | Additional members | no limit |
 | Shared vaults | no limit |
-| Monitoring | yes |
 | Custom roles and profiles | yes |
 | Trusted devices and trusted contacts | yes |
 | Advanced capsule settings: expiry, password and attempt limit, members-only access, owner approval | yes |
@@ -44,7 +43,7 @@ Only the workspace owner installs the file or token, in the same "Change plan" s
 
 Renewal is a new license, installed again by the owner. 30, 7, and 1 day before the subscription ends, the workspace owner sees an "Enterprise updates" banner with the updates end date in the web app. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail - the same path as one-time codes and invitations. While mail is inactive, only the banner remains.
 
-Enterprise features turn on only after the owner installs a valid license. Without a license, or if it is not accepted, Free plan limits apply and those features stay off. After an Okkey employee has already connected the plan, the owner sees the "Enterprise license" title in Change plan, the instance fingerprint, and can install a license even when there is none yet; "Monitoring" is already in the sidebar. What happens after the subscription ends is under [When the license ends](#when-the-license-ends).
+Enterprise features turn on only after the owner installs a valid license. Without a license, or if it is not accepted, Free plan limits apply and those features stay off. After an Okkey employee has already connected the plan, the owner sees the "Enterprise license" title in Change plan, the instance fingerprint, and can install a license even when there is none yet. What happens after the subscription ends is under [When the license ends](#when-the-license-ends).
 
 Screen details are on [Change plan](../workspace/plan.md).
 
@@ -66,10 +65,10 @@ The same text is on [Plans](../plans.md#when-the-enterprise-license-ends).
 
 ## How to check
 
-1. On an install that is Free only, the sidebar has no "Monitoring", and Change plan shows the "Enterprise" card and "Send a request".
-2. After an Okkey employee has connected Enterprise, but before a valid license (or if the license is not accepted), the owner sees the "Enterprise license" title in Change plan and the status "No signed license yet. Enterprise modules stay off until a verified license token is installed." or "Signed license is invalid - Enterprise modules stay off until a valid token is installed." Then the instance fingerprint, the hint "Copy the fingerprint and paste it on the license portal to issue a token. Then upload the license file below.", the "Copy fingerprint" button, the "File" and "JSON" tabs, and "Install license". Enterprise features are still off, Free plan limits apply; the sidebar has "Monitoring".
-3. If the subscription has ended: Enterprise features keep working on the version already installed; data and members stay unchanged; "Monitoring" stays in the sidebar.
-4. After a valid license is installed: Change plan shows "Signed license is active." and the title "Current plan: Enterprise"; the sidebar has "Monitoring", and the plan updates without reloading the page.
+1. On an install that is Free only, Change plan shows the "Enterprise" card and "Send a request".
+2. After an Okkey employee has connected Enterprise, but before a valid license (or if the license is not accepted), the owner sees the "Enterprise license" title in Change plan and the status "No signed license yet. Enterprise modules stay off until a verified license token is installed." or "Signed license is invalid - Enterprise modules stay off until a valid token is installed." Then the instance fingerprint, the hint "Copy the fingerprint and paste it on the license portal to issue a token. Then upload the license file below.", the "Copy fingerprint" button, the "File" and "JSON" tabs, and "Install license". Enterprise features are still off, Free plan limits apply.
+3. If the subscription has ended: Enterprise features keep working on the version already installed; data and members stay unchanged.
+4. After a valid license is installed: Change plan shows "Signed license is active." and the title "Current plan: Enterprise"; the plan updates without reloading the page.
 
 ## Next steps
 

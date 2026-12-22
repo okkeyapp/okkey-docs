@@ -27,7 +27,7 @@ The numbers below come from the self-hosted plan matrix. The personal vault does
 | Shared vaults | 1 | no limit |
 | Additional members | 10 | no limit |
 | Generator, import, and export | yes | yes |
-| Monitoring | no | yes |
+| Monitoring | yes | yes |
 | Storage ceiling | no | no |
 
 The Enterprise card in Change plan also lists "Unlimited storage". Self-hosted already has no storage ceiling on Free. Use the table above for what each plan includes.
@@ -44,7 +44,7 @@ Okkey core updates (the free part) always keep working.
 
 ## How to check
 
-1. On Free the sidebar has no "Monitoring". In Settings, Vaults you can create one shared vault. A second one is not saved.
+1. In Settings, Vaults you can create one shared vault. A second one is not saved.
 2. In Members an invite goes through while additional members and live invites stay within 10.
 3. Roles and Profiles show the built-in rows. The custom roles and profiles block says the feature is not available on the current plan.
 4. In My settings, Recovery there is "Recovery key". "Trusted devices" and "Trusted contacts" cannot be turned on on Free.

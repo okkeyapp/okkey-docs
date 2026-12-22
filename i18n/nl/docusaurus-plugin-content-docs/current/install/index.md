@@ -19,7 +19,7 @@ Alleen Docker Compose wordt ondersteund. Kubernetes en Helm zijn gepland en hore
 | Optie | Wanneer die past |
 | --- | --- |
 | Free | U installeert Okkey zelf. Capsules, bestanden in items, één gedeelde kluis en 10 extra leden zijn inbegrepen. |
-| Enterprise | U hebt Monitoring nodig, aangepaste rollen en profielen, gedeelde kluizen en leden zonder limiet, geavanceerde capsules en geavanceerd herstel. Neem contact op met het Okkey-team. Zie [Enterprise](./enterprise.md). |
+| Enterprise | U hebt aangepaste rollen en profielen nodig, gedeelde kluizen en leden zonder limiet, geavanceerde capsules en geavanceerd herstel. Neem contact op met het Okkey-team. Zie [Enterprise](./enterprise.md). |
 
 Beide opties draaien op uw machine. De vergelijking staat op [Abonnementen](../plans.md).
 

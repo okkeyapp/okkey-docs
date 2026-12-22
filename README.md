@@ -88,7 +88,7 @@ Folders follow the internal docs sections that matter to people who install and 
 | `items/` | Записи / Items, with lists and folders |
 | `capsules.md` | Капсулы / Capsules |
 | `tools/` | Инструменты / Tools: generator, import, export |
-| `monitoring.md` | Мониторинг / Monitoring (Enterprise) |
+| `monitoring.md` | Мониторинг / Monitoring (Free, Enterprise) |
 | `account/` | Аккаунт и устройства / Account and devices: profile, two-factor, recovery, devices, unlock |
 | `apps/` | Приложения / Apps |
 | `security/` | Безопасность / Security |

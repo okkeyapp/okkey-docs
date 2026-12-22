@@ -1,12 +1,12 @@
 ---
 title: Monitoring
 sidebar_position: 9
-plans: [enterprise]
+plans: [free, enterprise]
 ---
 
 # Monitoring
 
-"Monitoring" staat in de zijbalk op Enterprise. Free heeft zo'n item niet. De pagina bekijkt items waartoe u toegang hebt in de huidige werkruimte en toont zwakke, hergebruikte en andere riskante wachtwoorden. De telling draait op uw apparaat. De kaartbadge is "Beta".
+"Monitoring" staat in de zijbalk op Free en Enterprise. De pagina bekijkt items waartoe u toegang hebt in de huidige werkruimte en toont zwakke, hergebruikte en andere riskante wachtwoorden. De telling draait op uw apparaat. De kaartbadge is "Beta".
 
 De paginatekst zegt dat de score wordt berekend op basis van records waartoe u toegang hebt, dat de analyse lokaal draait en dat er geen statistieken over uw gegevens worden verzameld.
 
@@ -33,9 +33,8 @@ De domeinlijst voor 2FA en passkeys is gelabeld als de open "Okkey-catalogus dom
 
 ## Hoe te controleren
 
-1. Op Free heeft de zijbalk geen "Monitoring".
-2. Op Enterprise opent u "Monitoring". Zonder wachtwoorden ziet u "Nog niets te analyseren" en "Naar items".
-3. Met wachtwoorden zijn de kaarten uit de tabel zichtbaar, met de badge "Beta". "Tonen" opent de lijst met het filter van die kaart. "Alle kluizen", "Persoonlijk" en "Gedeeld" wijzigen de kluisenset.
+1. Open "Monitoring" in de zijbalk. Zonder wachtwoorden ziet u "Nog niets te analyseren" en "Naar items".
+2. Met wachtwoorden zijn de kaarten uit de tabel zichtbaar, met de badge "Beta". "Tonen" opent de lijst met het filter van die kaart. "Alle kluizen", "Persoonlijk" en "Gedeeld" wijzigen de kluisenset.
 
 ## Volgende stappen
 

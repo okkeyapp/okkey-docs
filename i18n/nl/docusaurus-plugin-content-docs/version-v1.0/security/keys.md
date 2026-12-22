@@ -34,10 +34,10 @@ Wanneer de toegang verandert, wordt de kluissleutel geroteerd.
 - Op self-hosted wordt het eerste account (eigenaar) aangemaakt in de eerste-installatiewizard op `/setup`, met de eenmalige setupcode van het installatieprogramma. Zie [Eerste installatie](../getting-started/first-setup.md). Aanmelden per e-mail gebruikt een eenmalige code.
 - Tweede factor: "Authenticator-app" en "Back-upcodes".
 - De kluis opent met het hoofdwachtwoord. Op dit apparaat kunt u een 6-cijferige pincode en biometrie inschakelen. Die worden niet naar andere apparaten gekopieerd.
-- Voor sommige zones kunt u opnieuw bevestiging vragen: de secties "Capsules", "Monitoring" (op Enterprise), "Hulpmiddelen" en "Kluisinstellingen"; de vensters "Mijn instellingen", "Items", "Capsules", "Kluizen" en "Mappen"; en de actie "Verwijderen".
+- Voor sommige zones kunt u opnieuw bevestiging vragen: de secties "Capsules", "Monitoring", "Hulpmiddelen" en "Kluisinstellingen"; de vensters "Mijn instellingen", "Items", "Capsules", "Kluizen" en "Mappen"; en de actie "Verwijderen".
 - Een profiel bepaalt welke items een lid ziet. Een rol bepaalt welke werkruimte-instellingen het kan openen.
 
-Wachtwoordcontroles in monitoring draaien op het apparaat. Alleen een SHA-1-prefix wordt naar de lekdienst gestuurd. Het apparaat stuurt het wachtwoord zelf niet. Monitoring is op Enterprise. Zie [Monitoring](../monitoring.md).
+Wachtwoordcontroles in monitoring draaien op het apparaat. Alleen een SHA-1-prefix wordt naar de lekdienst gestuurd. Het apparaat stuurt het wachtwoord zelf niet. Zie [Monitoring](../monitoring.md).
 
 ## Volgende stappen
 

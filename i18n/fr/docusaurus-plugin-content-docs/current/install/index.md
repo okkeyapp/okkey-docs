@@ -19,7 +19,7 @@ Seul Docker Compose est pris en charge. Kubernetes et Helm sont prévus et ne fo
 | Option | Quand cela convient |
 | --- | --- |
 | Free | Vous installez Okkey vous-même. Les capsules, les fichiers dans les éléments, un coffre partagé et 10 membres supplémentaires sont inclus. |
-| Enterprise | Vous avez besoin de Surveillance, de rôles et profils personnalisés, de coffres partagés et de membres sans limite, de capsules avancées et de récupération avancée. Contactez l'équipe Okkey. Voir [Enterprise](./enterprise.md). |
+| Enterprise | Vous avez besoin de rôles et profils personnalisés, de coffres partagés et de membres sans limite, de capsules avancées et de récupération avancée. Contactez l'équipe Okkey. Voir [Enterprise](./enterprise.md). |
 
 Les deux options tournent sur votre machine. La comparaison est sur [Forfaits](../plans.md).
 

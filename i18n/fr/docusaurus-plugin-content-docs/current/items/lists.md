@@ -52,7 +52,7 @@ Portées dans le même menu :
 
 "Personnel" et "Partagé" sur la page de surveillance choisissent un ensemble de coffres. Dans la liste, ils apparaissent comme une puce.
 
-Les filtres de surveillance ne sont pas listés dans le menu de filtre. "Afficher" sur [Surveillance](../monitoring.md) les définit. "Surveillance" est sur Enterprise. Si le paramètre est encore dans l'adresse, la liste conserve les éléments non archivés, non supprimés du rapport :
+Les filtres de surveillance ne sont pas listés dans le menu de filtre. "Afficher" sur [Surveillance](../monitoring.md) les définit. Si le paramètre est encore dans l'adresse, la liste conserve les éléments non archivés, non supprimés du rapport :
 
 | Filtre d'adresse | Libellé que le déclencheur affiche |
 | --- | --- |

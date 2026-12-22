@@ -27,9 +27,9 @@ Clients : web, application mobile, bureau et une extension de navigateur. Le cod
 - **Dossier** - votre propre regroupement d'éléments. Seul le propriétaire du dossier le voit.
 - **Capsule** - un partage chiffré de texte, d'un fichier ou d'un élément par lien.
 
-La barre latérale a "Tous les éléments", "Capsules", "Outils", "Paramètres", ainsi que les sections "Coffres" et "Dossiers". "Surveillance" apparaît sur Enterprise.
+La barre latérale a "Tous les éléments", "Capsules", "Surveillance", "Outils", "Paramètres", ainsi que les sections "Coffres" et "Dossiers".
 
-Free inclut les capsules, y compris un fichier, les fichiers dans les éléments, les rôles et profils intégrés, la clé de récupération, un coffre partagé, 10 membres supplémentaires, ainsi que le générateur, l'importation et l'exportation. Sur Enterprise, les coffres partagés et les membres supplémentaires n'ont pas de limite. La surveillance, les appareils et contacts de confiance, les rôles et profils personnalisés, et les paramètres avancés des capsules s'ajoutent. La comparaison est sur [Forfaits](./plans.md).
+Free inclut les capsules, y compris un fichier, les fichiers dans les éléments, les rôles et profils intégrés, la clé de récupération, un coffre partagé, 10 membres supplémentaires, ainsi que le générateur, l'importation et l'exportation, et la surveillance. Sur Enterprise, les coffres partagés et les membres supplémentaires n'ont pas de limite. Les appareils et contacts de confiance, les rôles et profils personnalisés, et les paramètres avancés des capsules s'ajoutent. La comparaison est sur [Forfaits](./plans.md).
 
 ## Propriétés principales
 

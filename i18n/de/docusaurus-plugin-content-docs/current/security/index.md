@@ -14,7 +14,7 @@ Die Eigenschaften unten erklären, warum der Server Ihre Einträge nicht lesen k
 - [Leak der Serverdatenbank](./server-db-leak.md) - seit 1.0.0-beta.3 erlaubt ein Leak der Serverdatenbank oder eines Backups niemandem, das Master-Passwort offline zu brute-forcen.
 - [Open Source inklusive Verschlüsselung](./open-source.md) - die Verschlüsselung ist mit Okkey veröffentlicht.
 
-Menüeinträge: "Alle Einträge", "Kapseln", "Werkzeuge", "Einstellungen". "Monitoring" ist auf Enterprise.
+Menüeinträge: "Alle Einträge", "Kapseln", "Monitoring", "Werkzeuge", "Einstellungen".
 
 ## Nächste Schritte
 

@@ -1,12 +1,12 @@
 ---
 title: Monitoring
 sidebar_position: 9
-plans: [enterprise]
+plans: [free, enterprise]
 ---
 
 # Monitoring
 
-"Monitoring" is in the sidebar on Enterprise. Free has no such item. The page looks at items you can access in the current workspace and shows weak, reused, and other risky passwords. The count runs on your device. The card badge is "Beta".
+"Monitoring" is in the sidebar on Free and Enterprise. The page looks at items you can access in the current workspace and shows weak, reused, and other risky passwords. The count runs on your device. The card badge is "Beta".
 
 The page text says the score is calculated from records you can access, the analysis runs locally, and it does not collect statistics about your data.
 
@@ -33,9 +33,8 @@ The domain list for 2FA and passkeys is labeled as the open "Okkey domain-capabi
 
 ## How to check
 
-1. On Free the sidebar has no "Monitoring".
-2. On Enterprise open "Monitoring". With no passwords you see "Nothing to analyze yet" and "Go to items".
-3. With passwords the cards from the table are visible, with the "Beta" badge. "Show" opens the list with that card's filter. "All vaults", "Personal", and "Shared" change the vault set.
+1. Open "Monitoring" in the sidebar. With no passwords you see "Nothing to analyze yet" and "Go to items".
+2. With passwords the cards from the table are visible, with the "Beta" badge. "Show" opens the list with that card's filter. "All vaults", "Personal", and "Shared" change the vault set.
 
 ## Next steps
 

@@ -1,12 +1,12 @@
 ---
 title: Surveillance
 sidebar_position: 9
-plans: [enterprise]
+plans: [free, enterprise]
 ---
 
 # Surveillance
 
-"Surveillance" est dans la barre latérale sur Enterprise. Free n'a pas cet élément. La page regarde les éléments auxquels vous avez accès dans l'espace de travail actuel et montre les mots de passe faibles, réutilisés et autres risques. Le calcul s'exécute sur votre appareil. Le badge de la carte est "Bêta".
+"Surveillance" est dans la barre latérale sur Free et Enterprise. La page regarde les éléments auxquels vous avez accès dans l'espace de travail actuel et montre les mots de passe faibles, réutilisés et autres risques. Le calcul s'exécute sur votre appareil. Le badge de la carte est "Bêta".
 
 Le texte de la page indique que le score est calculé à partir des enregistrements auxquels vous avez accès, que l'analyse s'exécute localement et qu'elle ne collecte pas de statistiques sur vos données.
 
@@ -33,9 +33,8 @@ La liste de domaines pour 2FA et passkeys est libellée comme le "catalogue de c
 
 ## Comment vérifier
 
-1. Sur Free la barre latérale n'a pas "Surveillance".
-2. Sur Enterprise ouvrez "Surveillance". Sans mots de passe vous voyez "Rien à analyser pour le moment" et "Aller aux éléments".
-3. Avec des mots de passe les cartes du tableau sont visibles, avec le badge "Bêta". "Afficher" ouvre la liste avec le filtre de cette carte. "Tous les coffres", "Personnel" et "Partagé" changent l'ensemble des coffres.
+1. Ouvrez "Surveillance" dans la barre latérale. Sans mots de passe vous voyez "Rien à analyser pour le moment" et "Aller aux éléments".
+2. Avec des mots de passe les cartes du tableau sont visibles, avec le badge "Bêta". "Afficher" ouvre la liste avec le filtre de cette carte. "Tous les coffres", "Personnel" et "Partagé" changent l'ensemble des coffres.
 
 ## Étapes suivantes
 

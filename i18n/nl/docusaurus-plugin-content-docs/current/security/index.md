@@ -14,7 +14,7 @@ De eigenschappen hieronder leggen uit waarom de server uw items niet kan lezen.
 - [Lek van de serverdatabase](./server-db-leak.md) - sinds 1.0.0-beta.3 staat een lek van de serverdatabase of een back-up niemand toe om het hoofdwachtwoord offline te brute-forcen.
 - [Open source, inclusief versleuteling](./open-source.md) - de versleuteling is samen met Okkey gepubliceerd.
 
-Menu-items: "Alle items", "Capsules", "Hulpmiddelen", "Instellingen". "Monitoring" is op Enterprise.
+Menu-items: "Alle items", "Capsules", "Monitoring", "Hulpmiddelen", "Instellingen".
 
 ## Volgende stappen
 

@@ -19,7 +19,7 @@ Nur Docker Compose wird unterstützt. Kubernetes und Helm sind geplant und gehö
 | Option | Wann sie passt |
 | --- | --- |
 | Free | Sie installieren Okkey selbst. Kapseln, Dateien in Einträgen, ein geteilter Tresor und 10 zusätzliche Mitglieder sind enthalten. |
-| Enterprise | Sie brauchen Monitoring, benutzerdefinierte Rollen und Profile, geteilte Tresore und Mitglieder ohne Limit, erweiterte Kapseln und erweiterte Wiederherstellung. Kontaktieren Sie das Okkey-Team. Siehe [Enterprise](./enterprise.md). |
+| Enterprise | Sie brauchen benutzerdefinierte Rollen und Profile, geteilte Tresore und Mitglieder ohne Limit, erweiterte Kapseln und erweiterte Wiederherstellung. Kontaktieren Sie das Okkey-Team. Siehe [Enterprise](./enterprise.md). |
 
 Beide Optionen laufen auf Ihrer Maschine. Der Vergleich steht unter [Tarife](../plans.md).
 

@@ -27,20 +27,20 @@ De cijfers hieronder komen uit de self-hosted-abonnementsmatrix. De persoonlijke
 | Gedeelde kluizen | 1 | geen limiet |
 | Extra leden | 10 | geen limiet |
 | Generator, importeren en exporteren | ja | ja |
-| Monitoring | nee | ja |
+| Monitoring | ja | ja |
 | Opslagplafond | nee | nee |
 
 De Enterprise-kaart in Boeking wijzigen vermeldt ook "Onbeperkte opslagruimte". Self-hosted heeft op Free al geen opslagplafond. Gebruik de tabel hierboven voor wat elk abonnement bevat.
 
 ## Wanneer de Enterprise-licentie eindigt {#when-the-enterprise-license-ends}
 
-De werkruimte gaat naar het Free-abonnement. Uw gegevens blijven beschikbaar. Gedeelde kluizen en leden werken binnen de Free-limieten: één gedeelde kluis en tot 10 extra leden. Enterprise-functies (geavanceerde capsule-instellingen, aangepaste rollen en profielen, vertrouwde apparaten en contacten, monitoring) ontvangen geen updates meer. U kunt Enterprise-functies niet maken of wijzigen; u kunt nog wel bekijken en verwijderen wat er al is.
+De werkruimte gaat naar het Free-abonnement. Uw gegevens blijven beschikbaar. Gedeelde kluizen en leden werken binnen de Free-limieten: één gedeelde kluis en tot 10 extra leden. Enterprise-functies (geavanceerde capsule-instellingen, aangepaste rollen en profielen, vertrouwde apparaten en contacten) ontvangen geen updates meer. U kunt Enterprise-functies niet maken of wijzigen; u kunt nog wel bekijken en verwijderen wat er al is.
 
 Gedurende de laatste 30 dagen voor afloop verschijnt een herinnering in Boeking wijzigen. De herinneringsmails na 30, 7 en 1 dag gaan naar de eigenaar via dezelfde geverifieerde mail die is geconfigureerd in de installatiewizard en in Instellingen, E-mail - hetzelfde pad als eenmalige codes en uitnodigingen. De eigenaar vernieuwt met een nieuw licentiebestand - zie [Boeking wijzigen](./workspace/plan.md) en [Enterprise](./install/enterprise.md).
 
 ## Hoe te controleren
 
-1. Op Free heeft de zijbalk geen "Monitoring". In Instellingen, Kluizen kunt u één gedeelde kluis aanmaken. Een tweede wordt niet opgeslagen.
+1. In Instellingen, Kluizen kunt u één gedeelde kluis aanmaken. Een tweede wordt niet opgeslagen.
 2. In Leden gaat een uitnodiging door zolang extra leden en openstaande uitnodigingen binnen 10 blijven.
 3. Rollen en Profielen tonen de ingebouwde rijen. Het blok voor aangepaste rollen en profielen zegt dat de functie niet beschikbaar is op het huidige abonnement.
 4. In Mijn instellingen, Herstel staat "Herstelsleutel". "Vertrouwde apparaten" en "Vertrouwde contacten" kunnen op Free niet worden ingeschakeld.

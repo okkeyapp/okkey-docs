@@ -38,7 +38,7 @@ Panel status texts: no license - "No signed license yet. Enterprise modules stay
 
 The license is checked on your server; day-to-day work does not need internet access to the license portal. Success: "License accepted." Failure: "License rejected ({'{reason}'})."
 
-Renewal is a new license, installed again by the owner. 30, 7, and 1 day before the subscription ends, the owner sees a "License renewal" banner in the web app. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail. How to get the license and which public address you need are on [Enterprise](../install/enterprise.md).
+Renewal is a new license, installed again by the owner. 30, 7, and 1 day before the subscription ends, the owner sees an "Enterprise updates" banner with the updates end date in the web app. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail. How to get the license and which public address you need are on [Enterprise](../install/enterprise.md).
 
 ## How to check
 

@@ -42,7 +42,7 @@ Only the workspace owner installs the file or token, in the same "Change plan" s
 
 "Public app URL" (set on the "Server" step of the first-run wizard or in "Settings", "Mail", the same value as `PUBLIC_APP_URL`) must match the address the license was issued for. A license is not issued or accepted for `localhost`.
 
-Renewal is a new license, installed again by the owner. 30, 7, and 1 day before the subscription ends, the workspace owner sees a "License renewal" banner in the web app. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail - the same path as one-time codes and invitations. While mail is inactive, only the banner remains.
+Renewal is a new license, installed again by the owner. 30, 7, and 1 day before the subscription ends, the workspace owner sees an "Enterprise updates" banner with the updates end date in the web app. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail - the same path as one-time codes and invitations. While mail is inactive, only the banner remains.
 
 Enterprise features turn on only after the owner installs a valid license. Without a license, or if it is not accepted, Free plan limits apply and those features stay off. After an Okkey employee has already connected the plan, the owner sees the "Enterprise license" title in Change plan, the instance fingerprint, and can install a license even when there is none yet; "Monitoring" is already in the sidebar. What happens after the subscription ends is under [When the license ends](#when-the-license-ends).
 

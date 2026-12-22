@@ -40,7 +40,7 @@ While the subscription is active, you receive updates of the Enterprise features
 
 Okkey core updates (the free part) always keep working.
 
-30, 7, and 1 day before the subscription ends, the workspace owner sees a "License renewal" banner in the web app. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail - the same path as one-time codes and invitations. The owner renews with a new license - see [Change plan](./workspace/plan.md) and [Enterprise](./install/enterprise.md).
+30, 7, and 1 day before the subscription ends, the workspace owner sees an "Enterprise updates" banner with the updates end date in the web app. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail - the same path as one-time codes and invitations. The owner renews with a new license - see [Change plan](./workspace/plan.md) and [Enterprise](./install/enterprise.md).
 
 ## How to check
 

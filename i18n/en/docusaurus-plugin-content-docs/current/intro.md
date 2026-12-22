@@ -17,6 +17,10 @@ This is the v1.0 docs line. It currently covers release [1.0.0-beta.4](https://g
 
 Clients: web, mobile app, desktop, and a browser extension. The open source is in [okkeyapp/okkey](https://github.com/okkeyapp/okkey).
 
+## Public demo
+
+Try Okkey in the web app without registering or installing anything: [https://demo.okkey.io/](https://demo.okkey.io/). On the sign-in page, the email and master password are already filled in - click Sign in. Do not store real passwords or sensitive data in the public demo.
+
 ## How the product is put together
 
 - **User** - an account.
@@ -46,6 +50,7 @@ Every page shows which plans include what that page describes. The comparison is
 
 ## Next steps
 
+- [Public demo](https://demo.okkey.io/)
 - [Plans](./plans.md)
 - [Self-hosted install](./install/index.md)
 - [Administration](./admin/index.md)

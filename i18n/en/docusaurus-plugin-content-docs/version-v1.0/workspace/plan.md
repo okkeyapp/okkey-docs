@@ -12,7 +12,7 @@ On an install that is Free only, the block title is "Current plan: Free". Under 
 
 After an Okkey employee has connected Enterprise, but before a valid license (or if the license is not accepted), the owner sees a single "Enterprise license" title and the status "No signed license yet. Enterprise modules stay off until a verified license token is installed." or "Signed license is invalid - Enterprise modules stay off until a valid token is installed." Then the instance fingerprint, the hint "Copy the fingerprint and paste it on the license portal to issue a token. Then upload the license file below.", the "Copy fingerprint" button, the "File" and "JSON" tabs, and "Install license". Enterprise features stay off, and Free plan limits apply. There is no "Send a request" card on this screen.
 
-If the subscription has ended, Enterprise features keep working on the version already installed. Nothing becomes read-only; data and members stay as they are. "Monitoring" stays in the sidebar. More detail is on [Plans](../plans.md#when-the-enterprise-license-ends) and [Enterprise](../install/enterprise.md#when-the-license-ends).
+If the subscription has ended, Enterprise features keep working on the version already installed. Nothing becomes read-only; data and members stay as they are. More detail is on [Plans](../plans.md#when-the-enterprise-license-ends) and [Enterprise](../install/enterprise.md#when-the-license-ends).
 
 After a valid license is installed, the title is "Current plan: Enterprise". Under it: "You have access to all Okkey features for teams and enterprises". The status is "Signed license is active." Enterprise features are on. The plan in the sidebar updates without reloading the page.
 

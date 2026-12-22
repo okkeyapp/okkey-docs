@@ -1,12 +1,12 @@
 ---
 title: Monitoring
 sidebar_position: 9
-plans: [enterprise]
+plans: [free, enterprise]
 ---
 
 # Monitoring
 
-"Monitoring" steht in der Seitenleiste auf Enterprise. Free hat keinen solchen Eintrag. Die Seite betrachtet Einträge, auf die Sie im aktuellen Arbeitsbereich zugreifen können, und zeigt schwache, wiederverwendete und andere riskante Passwörter. Die Berechnung läuft auf Ihrem Gerät. Das Kartenabzeichen ist "Beta".
+"Monitoring" steht in der Seitenleiste auf Free und Enterprise. Die Seite betrachtet Einträge, auf die Sie im aktuellen Arbeitsbereich zugreifen können, und zeigt schwache, wiederverwendete und andere riskante Passwörter. Die Berechnung läuft auf Ihrem Gerät. Das Kartenabzeichen ist "Beta".
 
 Der Seitentext sagt, dass der Score aus Einträgen berechnet wird, auf die Sie zugreifen können, dass die Analyse lokal läuft und keine Statistiken über Ihre Daten erfasst.
 
@@ -33,9 +33,8 @@ Die Domainliste für 2FA und Passkeys ist als offener "Okkey domain-capabilities
 
 ## So prüfen Sie
 
-1. Auf Free hat die Seitenleiste kein "Monitoring".
-2. Auf Enterprise öffnen Sie "Monitoring". Ohne Passwörter sehen Sie "Noch nichts zu analysieren" und "Zu den Einträgen".
-3. Mit Passwörtern sind die Karten aus der Tabelle sichtbar, mit dem Abzeichen "Beta". "Anzeigen" öffnet die Liste mit dem Filter dieser Karte. "Alle Tresore", "Persönlich" und "Geteilt" ändern den Tresorsatz.
+1. Öffnen Sie "Monitoring" in der Seitenleiste. Ohne Passwörter sehen Sie "Noch nichts zu analysieren" und "Zu den Einträgen".
+2. Mit Passwörtern sind die Karten aus der Tabelle sichtbar, mit dem Abzeichen "Beta". "Anzeigen" öffnet die Liste mit dem Filter dieser Karte. "Alle Tresore", "Persönlich" und "Geteilt" ändern den Tresorsatz.
 
 ## Nächste Schritte
 

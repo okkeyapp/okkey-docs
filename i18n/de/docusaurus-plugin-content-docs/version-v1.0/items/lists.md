@@ -52,7 +52,7 @@ Bereiche im selben Menü:
 
 "Persönlich" und "Geteilt" auf der Monitoring-Seite wählen eine Menge von Tresoren. In der Liste erscheinen sie als Chip.
 
-Monitoring-Filter stehen nicht im Filtermenü. "Anzeigen" unter [Monitoring](../monitoring.md) setzt sie. "Monitoring" ist auf Enterprise. Wenn der Parameter noch in der Adresse steht, behält die Liste nicht archivierte, nicht gelöschte Einträge aus dem Bericht:
+Monitoring-Filter stehen nicht im Filtermenü. "Anzeigen" unter [Monitoring](../monitoring.md) setzt sie. Wenn der Parameter noch in der Adresse steht, behält die Liste nicht archivierte, nicht gelöschte Einträge aus dem Bericht:
 
 | Adressfilter | Bezeichnung, die der Auslöser zeigt |
 | --- | --- |

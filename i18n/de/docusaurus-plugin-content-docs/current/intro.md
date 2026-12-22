@@ -27,9 +27,9 @@ Clients: Web, mobile App, Desktop und eine Browsererweiterung. Der Open-Source-C
 - **Ordner** - Ihre eigene Gruppierung von Einträgen. Nur der Ordnerbesitzer sieht ihn.
 - **Kapsel** - eine verschlüsselte Freigabe von Text, einer Datei oder einem Eintrag per Link.
 
-Die Seitenleiste hat "Alle Einträge", "Kapseln", "Werkzeuge", "Einstellungen" sowie die Abschnitte "Tresore" und "Ordner". "Monitoring" erscheint auf Enterprise.
+Die Seitenleiste hat "Alle Einträge", "Kapseln", "Monitoring", "Werkzeuge", "Einstellungen" sowie die Abschnitte "Tresore" und "Ordner".
 
-Free umfasst Kapseln inklusive einer Datei, Dateien in Einträgen, eingebaute Rollen und Profile, den Wiederherstellungsschlüssel, einen geteilten Tresor, 10 zusätzliche Mitglieder sowie Generator, Import und Export. Auf Enterprise haben geteilte Tresore und zusätzliche Mitglieder kein Limit. Monitoring, vertrauenswürdige Geräte und Kontakte, benutzerdefinierte Rollen und Profile sowie erweiterte Kapseleinstellungen kommen hinzu. Der Vergleich steht unter [Tarife](./plans.md).
+Free umfasst Kapseln inklusive einer Datei, Dateien in Einträgen, eingebaute Rollen und Profile, den Wiederherstellungsschlüssel, einen geteilten Tresor, 10 zusätzliche Mitglieder sowie Generator, Import und Export und Monitoring. Auf Enterprise haben geteilte Tresore und zusätzliche Mitglieder kein Limit. Vertrauenswürdige Geräte und Kontakte, benutzerdefinierte Rollen und Profile sowie erweiterte Kapseleinstellungen kommen hinzu. Der Vergleich steht unter [Tarife](./plans.md).
 
 ## Wichtige Eigenschaften
 

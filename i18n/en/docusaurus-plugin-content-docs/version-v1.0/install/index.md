@@ -19,7 +19,7 @@ Only Docker Compose is supported. Kubernetes and Helm are planned and are not pa
 | Option | When it fits |
 | --- | --- |
 | Free | You install Okkey yourself. Capsules, files in items, one shared vault, and 10 additional members are included. |
-| Enterprise | You need Monitoring, custom roles and profiles, shared vaults and members with no limit, advanced capsules, and advanced recovery. Contact the Okkey team. See [Enterprise](./enterprise.md). |
+| Enterprise | You need custom roles and profiles, shared vaults and members with no limit, advanced capsules, and advanced recovery. Contact the Okkey team. See [Enterprise](./enterprise.md). |
 
 Both options run on your machine. The comparison is on [Plans](../plans.md).
 

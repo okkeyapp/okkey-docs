@@ -27,9 +27,9 @@ Clients: web, mobiele app, desktop en een browserextensie. De broncode staat in 
 - **Map** - uw eigen groepering van items. Alleen de map-eigenaar ziet die.
 - **Capsule** - een versleutelde deelactie van tekst, een bestand of een item via een link.
 
-De zijbalk heeft "Alle items", "Capsules", "Hulpmiddelen", "Instellingen" en de secties "Kluizen" en "Mappen". "Monitoring" verschijnt op Enterprise.
+De zijbalk heeft "Alle items", "Capsules", "Monitoring", "Hulpmiddelen", "Instellingen" en de secties "Kluizen" en "Mappen".
 
-Free omvat capsules, inclusief een bestand, bestanden in items, ingebouwde rollen en profielen, de herstelsleutel, één gedeelde kluis, 10 extra leden, en de generator, importeren en exporteren. Op Enterprise hebben gedeelde kluizen en extra leden geen limiet. Monitoring, vertrouwde apparaten en contacten, aangepaste rollen en profielen, en geavanceerde capsule-instellingen komen erbij. De vergelijking staat op [Abonnementen](./plans.md).
+Free omvat capsules, inclusief een bestand, bestanden in items, ingebouwde rollen en profielen, de herstelsleutel, één gedeelde kluis, 10 extra leden, de generator, importeren en exporteren, en Monitoring. Op Enterprise hebben gedeelde kluizen en extra leden geen limiet. Vertrouwde apparaten en contacten, aangepaste rollen en profielen, en geavanceerde capsule-instellingen komen erbij. De vergelijking staat op [Abonnementen](./plans.md).
 
 ## Belangrijkste eigenschappen
 

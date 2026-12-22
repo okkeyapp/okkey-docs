@@ -35,9 +35,9 @@ In the demo, changing email or master password, enabling 2FA, revoking devices, 
 - **Folder** - your own grouping of items. Only the folder owner sees it.
 - **Capsule** - an encrypted share of text, a file, or an item by link.
 
-The sidebar has "All items", "Capsules", "Tools", "Settings", and the "Vaults" and "Folders" sections. "Monitoring" appears on Enterprise.
+The sidebar has "All items", "Capsules", "Monitoring", "Tools", "Settings", and the "Vaults" and "Folders" sections.
 
-Free includes capsules, including a file, files in items, built-in roles and profiles, the recovery key, one shared vault, 10 additional members, and the generator, import, and export. On Enterprise, shared vaults and additional members have no limit. Monitoring, trusted devices and contacts, custom roles and profiles, and advanced capsule settings are added. The comparison is on [Plans](./plans.md).
+Free includes capsules, including a file, files in items, built-in roles and profiles, the recovery key, one shared vault, 10 additional members, the generator, import, and export, and Monitoring. On Enterprise, shared vaults and additional members have no limit. Trusted devices and contacts, custom roles and profiles, and advanced capsule settings are added. The comparison is on [Plans](./plans.md).
 
 ## Main properties
 

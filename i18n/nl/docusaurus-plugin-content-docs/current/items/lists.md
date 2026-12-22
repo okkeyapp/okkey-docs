@@ -52,7 +52,7 @@ Bereiken in hetzelfde menu:
 
 "Persoonlijk" en "Gedeeld" op de monitoringpagina kiezen een set kluizen. In de lijst verschijnen ze als chip.
 
-Monitoringfilters staan niet in het filtermenu. "Tonen" op [Monitoring](../monitoring.md) zet ze. "Monitoring" is op Enterprise. Als de parameter nog in het adres staat, houdt de lijst niet-gearchiveerde, niet-verwijderde items uit het rapport:
+Monitoringfilters staan niet in het filtermenu. "Tonen" op [Monitoring](../monitoring.md) zet ze. Als de parameter nog in het adres staat, houdt de lijst niet-gearchiveerde, niet-verwijderde items uit het rapport:
 
 | Adresfilter | Label dat de trigger toont |
 | --- | --- |

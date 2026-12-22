@@ -38,13 +38,13 @@ The message goes to `OKKEY_SALES_EMAIL` from `.env`. You set that address during
 
 An Okkey employee turns on Enterprise. They issue a license file for your server: the workspace owner copies the instance fingerprint in "Settings", "Change plan" and sends it to the Okkey team.
 
-Only the workspace owner uploads the file, in the same "Change plan" section. The check runs on your server; day-to-day work does not need a constant connection to the license portal.
+Only the workspace owner installs the file or token, in the same "Change plan" section. The plan page has two tabs: "File" (drop a license file or browse; accepted .lic, .jwt, .txt, .json) and "JSON" (paste the license token or JSON with a `token` field), then click "Install license". After install, the plan in the sidebar updates without reloading the page. The check runs on your server; day-to-day work does not need a constant connection to the license portal.
 
 "Public app URL" (set on the "Server" step of the first-run wizard or in "Settings", "Mail", the same value as `PUBLIC_APP_URL`) must match the address the license was issued for. A license is not issued or accepted for `localhost`.
 
-Renewal is a new file, uploaded again by the owner. For the last 30 days before expiry, a reminder appears in the plan section. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail - the same path as one-time codes and invitations. While mail is inactive, only the in-app reminder remains.
+Renewal is a new license, installed again by the owner. 30, 7, and 1 day before the subscription ends, the workspace owner sees an "Enterprise updates" banner with the updates end date in the web app. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail - the same path as one-time codes and invitations. While mail is inactive, only the banner remains.
 
-Enterprise features turn on only after the owner uploads a valid license file. Without a file, or if the file is not accepted, Free plan limits apply and those features stay off. After an Okkey employee has already connected the plan, the owner sees the "Enterprise license" title in Change plan, the instance fingerprint, and can upload a file even when there is no license yet; "Monitoring" is already in the sidebar. If the license has expired, you cannot create or change Enterprise features; you can still view and delete what is already there; "Monitoring" stays in the sidebar. More detail is under [When the license ends](#when-the-license-ends).
+Enterprise features turn on only after the owner installs a valid license. Without a license, or if it is not accepted, Free plan limits apply and those features stay off. After an Okkey employee has already connected the plan, the owner sees the "Enterprise license" title in Change plan, the instance fingerprint, and can install a license even when there is none yet; "Monitoring" is already in the sidebar. What happens after the subscription ends is under [When the license ends](#when-the-license-ends).
 
 Screen details are on [Change plan](../workspace/plan.md).
 
@@ -56,16 +56,20 @@ Anyone who is signed in sees the version at the bottom of the sidebar. "System u
 
 ## When the license ends
 
-The workspace moves to the Free plan. Your data stays available. Shared vaults and members work within the Free plan limits: one shared vault and up to 10 additional members. Enterprise features (advanced capsule settings, custom roles and profiles, trusted devices and contacts, monitoring) stop receiving updates. You cannot create or change Enterprise features; you can still view and delete what is already there.
+The license is paid once: after the subscription ends, all Enterprise features keep working with no time limit. Nothing becomes read-only; data and members stay as they are.
+
+While the subscription is active, you receive updates of the Enterprise features. Enterprise versions released after the subscription ended do not turn on Enterprise features; the version you already have keeps working. To keep Enterprise features when updating, stay on the last Enterprise version released during the subscription, or renew and then update further.
+
+Okkey core updates (the free part) always keep working.
 
 The same text is on [Plans](../plans.md#when-the-enterprise-license-ends).
 
 ## How to check
 
 1. On an install that is Free only, the sidebar has no "Monitoring", and Change plan shows the "Enterprise" card and "Send a request".
-2. After an Okkey employee has connected Enterprise, but before a valid license file (or if the file is not accepted), the owner sees the "Enterprise license" title in Change plan and the status "No signed license yet. Enterprise modules stay off until a verified license token is installed." or "Signed license is invalid - Enterprise modules stay off until a valid token is installed." Then the instance fingerprint, the hint "Copy the fingerprint and paste it on the license portal to issue a token. Then upload the license file below.", and the buttons "Copy fingerprint" and "Upload license file". Enterprise features are still off, Free plan limits apply; the sidebar has "Monitoring".
-3. If the license has expired: the same block with the "Enterprise license" title and the status "Signed license has expired - Enterprise create and edit are soft-locked. Existing data stays readable and deletable." You cannot create or change Enterprise features; you can still view and delete; "Monitoring" stays in the sidebar.
-4. After a valid file is uploaded: Change plan shows "Signed license is active." and the title "Current plan: Enterprise"; the sidebar has "Monitoring".
+2. After an Okkey employee has connected Enterprise, but before a valid license (or if the license is not accepted), the owner sees the "Enterprise license" title in Change plan and the status "No signed license yet. Enterprise modules stay off until a verified license token is installed." or "Signed license is invalid - Enterprise modules stay off until a valid token is installed." Then the instance fingerprint, the hint "Copy the fingerprint and paste it on the license portal to issue a token. Then upload the license file below.", the "Copy fingerprint" button, the "File" and "JSON" tabs, and "Install license". Enterprise features are still off, Free plan limits apply; the sidebar has "Monitoring".
+3. If the subscription has ended: Enterprise features keep working on the version already installed; data and members stay unchanged; "Monitoring" stays in the sidebar.
+4. After a valid license is installed: Change plan shows "Signed license is active." and the title "Current plan: Enterprise"; the sidebar has "Monitoring", and the plan updates without reloading the page.
 
 ## Next steps
 

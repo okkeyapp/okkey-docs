@@ -19,7 +19,11 @@ Clients: web, mobile app, desktop, and a browser extension. The open source is i
 
 ## Public demo
 
-Try Okkey in the web app without registering or installing anything: [https://demo.okkey.io/](https://demo.okkey.io/). On the sign-in page, the email and master password are already filled in - click Sign in. Do not store real passwords or sensitive data in the public demo.
+Try Okkey in the web app without registering or installing anything: [https://demo.okkey.io/](https://demo.okkey.io/). On the sign-in page, the shared test account's email and master password are already filled in - click Sign in.
+
+Demo data resets to its initial state every hour, including uploaded files. Do not store real passwords or sensitive data there.
+
+In the demo, changing email or master password, enabling 2FA, revoking devices, configuring SMTP, changing the max file size, and running system updates are disabled.
 
 ## How the product is put together
 

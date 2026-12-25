@@ -1,5 +1,7 @@
 # okkey-docs
 
+> **Mirror:** the GitHub repository is a read-only mirror. Primary development happens in Forgejo.
+
 Documentation for [Okkey](https://github.com/okkeyapp/okkey), a self-hosted password manager. The site is Docusaurus 3. The default locale is Russian (`/`). Full translations: English (`/en/`), German (`/de/`), French (`/fr/`), and Dutch (`/nl/`). The published docs line is `v1.0`, which tracks the current Okkey release [1.0.0-beta.5](https://github.com/okkeyapp/okkey/releases/tag/v1.0.0-beta.5).
 
 The pages describe what a person sees when they install and use Okkey. There are two plans: Free and Enterprise. A person who installs Okkey gets Free. Enterprise is set up by an Okkey employee.
@@ -122,3 +124,4 @@ Missing frontmatter, a non-array, or a value other than `free` / `enterprise` sh
 ## Where the facts come from
 
 Feature names follow the product UI in each locale (ru, en, de, fr, nl). The site URL is `https://docs.okkey.io` (`url` in `docusaurus.config.ts`, `static/CNAME`). If the docs move to another domain, change both.
+

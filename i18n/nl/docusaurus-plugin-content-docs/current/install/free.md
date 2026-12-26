@@ -20,27 +20,25 @@ De installatie draait op Free. Een Okkey-medewerker schakelt Enterprise in. Zie 
 
 U hebt de programma's uit [Vereisten](./requirements.md) nodig: Docker Engine 28 of nieuwer, de Compose-plugin, `curl`, `bash` en cosign.
 
-`OKKEY_SALES_EMAIL` is vereist. Okkey stuurt verzoeken tot abonnementswijziging naar dat adres. Er is geen ingebouwd adres.
+`OKKEY_SALES_EMAIL` is optioneel. Dat is het adres dat verzoeken tot abonnementswijziging ontvangt. Als u het niet instelt, schrijft het script het standaardadres `hello@okkey.io`. Om uw eigen adres te gebruiken, geeft u de variabele rechts van `|` door, bijvoorbeeld:
 
-- Als het script een terminal heeft, vraagt het `OKKEY_SALES_EMAIL:` en wacht tot het adres op e-mail lijkt: één `@`, een punt in het domein, geen spaties.
-- Als u het script via een pipe start en er is geen terminal, stopt de installatie. Geef het adres rechts van `|` door.
+```bash
+curl -fsSL https://get.okkey.io/install.sh | OKKEY_SALES_EMAIL=you@example.com bash
+```
 
 Zet variabelen rechts van `|`. `OKKEY_SALES_EMAIL=… curl … | bash` geeft de variabele niet door aan het script.
 
 ## Installeren
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/install.sh \
-  | OKKEY_REF=v1.0.0-beta.5 OKKEY_IMAGE_TAG=1.0.0-beta.5 OKKEY_SALES_EMAIL=you@example.com bash
+curl -fsSL https://get.okkey.io/install.sh | bash
 ```
-
-Vervang `you@example.com` door uw adres. Als er een terminal is gekoppeld en u de variabele weglaat, vraagt het script ernaar.
 
 De installatiemap is `~/okkey`. De Compose-projectnaam is de mapnaam in kleine letters. Voor `~/okkey` is die naam `okkey`.
 
 Het script doet vier stappen:
 
-1. Controleert `OKKEY_SALES_EMAIL` voordat het bestanden herschrijft.
+1. Controleert `OKKEY_SALES_EMAIL` als die is ingesteld (een ongeldig adres stopt de installatie voordat bestanden worden geschreven).
 2. Maakt de map aan en downloadt `docker-compose.prod.yml` en `.env.example`.
 3. Bij een eerste run schrijft het geheimen en wachtwoorden naar `.env`, en slaat daarna het aanvraagadres op.
 4. Haalt de images op, controleert de handtekeningen van `api`, `web` en `worker`, en start de stack.
@@ -60,7 +58,7 @@ Bij een eerste installatie schrijft het script:
 | `JWT_SECRET` | Geaccepteerd als andere naam voor hetzelfde sessiegeheim. |
 | `EMAIL_DEAD_LETTER_SEAL_KEY` | Verzegelt mail die een code droeg en niet kon worden verzonden. Ontbreekt de sleutel, dan wordt `SESSION_SECRET` gebruikt. |
 | `MINIO_ROOT_PASSWORD` | Het wachtwoord voor bestandsopslag. |
-| `OKKEY_SALES_EMAIL` | Waarheen een abonnementsaanvraag wordt gestuurd. Zonder die start de API niet. |
+| `OKKEY_SALES_EMAIL` | Waarheen een abonnementsaanvraag wordt gestuurd. Als er geen adres was ingesteld, schrijft het script `hello@okkey.io`. |
 | `OKKEY_UPDATE_AGENT_TOKEN` | Het script maakt die aan wanneer het veld leeg is. |
 
 Het bestand bewaart ook `OKKEY_IMAGE_TAG=1.0.0-beta.5`, `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, instellingen voor aanmelden met apparaattrefels, en het versleutelingsbeleid. Laat dat beleid staan zoals geschreven. Alleen profiel 2 is toegestaan:
@@ -85,7 +83,7 @@ Nuttige installervariabelen:
 | --- | --- |
 | `OKKEY_REF` | Git-ref van de installatiebestanden. Voor deze release: `v1.0.0-beta.5`. |
 | `OKKEY_IMAGE_TAG` | Image-tag die in een verse `.env` wordt geschreven. Voor deze release: `1.0.0-beta.5`. |
-| `OKKEY_SALES_EMAIL` | Inbox voor abonnementsaanvragen. Vereist. |
+| `OKKEY_SALES_EMAIL` | Inbox voor abonnementsaanvragen. Optioneel. Standaard `hello@okkey.io`. |
 | `OKKEY_INSTALL_DIR` | Map. Standaard `~/okkey`. |
 | `WEB_PORT` / `API_PORT` | Hostpoorten. Standaard `8080` en `4000`. Als u alleen deze zet, schrijft het script dezelfde poorten naar de openbare URL's. |
 | `OKKEY_RESET_VOLUMES=1` | Verwijder database-, sessie- en bestandsgegevens vóór het starten. |
@@ -114,12 +112,12 @@ Herhaal voor `ghcr.io/okkeyapp/worker:1.0.0-beta.5` en `ghcr.io/okkeyapp/web:1.0
 
 ```bash
 mkdir -p ~/okkey && cd ~/okkey
-curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/docker-compose.prod.yml"
-curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/.env.example"
+curl -fsSL -O "https://get.okkey.io/v1.0.0-beta.5/deploy/docker/docker-compose.prod.yml"
+curl -fsSL -O "https://get.okkey.io/v1.0.0-beta.5/deploy/docker/.env.example"
 cp .env.example .env
 ```
 
-2. Vervang in `.env` de wachtwoorden en geheimen. Laat `OKKEY_IMAGE_TAG=1.0.0-beta.5`. Stel een echte `OKKEY_SALES_EMAIL` in. Voor een HTTPS-site stelt u `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, `CORS_ORIGIN`, `WEBAUTHN_ORIGINS` en `WEBAUTHN_RP_ID` in. Laat het versleutelingsprofiel zoals in het voorbeeld: alleen `2`.
+2. Vervang in `.env` de wachtwoorden en geheimen. Laat `OKKEY_IMAGE_TAG=1.0.0-beta.5`. Het voorbeeld bevat al `OKKEY_SALES_EMAIL=hello@okkey.io`; wijzig dit als abonnementsaanvragen naar een ander adres moeten gaan. Voor een HTTPS-site stelt u `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, `CORS_ORIGIN`, `WEBAUTHN_ORIGINS` en `WEBAUTHN_RP_ID` in. Laat het versleutelingsprofiel zoals in het voorbeeld: alleen `2`.
 3. Haal de images op en controleer de handtekeningen met de opdracht hierboven. Start daarna de containers.
 
 ```bash

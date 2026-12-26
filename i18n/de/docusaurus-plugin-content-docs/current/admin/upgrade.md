@@ -35,7 +35,7 @@ Im Fenster Systemupdate heißt die Zeile "Okkey". Eine Zeile "Enterprise" ersche
 ```bash
 cd ~/okkey
 curl -fsSL -o docker-compose.prod.yml \
-  "https://raw.githubusercontent.com/okkeyapp/okkey/v<tag>/deploy/docker/docker-compose.prod.yml"
+  "https://get.okkey.io/v<tag>/deploy/docker/docker-compose.prod.yml"
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env pull
 ```
 
@@ -66,7 +66,7 @@ Wenn das Modul bereits installiert ist:
 ```bash
 cd ~/okkey
 curl -fsSL -o docker-compose.prod.yml \
-  "https://raw.githubusercontent.com/okkeyapp/okkey/v<tag>/deploy/docker/docker-compose.prod.yml"
+  "https://get.okkey.io/v<tag>/deploy/docker/docker-compose.prod.yml"
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env pull
 ```
 

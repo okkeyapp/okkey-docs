@@ -20,27 +20,25 @@ plans: [free, enterprise]
 
 Нужны программы со страницы [Требования](./requirements.md): Docker Engine 28 или новее, плагин Compose, `curl`, `bash` и cosign.
 
-Обязателен адрес `OKKEY_SALES_EMAIL`. Это почта, на которую Okkey отправит заявку на смену тарифа. Запасного адреса в продукте нет.
+Адрес `OKKEY_SALES_EMAIL` необязателен. Это почта, на которую приходят заявки на смену тарифа. Если адрес не задать, скрипт запишет адрес по умолчанию `hello@okkey.io`. Чтобы использовать свой адрес, передайте переменную справа от `|`, например:
 
-- Если у скрипта есть терминал, он спросит `OKKEY_SALES_EMAIL:` и не пойдёт дальше, пока адрес не будет похож на почту: один `@`, точка в домене, без пробелов.
-- Если скрипт запущен через пайп и терминала нет, установка останавливается. Передайте адрес справа от `|`.
+```bash
+curl -fsSL https://get.okkey.io/install.sh | OKKEY_SALES_EMAIL=you@example.com bash
+```
 
 Переменные ставьте справа от `|`. Запись `OKKEY_SALES_EMAIL=… curl … | bash` в скрипт не попадает.
 
 ## Установка
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/install.sh \
-  | OKKEY_REF=v1.0.0-beta.5 OKKEY_IMAGE_TAG=1.0.0-beta.5 OKKEY_SALES_EMAIL=you@example.com bash
+curl -fsSL https://get.okkey.io/install.sh | bash
 ```
-
-Замените `you@example.com` на свой адрес. Если терминал есть и переменную не задавать, скрипт спросит её сам.
 
 Каталог установки - `~/okkey`. Имя проекта Compose - имя каталога в нижнем регистре. Для `~/okkey` это `okkey`.
 
 Скрипт делает четыре шага:
 
-1. Проверяет `OKKEY_SALES_EMAIL`, ещё не переписывая файлы.
+1. Проверяет `OKKEY_SALES_EMAIL`, если она задана (неверный адрес останавливает установку до записи файлов).
 2. Создаёт каталог и скачивает `docker-compose.prod.yml` и `.env.example`.
 3. При первом запуске записывает секреты и пароли в `.env`, затем подставляет адрес заявок.
 4. Скачивает образы, проверяет подписи `api`, `web` и `worker` и запускает стек.
@@ -60,7 +58,7 @@ curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy
 | `JWT_SECRET` | Принимается как запасное имя того же секрета сессий. |
 | `EMAIL_DEAD_LETTER_SEAL_KEY` | Запечатывает письма с кодом, которые не удалось отправить. Если ключа нет, используется `SESSION_SECRET`. |
 | `MINIO_ROOT_PASSWORD` | Пароль хранилища файлов. |
-| `OKKEY_SALES_EMAIL` | Куда уходит заявка на тариф. Без адреса API не стартует. |
+| `OKKEY_SALES_EMAIL` | Куда уходит заявка на тариф. Если адрес не задавали, скрипт записывает `hello@okkey.io`. |
 | `OKKEY_UPDATE_AGENT_TOKEN` | Скрипт создаёт его, если поля не было. |
 
 Рядом остаются `OKKEY_IMAGE_TAG=1.0.0-beta.5`, адреса `PUBLIC_APP_URL` и `OKKEY_API_PUBLIC_URL`, параметры входа по ключу устройства и политика шифрования. Её не меняйте. Допустим только профиль 2:
@@ -85,7 +83,7 @@ CRYPTO_ROLLOUT_MODE=compat
 | --- | --- |
 | `OKKEY_REF` | Git-ref файлов установки. Для этого релиза: `v1.0.0-beta.5`. |
 | `OKKEY_IMAGE_TAG` | Тег образов при первой записи `.env`. Для этого релиза: `1.0.0-beta.5`. |
-| `OKKEY_SALES_EMAIL` | Почта для заявок на тариф. Обязательна. |
+| `OKKEY_SALES_EMAIL` | Почта для заявок на тариф. Необязательна. По умолчанию `hello@okkey.io`. |
 | `OKKEY_INSTALL_DIR` | Каталог. По умолчанию `~/okkey`. |
 | `WEB_PORT` / `API_PORT` | Порты на машине. По умолчанию `8080` и `4000`. Если задать только их, скрипт подставит те же порты в публичные адреса. |
 | `OKKEY_RESET_VOLUMES=1` | Удалить данные базы, сессий и файлов перед стартом. |
@@ -114,12 +112,12 @@ cosign verify \
 
 ```bash
 mkdir -p ~/okkey && cd ~/okkey
-curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/docker-compose.prod.yml"
-curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/.env.example"
+curl -fsSL -O "https://get.okkey.io/v1.0.0-beta.5/deploy/docker/docker-compose.prod.yml"
+curl -fsSL -O "https://get.okkey.io/v1.0.0-beta.5/deploy/docker/.env.example"
 cp .env.example .env
 ```
 
-2. В `.env` замените пароли и секреты. Оставьте `OKKEY_IMAGE_TAG=1.0.0-beta.5`. Запишите реальный `OKKEY_SALES_EMAIL`. Для сайта с HTTPS задайте `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, `CORS_ORIGIN`, `WEBAUTHN_ORIGINS`, `WEBAUTHN_RP_ID`. Профиль шифрования оставьте как в примере: только `2`.
+2. В `.env` замените пароли и секреты. Оставьте `OKKEY_IMAGE_TAG=1.0.0-beta.5`. В примере уже есть `OKKEY_SALES_EMAIL=hello@okkey.io`. Смените его, если заявки на тариф должны идти на другой адрес. Для сайта с HTTPS задайте `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, `CORS_ORIGIN`, `WEBAUTHN_ORIGINS`, `WEBAUTHN_RP_ID`. Профиль шифрования оставьте как в примере: только `2`.
 3. Скачайте образы и проверьте подписи командой выше. Затем запустите контейнеры.
 
 ```bash

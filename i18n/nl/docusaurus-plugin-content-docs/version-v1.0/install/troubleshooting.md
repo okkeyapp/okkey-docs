@@ -8,15 +8,14 @@ plans: [free, enterprise]
 
 Deze pagina geldt voor Free en voor Enterprise. De opdrachten gaan uit van de map `~/okkey` en het Compose-project `okkey`. Als de map anders is, gebruikt u het pad en de naam in kleine letters.
 
-## Geen adres voor abonnementsaanvragen
+## Ongeldig adres voor abonnementsaanvragen
 
-Het script stopt en meldt dat `OKKEY_SALES_EMAIL` vereist is. Dat gebeurt wanneer u de installatie via een pipe start en er geen terminal en geen variabele rechts van `|` is.
+Het script stopt met `OKKEY_SALES_EMAIL is invalid: ...` wanneer het doorgegeven adres geen geldig e-mailadres is.
 
-Voer het opnieuw uit en geef het adres rechts door:
+Voer het opnieuw uit en geef een geldig adres rechts door:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/install.sh \
-  | OKKEY_REF=v1.0.0-beta.5 OKKEY_IMAGE_TAG=1.0.0-beta.5 OKKEY_SALES_EMAIL=you@example.com bash
+curl -fsSL https://get.okkey.io/install.sh | OKKEY_SALES_EMAIL=you@example.com bash
 ```
 
 Een adres met een spatie, zonder `@`, of zonder punt in het domein wordt geweigerd. De controle draait voordat bestanden worden geschreven: een slecht adres herschrijft een al aanwezige installatie niet.

@@ -20,27 +20,25 @@ The install runs on Free. An Okkey employee turns on Enterprise. See [Enterprise
 
 You need the programs from [Requirements](./requirements.md): Docker Engine 28 or newer, the Compose plugin, `curl`, `bash`, and cosign.
 
-`OKKEY_SALES_EMAIL` is required. Okkey sends plan-change requests to that address. There is no built-in address.
+`OKKEY_SALES_EMAIL` is optional. It is the address that receives plan-change requests. If you do not set it, the script writes the default address `hello@okkey.io`. To use your own address, pass the variable on the right of `|`, for example:
 
-- If the script has a terminal, it asks `OKKEY_SALES_EMAIL:` and waits until the address looks like mail: one `@`, a dot in the domain, no spaces.
-- If you pipe the script and there is no terminal, the install stops. Pass the address on the right of `|`.
+```bash
+curl -fsSL https://get.okkey.io/install.sh | OKKEY_SALES_EMAIL=you@example.com bash
+```
 
 Put variables on the right of `|`. `OKKEY_SALES_EMAIL=… curl … | bash` does not pass the variable into the script.
 
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/install.sh \
-  | OKKEY_REF=v1.0.0-beta.5 OKKEY_IMAGE_TAG=1.0.0-beta.5 OKKEY_SALES_EMAIL=you@example.com bash
+curl -fsSL https://get.okkey.io/install.sh | bash
 ```
-
-Replace `you@example.com` with your address. If a terminal is attached and you omit the variable, the script asks for it.
 
 The install directory is `~/okkey`. The Compose project name is the directory name in lowercase. For `~/okkey` that name is `okkey`.
 
 The script does four steps:
 
-1. Checks `OKKEY_SALES_EMAIL` before it rewrites any files.
+1. Checks `OKKEY_SALES_EMAIL` if it is set (an invalid address stops the install before files are written).
 2. Creates the directory and downloads `docker-compose.prod.yml` and `.env.example`.
 3. On a first run, writes secrets and passwords into `.env`, then stores the request address.
 4. Pulls the images, checks the signatures of `api`, `web`, and `worker`, and starts the stack.
@@ -60,7 +58,7 @@ On a first install the script writes:
 | `JWT_SECRET` | Accepted as another name for the same session secret. |
 | `EMAIL_DEAD_LETTER_SEAL_KEY` | Seals mail that carried a code and could not be sent. If the key is missing, `SESSION_SECRET` is used. |
 | `MINIO_ROOT_PASSWORD` | The file-storage password. |
-| `OKKEY_SALES_EMAIL` | Where a plan request is sent. Without it the API does not start. |
+| `OKKEY_SALES_EMAIL` | Where a plan request is sent. If no address was set, the script writes `hello@okkey.io`. |
 | `OKKEY_UPDATE_AGENT_TOKEN` | The script creates it when the field is empty. |
 
 The file also keeps `OKKEY_IMAGE_TAG=1.0.0-beta.5`, `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, device-key sign-in settings, and the encryption policy. Leave that policy as written. Only profile 2 is allowed:
@@ -85,7 +83,7 @@ Useful installer variables:
 | --- | --- |
 | `OKKEY_REF` | Git ref of the install files. For this release: `v1.0.0-beta.5`. |
 | `OKKEY_IMAGE_TAG` | Image tag written on a fresh `.env`. For this release: `1.0.0-beta.5`. |
-| `OKKEY_SALES_EMAIL` | Inbox for plan requests. Required. |
+| `OKKEY_SALES_EMAIL` | Inbox for plan requests. Optional. Default `hello@okkey.io`. |
 | `OKKEY_INSTALL_DIR` | Directory. Default `~/okkey`. |
 | `WEB_PORT` / `API_PORT` | Host ports. Defaults `8080` and `4000`. If you set only these, the script writes the same ports into the public URLs. |
 | `OKKEY_RESET_VOLUMES=1` | Delete database, session, and file data before start. |
@@ -114,12 +112,12 @@ Repeat for `ghcr.io/okkeyapp/worker:1.0.0-beta.5` and `ghcr.io/okkeyapp/web:1.0.
 
 ```bash
 mkdir -p ~/okkey && cd ~/okkey
-curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/docker-compose.prod.yml"
-curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/.env.example"
+curl -fsSL -O "https://get.okkey.io/v1.0.0-beta.5/deploy/docker/docker-compose.prod.yml"
+curl -fsSL -O "https://get.okkey.io/v1.0.0-beta.5/deploy/docker/.env.example"
 cp .env.example .env
 ```
 
-2. In `.env`, replace the passwords and secrets. Leave `OKKEY_IMAGE_TAG=1.0.0-beta.5`. Set a real `OKKEY_SALES_EMAIL`. For an HTTPS site, set `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, `CORS_ORIGIN`, `WEBAUTHN_ORIGINS`, and `WEBAUTHN_RP_ID`. Leave the encryption profile as in the example: `2` only.
+2. In `.env`, replace the passwords and secrets. Leave `OKKEY_IMAGE_TAG=1.0.0-beta.5`. The example already contains `OKKEY_SALES_EMAIL=hello@okkey.io`; change it if plan requests should go to another address. For an HTTPS site, set `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, `CORS_ORIGIN`, `WEBAUTHN_ORIGINS`, and `WEBAUTHN_RP_ID`. Leave the encryption profile as in the example: `2` only.
 3. Pull the images and check the signatures with the command above. Then start the containers.
 
 ```bash

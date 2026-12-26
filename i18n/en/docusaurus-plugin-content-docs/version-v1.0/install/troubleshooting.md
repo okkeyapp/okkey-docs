@@ -8,15 +8,14 @@ plans: [free, enterprise]
 
 This page is for Free and for Enterprise. The commands assume the directory `~/okkey` and the Compose project `okkey`. If the directory is different, use its path and its lowercase name.
 
-## No address for plan requests
+## Invalid address for plan requests
 
-The script stops and says that `OKKEY_SALES_EMAIL` is required. That happens when you pipe the install and there is no terminal and no variable on the right of `|`.
+The script stops with `OKKEY_SALES_EMAIL is invalid: ...` when the supplied address is not a valid email.
 
-Run it again and pass the address on the right:
+Run it again and pass a valid address on the right:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/install.sh \
-  | OKKEY_REF=v1.0.0-beta.5 OKKEY_IMAGE_TAG=1.0.0-beta.5 OKKEY_SALES_EMAIL=you@example.com bash
+curl -fsSL https://get.okkey.io/install.sh | OKKEY_SALES_EMAIL=you@example.com bash
 ```
 
 An address with a space, with no `@`, or with no dot in the domain is rejected. The check runs before files are written: a bad address does not rewrite an install that is already in place.

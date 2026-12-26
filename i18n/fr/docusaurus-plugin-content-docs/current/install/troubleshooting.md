@@ -8,15 +8,14 @@ plans: [free, enterprise]
 
 Cette page concerne Free et Enterprise. Les commandes supposent le répertoire `~/okkey` et le projet Compose `okkey`. Si le répertoire est différent, utilisez son chemin et son nom en minuscules.
 
-## Pas d'adresse pour les demandes de forfait
+## Adresse invalide pour les demandes de forfait
 
-Le script s'arrête et indique que `OKKEY_SALES_EMAIL` est requis. Cela arrive lorsque vous lancez l'installation par un pipe et qu'il n'y a ni terminal ni variable à droite de `|`.
+Le script s'arrête avec `OKKEY_SALES_EMAIL is invalid: ...` lorsque l'adresse fournie n'est pas un e-mail valide.
 
-Relancez-le et passez l'adresse à droite :
+Relancez-le et passez une adresse valide à droite :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/install.sh \
-  | OKKEY_REF=v1.0.0-beta.5 OKKEY_IMAGE_TAG=1.0.0-beta.5 OKKEY_SALES_EMAIL=you@example.com bash
+curl -fsSL https://get.okkey.io/install.sh | OKKEY_SALES_EMAIL=you@example.com bash
 ```
 
 Une adresse avec un espace, sans `@`, ou sans point dans le domaine est rejetée. La vérification s'exécute avant l'écriture des fichiers : une mauvaise adresse ne réécrit pas une installation déjà en place.

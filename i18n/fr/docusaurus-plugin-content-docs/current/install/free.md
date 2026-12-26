@@ -20,27 +20,25 @@ L'installation s'exécute sur Free. Un collaborateur Okkey active Enterprise. Vo
 
 Vous avez besoin des programmes de [Exigences](./requirements.md) : Docker Engine 28 ou plus récent, le plugin Compose, `curl`, `bash` et cosign.
 
-`OKKEY_SALES_EMAIL` est requis. Okkey envoie les demandes de changement de forfait à cette adresse. Il n'y a pas d'adresse intégrée.
+`OKKEY_SALES_EMAIL` est facultatif. C'est l'adresse qui reçoit les demandes de changement de forfait. Si vous ne la définissez pas, le script écrit l'adresse par défaut `hello@okkey.io`. Pour utiliser votre propre adresse, passez la variable à droite de `|`, par exemple :
 
-- Si le script a un terminal, il demande `OKKEY_SALES_EMAIL:` et attend que l'adresse ressemble à un e-mail : un `@`, un point dans le domaine, pas d'espaces.
-- Si vous lancez le script par un pipe et qu'il n'y a pas de terminal, l'installation s'arrête. Passez l'adresse à droite de `|`.
+```bash
+curl -fsSL https://get.okkey.io/install.sh | OKKEY_SALES_EMAIL=you@example.com bash
+```
 
 Placez les variables à droite de `|`. `OKKEY_SALES_EMAIL=… curl … | bash` ne passe pas la variable au script.
 
 ## Installation
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/install.sh \
-  | OKKEY_REF=v1.0.0-beta.5 OKKEY_IMAGE_TAG=1.0.0-beta.5 OKKEY_SALES_EMAIL=you@example.com bash
+curl -fsSL https://get.okkey.io/install.sh | bash
 ```
-
-Remplacez `you@example.com` par votre adresse. Si un terminal est attaché et que vous omettez la variable, le script la demande.
 
 Le répertoire d'installation est `~/okkey`. Le nom du projet Compose est le nom du répertoire en minuscules. Pour `~/okkey`, ce nom est `okkey`.
 
 Le script effectue quatre étapes :
 
-1. Vérifie `OKKEY_SALES_EMAIL` avant de réécrire des fichiers.
+1. Vérifie `OKKEY_SALES_EMAIL` si elle est définie (une adresse invalide arrête l'installation avant l'écriture des fichiers).
 2. Crée le répertoire et télécharge `docker-compose.prod.yml` et `.env.example`.
 3. Lors d'une première exécution, écrit les secrets et mots de passe dans `.env`, puis enregistre l'adresse de demande.
 4. Tire les images, vérifie les signatures de `api`, `web` et `worker`, et démarre la pile.
@@ -60,7 +58,7 @@ Lors d'une première installation, le script écrit :
 | `JWT_SECRET` | Accepté comme autre nom pour le même secret de session. |
 | `EMAIL_DEAD_LETTER_SEAL_KEY` | Scelle le courrier qui portait un code et n'a pas pu être envoyé. Si la clé manque, `SESSION_SECRET` est utilisé. |
 | `MINIO_ROOT_PASSWORD` | Le mot de passe du stockage de fichiers. |
-| `OKKEY_SALES_EMAIL` | Où une demande de forfait est envoyée. Sans elle, l'API ne démarre pas. |
+| `OKKEY_SALES_EMAIL` | Où une demande de forfait est envoyée. Si aucune adresse n'a été définie, le script écrit `hello@okkey.io`. |
 | `OKKEY_UPDATE_AGENT_TOKEN` | Le script le crée lorsque le champ est vide. |
 
 Le fichier conserve aussi `OKKEY_IMAGE_TAG=1.0.0-beta.5`, `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, les paramètres de connexion par clé d'appareil, et la politique de chiffrement. Laissez cette politique telle qu'écrite. Seul le profil 2 est autorisé :
@@ -85,7 +83,7 @@ Variables utiles de l'installateur :
 | --- | --- |
 | `OKKEY_REF` | Référence Git des fichiers d'installation. Pour cette version : `v1.0.0-beta.5`. |
 | `OKKEY_IMAGE_TAG` | Tag d'image écrit dans un `.env` neuf. Pour cette version : `1.0.0-beta.5`. |
-| `OKKEY_SALES_EMAIL` | Boîte de réception pour les demandes de forfait. Requis. |
+| `OKKEY_SALES_EMAIL` | Boîte de réception pour les demandes de forfait. Facultatif. Par défaut `hello@okkey.io`. |
 | `OKKEY_INSTALL_DIR` | Répertoire. Par défaut `~/okkey`. |
 | `WEB_PORT` / `API_PORT` | Ports hôte. Par défaut `8080` et `4000`. Si vous ne définissez que ceux-ci, le script écrit les mêmes ports dans les URL publiques. |
 | `OKKEY_RESET_VOLUMES=1` | Supprime les données de base, de session et de fichiers avant le démarrage. |
@@ -114,12 +112,12 @@ Répétez pour `ghcr.io/okkeyapp/worker:1.0.0-beta.5` et `ghcr.io/okkeyapp/web:1
 
 ```bash
 mkdir -p ~/okkey && cd ~/okkey
-curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/docker-compose.prod.yml"
-curl -fsSL -O "https://raw.githubusercontent.com/okkeyapp/okkey/v1.0.0-beta.5/deploy/docker/.env.example"
+curl -fsSL -O "https://get.okkey.io/v1.0.0-beta.5/deploy/docker/docker-compose.prod.yml"
+curl -fsSL -O "https://get.okkey.io/v1.0.0-beta.5/deploy/docker/.env.example"
 cp .env.example .env
 ```
 
-2. Dans `.env`, remplacez les mots de passe et secrets. Laissez `OKKEY_IMAGE_TAG=1.0.0-beta.5`. Définissez un vrai `OKKEY_SALES_EMAIL`. Pour un site HTTPS, définissez `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, `CORS_ORIGIN`, `WEBAUTHN_ORIGINS` et `WEBAUTHN_RP_ID`. Laissez le profil de chiffrement comme dans l'exemple : `2` uniquement.
+2. Dans `.env`, remplacez les mots de passe et secrets. Laissez `OKKEY_IMAGE_TAG=1.0.0-beta.5`. L'exemple contient déjà `OKKEY_SALES_EMAIL=hello@okkey.io` ; changez cette valeur si les demandes de forfait doivent aller à une autre adresse. Pour un site HTTPS, définissez `PUBLIC_APP_URL`, `OKKEY_API_PUBLIC_URL`, `CORS_ORIGIN`, `WEBAUTHN_ORIGINS` et `WEBAUTHN_RP_ID`. Laissez le profil de chiffrement comme dans l'exemple : `2` uniquement.
 3. Tirez les images et vérifiez les signatures avec la commande ci-dessus. Puis démarrez les conteneurs.
 
 ```bash

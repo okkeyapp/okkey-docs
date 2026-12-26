@@ -35,7 +35,7 @@ In het venster Systeemupdate heet de rij "Okkey". Een rij "Enterprise" verschijn
 ```bash
 cd ~/okkey
 curl -fsSL -o docker-compose.prod.yml \
-  "https://raw.githubusercontent.com/okkeyapp/okkey/v<tag>/deploy/docker/docker-compose.prod.yml"
+  "https://get.okkey.io/v<tag>/deploy/docker/docker-compose.prod.yml"
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env pull
 ```
 
@@ -66,7 +66,7 @@ Wanneer de module al is geïnstalleerd:
 ```bash
 cd ~/okkey
 curl -fsSL -o docker-compose.prod.yml \
-  "https://raw.githubusercontent.com/okkeyapp/okkey/v<tag>/deploy/docker/docker-compose.prod.yml"
+  "https://get.okkey.io/v<tag>/deploy/docker/docker-compose.prod.yml"
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env pull
 ```
 

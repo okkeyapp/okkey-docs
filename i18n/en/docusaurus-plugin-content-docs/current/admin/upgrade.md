@@ -39,7 +39,7 @@ In the System update window the row is named "Okkey". An "Enterprise" row appear
 ```bash
 cd ~/okkey
 curl -fsSL -o docker-compose.prod.yml \
-  "https://raw.githubusercontent.com/okkeyapp/okkey/v<tag>/deploy/docker/docker-compose.prod.yml"
+  "https://get.okkey.io/v<tag>/deploy/docker/docker-compose.prod.yml"
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env pull
 ```
 
@@ -70,7 +70,7 @@ When the module is already installed:
 ```bash
 cd ~/okkey
 curl -fsSL -o docker-compose.prod.yml \
-  "https://raw.githubusercontent.com/okkeyapp/okkey/v<tag>/deploy/docker/docker-compose.prod.yml"
+  "https://get.okkey.io/v<tag>/deploy/docker/docker-compose.prod.yml"
 docker compose -p okkey -f docker-compose.prod.yml --env-file .env pull
 ```
 

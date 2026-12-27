@@ -1,0 +1,167 @@
+name: deploy-docs
+
+# Одна сборка документации, два хостинга:
+#   RU (docs.ru.okkey.io): Yandex Object Storage, бакет docs.ru.okkey.io, язык по умолчанию ru
+#   EN (docs.okkey.io): Cloudflare Pages, проект okkey-docs, язык по умолчанию en
+# Публикация RU пропускается без ошибки, пока не заданы секреты
+# DOCS_RU_S3_ACCESS_KEY и DOCS_RU_S3_SECRET_KEY.
+# Публикация EN пропускается без ошибки, пока не заданы секреты
+# CLOUDFLARE_API_TOKEN и CLOUDFLARE_ACCOUNT_ID.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-docs
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: RU, сборка (язык по умолчанию ru)
+        env:
+          DOCUSAURUS_DEFAULT_LOCALE: ru
+          DOCUSAURUS_URL: https://docs.ru.okkey.io
+        run: |
+          set -euo pipefail
+          npm run build
+          test -f build/index.html
+          test -f build/en/index.html
+          grep -q 'lang="ru"' build/index.html
+          grep -q 'lang="en"' build/en/index.html
+          # CNAME нужен только GitHub Pages.
+          find build -name CNAME -type f -delete
+          cat <<'EOF' > build/robots.txt
+          User-agent: *
+          Allow: /
+
+          Sitemap: https://docs.ru.okkey.io/sitemap.xml
+          Sitemap: https://docs.ru.okkey.io/en/sitemap.xml
+          Sitemap: https://docs.ru.okkey.io/de/sitemap.xml
+          Sitemap: https://docs.ru.okkey.io/fr/sitemap.xml
+          Sitemap: https://docs.ru.okkey.io/nl/sitemap.xml
+          EOF
+          rm -rf build-ru
+          mv build build-ru
+
+      - name: RU, публикация в Yandex Object Storage
+        env:
+          DOCS_RU_S3_ACCESS_KEY: ${{ secrets.DOCS_RU_S3_ACCESS_KEY }}
+          DOCS_RU_S3_SECRET_KEY: ${{ secrets.DOCS_RU_S3_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then
+            echo "Ветка ${GITHUB_REF_NAME} не main: публикация RU в Yandex Object Storage пропущена."
+            exit 0
+          fi
+          if [ -z "${DOCS_RU_S3_ACCESS_KEY}" ] || [ -z "${DOCS_RU_S3_SECRET_KEY}" ]; then
+            echo "::warning::Секреты DOCS_RU_S3_ACCESS_KEY и DOCS_RU_S3_SECRET_KEY не заданы: публикация RU в Yandex Object Storage пропущена."
+            exit 0
+          fi
+
+          if ! command -v aws >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq awscli >/dev/null
+          fi
+          aws --version
+
+          export AWS_ACCESS_KEY_ID="${DOCS_RU_S3_ACCESS_KEY}"
+          export AWS_SECRET_ACCESS_KEY="${DOCS_RU_S3_SECRET_KEY}"
+          export AWS_DEFAULT_REGION=ru-central1
+          export AWS_EC2_METADATA_DISABLED=true
+          # AWS CLI >= 2.23 по умолчанию шлёт CRC32 в трейлере; часть S3-совместимых хранилищ это не принимает.
+          export AWS_REQUEST_CHECKSUM_CALCULATION=when_required
+          export AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
+          EP=https://storage.yandexcloud.net
+          BUCKET=docs.ru.okkey.io
+          SRC=build-ru
+
+          # Сначала всё дерево с удалением устаревших файлов.
+          # Фильтры вместе с --delete не используем: aws s3 sync может удалить
+          # в бакете файлы, исключённые фильтром.
+          aws --endpoint-url "${EP}" s3 sync "${SRC}/" "s3://${BUCKET}/" --delete --no-progress
+
+          # Затем Cache-Control повторной заливкой с локального диска,
+          # чтобы aws сам выставил Content-Type по расширению.
+          aws --endpoint-url "${EP}" s3 cp "${SRC}/assets/" "s3://${BUCKET}/assets/" \
+            --recursive --no-progress \
+            --cache-control "public, max-age=31536000, immutable" >/dev/null
+
+          if [ -d "${SRC}/img" ]; then
+            aws --endpoint-url "${EP}" s3 cp "${SRC}/img/" "s3://${BUCKET}/img/" \
+              --recursive --no-progress \
+              --cache-control "public, max-age=86400" >/dev/null
+          fi
+
+          aws --endpoint-url "${EP}" s3 cp "${SRC}/" "s3://${BUCKET}/" \
+            --recursive --no-progress \
+            --exclude "*" \
+            --include "*.html" --include "*.json" --include "*.xml" --include "*.txt" \
+            --cache-control "no-cache, must-revalidate" >/dev/null
+
+          echo "Публикация RU в Yandex Object Storage завершена."
+
+      - name: EN, сборка (язык по умолчанию en)
+        env:
+          DOCUSAURUS_DEFAULT_LOCALE: en
+          DOCUSAURUS_URL: https://docs.okkey.io
+        run: |
+          set -euo pipefail
+          npm run build
+          test -f build/index.html
+          test -f build/ru/index.html
+          grep -q 'lang="en"' build/index.html
+          grep -q 'lang="ru"' build/ru/index.html
+          # Старые английские адреса GitHub Pages были с префиксом /en/.
+          printf '%s\n' '/en/* /:splat 301' '/en / 301' '/en/ / 301' > build/_redirects
+          # CNAME нужен только GitHub Pages.
+          find build -name CNAME -type f -delete
+          cat <<'EOF' > build/robots.txt
+          User-agent: *
+          Allow: /
+
+          Sitemap: https://docs.okkey.io/sitemap.xml
+          Sitemap: https://docs.okkey.io/ru/sitemap.xml
+          Sitemap: https://docs.okkey.io/de/sitemap.xml
+          Sitemap: https://docs.okkey.io/fr/sitemap.xml
+          Sitemap: https://docs.okkey.io/nl/sitemap.xml
+          EOF
+          test -f build/_redirects
+          cat build/_redirects
+
+      - name: EN, публикация в Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then
+            echo "Ветка ${GITHUB_REF_NAME} не main: публикация EN в Cloudflare Pages пропущена."
+            exit 0
+          fi
+          if [ -z "${CLOUDFLARE_API_TOKEN}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID}" ]; then
+            echo "::warning::Секреты CLOUDFLARE_API_TOKEN и CLOUDFLARE_ACCOUNT_ID не заданы: публикация EN в Cloudflare Pages пропущена."
+            exit 0
+          fi
+          npx --yes wrangler pages deploy build --project-name=okkey-docs --branch=main
+          echo "Публикация EN в Cloudflare Pages завершена."

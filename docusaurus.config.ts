@@ -1,10 +1,26 @@
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
+// One build, two hostings:
+//   DOCUSAURUS_DEFAULT_LOCALE=ru (default) -> Russian at /, for docs.ru.okkey.io
+//   DOCUSAURUS_DEFAULT_LOCALE=en           -> English at /, for docs.okkey.io
+//   DOCUSAURUS_URL                         -> canonical site URL
+const supportedLocales = ['ru', 'en', 'de', 'fr', 'nl'] as const;
+type SupportedLocale = (typeof supportedLocales)[number];
+
+const defaultLocaleEnv = process.env.DOCUSAURUS_DEFAULT_LOCALE ?? 'ru';
+if (!supportedLocales.includes(defaultLocaleEnv as SupportedLocale)) {
+  throw new Error(
+    'DOCUSAURUS_DEFAULT_LOCALE=' + defaultLocaleEnv + ' is not one of ' + supportedLocales.join(', '),
+  );
+}
+const defaultLocale = defaultLocaleEnv as SupportedLocale;
+const siteUrl = process.env.DOCUSAURUS_URL ?? 'https://docs.okkey.io';
+
 const config: Config = {
   title: 'Okkey',
   tagline: 'Документация self-hosted менеджера паролей Okkey',
-  url: 'https://docs.okkey.io',
+  url: siteUrl,
   baseUrl: '/',
   organizationName: 'okkeyapp',
   projectName: 'okkey-docs',
@@ -62,7 +78,7 @@ const config: Config = {
     },
   },
   i18n: {
-    defaultLocale: 'ru',
+    defaultLocale,
     locales: ['ru', 'en', 'de', 'fr', 'nl'],
     localeConfigs: {
       ru: {

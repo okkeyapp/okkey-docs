@@ -8,7 +8,7 @@ plans: [free, enterprise]
 
 Einladungen und Mitgliedszugriff auf Tresore. Der Einstellungsabschnitt heißt "Arbeitsbereichsmitglieder".
 
-Auf self-hosted Free können Sie 10 zusätzliche Mitglieder einladen, ohne den Eigentümer. Diese 10 umfassen auch offene Einladungen: Status "Unbestätigt", und der Link ist nicht abgelaufen. Eine widerrufene oder abgelaufene Einladung belegt keinen Platz. Auf Enterprise gibt es keine Obergrenze.
+Auf self-hosted Free können Sie 10 zusätzliche Mitglieder einladen, ohne den Eigentümer. Diese 10 umfassen auch offene Einladungen: Status "Unbestätigt", und der Link ist nicht abgelaufen. Eine widerrufene oder abgelaufene Einladung belegt keinen Platz. Auf Enterprise können Sie zusätzliche Mitglieder laut Lizenz einladen.
 
 Auf self-hosted hat ein Eigentümer auch auf Enterprise einen Arbeitsbereich. Der Eigentümer erstellt diesen Arbeitsbereich bei der ersten Servereinrichtung. Eine eingeladene Person tritt sofort dem Arbeitsbereich des Eigentümers bei; sie erhält keinen eigenen persönlichen Arbeitsbereich. Ein zweiter Arbeitsbereich kann nicht erstellt werden. Jemand aus dem Arbeitsbereich zu entfernen bedeutet, dass er den Zugriff auf den Server verliert. Registrierung ohne Einladung ist auf self-hosted nicht verfügbar.
 

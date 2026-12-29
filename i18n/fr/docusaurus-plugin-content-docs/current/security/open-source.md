@@ -14,7 +14,7 @@ Aperçus : [Prêt pour le Q-Day](./qday.md), [Protection](./keys.md).
 
 Un collaborateur Okkey active Enterprise. Le forfait change quelles fonctions de l'espace de travail sont disponibles. Il ne remplace pas le chiffrement.
 
-Free inclut les rôles intégrés et les profils intégrés. Les rôles personnalisés et les profils personnalisés apparaissent sur Enterprise. Les membres supplémentaires et les coffres partagés sont aussi sur Free : 10 membres supplémentaires et 1 coffre partagé. Sur Enterprise ils n'ont pas de limite. En self-hosted, un propriétaire a un espace de travail.
+Free inclut les rôles intégrés et les profils intégrés. Les rôles personnalisés et les profils personnalisés apparaissent sur Enterprise. Les membres supplémentaires et les coffres partagés sont aussi sur Free : 10 membres supplémentaires et 1 coffre partagé. Sur Enterprise, les coffres partagés n'ont pas de limite et le nombre de membres supplémentaires est défini selon la licence. En self-hosted, un propriétaire a un espace de travail.
 
 ## Étapes suivantes
 

@@ -25,7 +25,7 @@ De cijfers hieronder komen uit de self-hosted-abonnementsmatrix. De persoonlijke
 | Herstelsleutel | ja | ja |
 | Vertrouwde apparaten en vertrouwde contacten | nee | ja |
 | Gedeelde kluizen | 1 | geen limiet |
-| Extra leden | 10 | geen limiet |
+| Extra leden | 10 | volgens de licentie |
 | Generator, importeren en exporteren | ja | ja |
 | Monitoring | ja | ja |
 | Opslagplafond | nee | nee |
@@ -34,9 +34,15 @@ De Enterprise-kaart in Boeking wijzigen vermeldt ook "Onbeperkte opslagruimte". 
 
 ## Wanneer de Enterprise-licentie eindigt {#when-the-enterprise-license-ends}
 
-De werkruimte gaat naar het Free-abonnement. Uw gegevens blijven beschikbaar. Gedeelde kluizen en leden werken binnen de Free-limieten: één gedeelde kluis en tot 10 extra leden. Enterprise-functies (geavanceerde capsule-instellingen, aangepaste rollen en profielen, vertrouwde apparaten en contacten) ontvangen geen updates meer. U kunt Enterprise-functies niet maken of wijzigen; u kunt nog wel bekijken en verwijderen wat er al is.
+Om Enterprise in te schakelen hebt u een geldige licentie nodig die niet is verlopen. De licentie voor uw eigen server betaalt u één keer. De datum waarop Enterprise-updates eindigen, staat in de webapp: "Instellingen", "Abonnement wijzigen". Bij al uitgegeven licenties is deze datum de einddatum van de licentie, en u hebt geen nieuwe licentie nodig.
 
-Gedurende de laatste 30 dagen voor afloop verschijnt een herinnering in Boeking wijzigen. De herinneringsmails na 30, 7 en 1 dag gaan naar de eigenaar via dezelfde geverifieerde mail die is geconfigureerd in de installatiewizard en in Instellingen, E-mail - hetzelfde pad als eenmalige codes en uitnodigingen. De eigenaar vernieuwt met een nieuw licentiebestand - zie [Boeking wijzigen](./workspace/plan.md) en [Enterprise](./install/enterprise.md).
+Na het inschakelen blijft Enterprise voor altijd beschikbaar. Enterprise-updates komen tot de einddatum van de licentie, daarna niet meer. Alle Enterprise-functies blijven behouden. De enige beperking is het aantal leden dat in de licentie staat.
+
+Updates van de Okkey-kern zijn altijd beschikbaar, ongeacht het abonnement op Enterprise-updates.
+
+U kunt een licentie opnieuw uploaden onder "Abonnement wijzigen", op dezelfde manier als de eerste keer.
+
+30, 7 en 1 dag voordat het abonnement eindigt, ziet de eigenaar van de werkruimte in de webapp de banner "Enterprise-updates" met de einddatum van de updates. De herinneringsmails 30, 7 en 1 dag van tevoren gaan naar de eigenaar via dezelfde geverifieerde mail die is ingesteld in de installatiewizard en in Instellingen, E-mail - hetzelfde pad als eenmalige codes en uitnodigingen. De eigenaar verlengt met een nieuwe licentie - zie [Abonnement wijzigen](./workspace/plan.md) en [Enterprise](./install/enterprise.md).
 
 ## Hoe te controleren
 

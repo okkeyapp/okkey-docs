@@ -8,7 +8,7 @@ plans: [free, enterprise]
 
 Invitations et accès des membres aux coffres. La section des paramètres s'intitule "Membres de l'espace de travail".
 
-Sur Free en self-hosted, vous pouvez inviter 10 membres supplémentaires, sans compter le propriétaire. Ces 10 incluent aussi les invitations actives : statut "Non confirmé", et le lien n'a pas expiré. Une invitation révoquée ou expirée ne prend pas de place. Sur Enterprise, il n'y a pas de plafond.
+Sur Free en self-hosted, vous pouvez inviter 10 membres supplémentaires, sans compter le propriétaire. Ces 10 incluent aussi les invitations actives : statut "Non confirmé", et le lien n'a pas expiré. Une invitation révoquée ou expirée ne prend pas de place. Sur Enterprise, le nombre de membres supplémentaires est défini selon la licence.
 
 Sur self-hosted, un propriétaire a un seul espace de travail, y compris sur Enterprise. Le propriétaire crée cet espace de travail lors de la première configuration du serveur. Une personne invitée rejoint immédiatement l'espace de travail du propriétaire ; elle n'obtient pas d'espace de travail personnel séparé. Un second espace de travail ne peut pas être créé. Retirer quelqu'un de l'espace de travail signifie qu'il perd l'accès au serveur. L'inscription sans invitation n'est pas disponible sur self-hosted.
 

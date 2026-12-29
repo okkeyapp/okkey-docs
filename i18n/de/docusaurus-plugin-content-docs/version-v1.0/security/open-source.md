@@ -14,7 +14,7 @@ Die Web-App, die mobile App, die Desktop-App, die Browsererweiterung und die Doc
 
 Ein Okkey-Mitarbeiter richtet Enterprise ein. Der Tarif ändert, welche Arbeitsbereichsfunktionen verfügbar sind. Er ersetzt die Verschlüsselung nicht.
 
-Free umfasst eingebaute Rollen und eingebaute Profile. Benutzerdefinierte Rollen und benutzerdefinierte Profile erscheinen auf Enterprise. Zusätzliche Mitglieder und geteilte Tresore gibt es auf Free auch: 10 zusätzliche Mitglieder und 1 geteilter Tresor. Auf Enterprise haben sie kein Limit. Auf self-hosted hat ein Eigentümer einen Arbeitsbereich.
+Free umfasst eingebaute Rollen und eingebaute Profile. Benutzerdefinierte Rollen und benutzerdefinierte Profile erscheinen auf Enterprise. Zusätzliche Mitglieder und geteilte Tresore gibt es auf Free auch: 10 zusätzliche Mitglieder und 1 geteilter Tresor. Auf Enterprise haben geteilte Tresore kein Limit, und zusätzliche Mitglieder gibt es laut Lizenz. Auf self-hosted hat ein Eigentümer einen Arbeitsbereich.
 
 ## Nächste Schritte
 

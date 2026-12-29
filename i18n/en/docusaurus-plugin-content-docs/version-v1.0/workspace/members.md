@@ -8,7 +8,7 @@ plans: [free, enterprise]
 
 Invitations and member access to vaults. The settings section is titled "Workspace members".
 
-On self-hosted Free you can invite 10 additional members, not counting the owner. Those 10 also include live invitations: status "Unconfirmed", and the link has not expired. A revoked or expired invitation does not take a seat. On Enterprise there is no cap.
+On self-hosted Free you can invite 10 additional members, not counting the owner. Those 10 also include live invitations: status "Unconfirmed", and the link has not expired. A revoked or expired invitation does not take a seat. On Enterprise, the number of additional members is as specified in the license.
 
 On self-hosted, an owner has one workspace on Enterprise too. The owner creates that workspace during first-time server setup. An invited person joins the owner's workspace right away; they do not get a separate personal workspace. A second workspace cannot be created. Removing someone from the workspace means they lose access to the server. Registration without an invitation is not available on self-hosted.
 

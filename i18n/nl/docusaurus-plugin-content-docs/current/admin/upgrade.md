@@ -14,9 +14,9 @@ De opdrachten hieronder gaan uit van de map `~/okkey` en het project `okkey`. Vo
 
 ## Updatefeeds {#update-feeds}
 
-**Okkey (core).** De feed wordt gepubliceerd in GitHub Releases van de openbare repository [okkeyapp/okkey](https://github.com/okkeyapp/okkey/releases). Een openbare release bevat `feed.json` en het pakket `okkey-<version>.okpkg`. Standaard leest het venster `https://github.com/okkeyapp/okkey/releases/latest/download/feed.json`. Een lege `OKKEY_UPDATE_CORE_FEED_URL` betekent die feed. De vorige naam van dezelfde instelling is `OKKEY_UPDATE_FEED_URL`.
+**Okkey (core).** De feed wordt gepubliceerd in GitHub Releases van de openbare repository [okkeyapp/okkey](https://github.com/okkeyapp/okkey/releases). Een openbare release bevat `feed.json` en het pakket `okkey-<version>.okpkg`. Standaard leest het venster `https://github.com/okkeyapp/okkey/releases/latest/download/feed.json`. Een lege `OKKEY_UPDATE_CORE_FEED_URL` betekent die feed. De vorige naam van dezelfde instelling is `OKKEY_UPDATE_FEED_URL`. Updates van de Okkey-kern hangen niet af van een licentie en blijven beschikbaar nadat het abonnement op Enterprise-updates is geëindigd.
 
-**Enterprise.** Het venster leest de Enterprise-feed apart van de core-feed. Zet het adres in `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Leeg betekent: de Enterprise-feed niet controleren. De variabele wordt gebruikt wanneer de Enterprise-module is geïnstalleerd.
+**Enterprise.** Online Enterprise-updates zijn beschikbaar tot de einddatum van de updates die in Abonnement wijzigen staat. Wat er gebeurt nadat het abonnement is geëindigd, staat op [Abonnementen](../plans.md#when-the-enterprise-license-ends). Het venster leest de Enterprise-feed apart van de core-feed. Zet het adres in `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Leeg betekent: de Enterprise-feed niet controleren. De variabele wordt gebruikt wanneer de Enterprise-module is geïnstalleerd.
 
 Alleen een feed-doorverwijzing naar dezelfde origin (schema, host en poort) is toegestaan, en niet van https naar http. Een doorverwijzing naar een andere origin stopt het verzoek. Een pakket-URL mag naar een andere host wijzen (bijvoorbeeld een CDN): het pakket wordt daar vandaan gedownload.
 
@@ -168,7 +168,7 @@ Onder een foutmelding dezelfde zin of een specifiekere:
 | "De pakketdownload heeft doorgestuurd naar een andere host, dus het verzoek is gestopt. Er is niets toegepast." | De pakketdownload ging naar een andere host en is gestopt. Een pakket-URL in de feed mag al naar een andere host (CDN) wijzen; een verdere doorverwijzing tijdens de download is niet toegestaan. Wijs de pakket-URL naar de uiteindelijke host of werk bij met Compose of een offlinepakket. |
 | "De pakketdownload heeft te vaak doorgestuurd. Er is niets toegepast." | De doorverwijzingsketen bij de pakketdownload was te lang. Vereenvoudig de pakket-URL of werk bij met Compose of een offlinepakket. |
 | "Het pakket kon niet vanaf de host worden gedownload. Er is niets toegepast." | Het pakket kon niet vanaf de host worden gedownload. Controleer of de pakkethost bereikbaar is, of werk bij met Compose of een offlinepakket. |
-| "De enterprise-licentie is verlopen." | De Enterprise-licentie is verlopen. Neem contact op met Okkey of upload een nieuw licentiebestand in "Abonnement wijzigen". |
+| "De enterprise-licentie is verlopen." | De periode voor Enterprise-updates is afgelopen. Om Enterprise-updates te ontvangen, verlengt u het abonnement en installeert u een nieuwe licentie in Abonnement wijzigen. Updates van de Okkey-kern blijven beschikbaar. |
 | "Het offlinepakket is groter dan de toegestane grootte." | Een pakket waarvan het zip-archief groter is dan 1.000.000 bytes. |
 | "Update mislukt. Deze instantie draait nog op de vorige versie." | Toepassen is gestopt. |
 

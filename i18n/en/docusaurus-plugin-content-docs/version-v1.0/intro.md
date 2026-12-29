@@ -37,7 +37,7 @@ In the demo, changing email or master password, enabling 2FA, revoking devices, 
 
 The sidebar has "All items", "Capsules", "Monitoring", "Tools", "Settings", and the "Vaults" and "Folders" sections.
 
-Free includes capsules, including a file, files in items, built-in roles and profiles, the recovery key, one shared vault, 10 additional members, the generator, import, and export, and Monitoring. On Enterprise, shared vaults and additional members have no limit. Trusted devices and contacts, custom roles and profiles, and advanced capsule settings are added. The comparison is on [Plans](./plans.md).
+Free includes capsules, including a file, files in items, built-in roles and profiles, the recovery key, one shared vault, 10 additional members, the generator, import, and export, and Monitoring. On Enterprise, shared vaults have no limit, and the number of additional members is as specified in the license. Trusted devices and contacts, custom roles and profiles, and advanced capsule settings are added. The comparison is on [Plans](./plans.md).
 
 ## Main properties
 

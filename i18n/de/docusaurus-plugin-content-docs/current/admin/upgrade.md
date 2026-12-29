@@ -14,9 +14,9 @@ Die Befehle unten gehen vom Verzeichnis `~/okkey` und vom Projekt `okkey` aus. F
 
 ## Update-Feeds {#update-feeds}
 
-**Okkey (Core).** Der Feed wird in den GitHub Releases des öffentlichen Repositories [okkeyapp/okkey](https://github.com/okkeyapp/okkey/releases) veröffentlicht. Ein öffentliches Release enthält `feed.json` und das Paket `okkey-<version>.okpkg`. Standardmäßig liest das Fenster `https://github.com/okkeyapp/okkey/releases/latest/download/feed.json`. Ein leeres `OKKEY_UPDATE_CORE_FEED_URL` bedeutet diesen Feed. Der vorherige Name derselben Einstellung ist `OKKEY_UPDATE_FEED_URL`.
+**Okkey (Core).** Der Feed wird in den GitHub Releases des öffentlichen Repositories [okkeyapp/okkey](https://github.com/okkeyapp/okkey/releases) veröffentlicht. Ein öffentliches Release enthält `feed.json` und das Paket `okkey-<version>.okpkg`. Standardmäßig liest das Fenster `https://github.com/okkeyapp/okkey/releases/latest/download/feed.json`. Ein leeres `OKKEY_UPDATE_CORE_FEED_URL` bedeutet diesen Feed. Der vorherige Name derselben Einstellung ist `OKKEY_UPDATE_FEED_URL`. Updates des Okkey-Kerns hängen nicht von einer Lizenz ab und bleiben nach dem Ende des Abonnements für Enterprise-Updates verfügbar.
 
-**Enterprise.** Das Fenster liest den Enterprise-Feed getrennt vom Core-Feed. Die Adresse setzen Sie in `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Leer bedeutet: den Enterprise-Feed nicht prüfen. Die Variable wird genutzt, wenn das Enterprise-Modul installiert ist.
+**Enterprise.** Online-Updates für Enterprise sind bis zu dem Update-Enddatum verfügbar, das unter Tarif ändern steht. Was nach dem Ende des Abonnements passiert, steht unter [Tarife](../plans.md#when-the-enterprise-license-ends). Das Fenster liest den Enterprise-Feed getrennt vom Core-Feed. Die Adresse setzen Sie in `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Leer bedeutet: den Enterprise-Feed nicht prüfen. Die Variable wird genutzt, wenn das Enterprise-Modul installiert ist.
 
 Eine Feed-Umleitung ist nur auf denselben Origin (Schema, Host und Port) erlaubt, und nicht von https nach http. Eine Umleitung auf einen anderen Origin stoppt die Anfrage. Eine Paket-URL darf auf einen anderen Host zeigen (zum Beispiel ein CDN): das Paket wird von dort heruntergeladen.
 
@@ -168,7 +168,7 @@ Unter einer Fehlermeldung derselbe Satz oder ein spezifischerer:
 | "Der Paketdownload hat auf einen anderen Host umgeleitet, daher wurde die Anfrage gestoppt. Nichts wurde angewendet." | Der Paketdownload ist auf einen anderen Host gewechselt und wurde gestoppt. Eine Paket-URL im Feed darf bereits auf einen anderen Host (CDN) zeigen; eine weitere Umleitung beim Download ist nicht erlaubt. Setzen Sie die Paket-URL auf den endgültigen Host oder aktualisieren Sie mit Compose oder einem Offline-Paket. |
 | "Der Paketdownload hat zu oft umgeleitet. Nichts wurde angewendet." | Die Umleitungskette beim Paketdownload war zu lang. Vereinfachen Sie die Paket-URL oder aktualisieren Sie mit Compose oder einem Offline-Paket. |
 | "Das Paket konnte nicht von seinem Host heruntergeladen werden. Nichts wurde angewendet." | Das Paket konnte von seinem Host nicht heruntergeladen werden. Prüfen Sie, ob der Paket-Host erreichbar ist, oder aktualisieren Sie mit Compose oder einem Offline-Paket. |
-| "Die Enterprise-Lizenz ist abgelaufen." | Die Enterprise-Lizenz ist abgelaufen. Wenden Sie sich an Okkey oder laden Sie eine neue Lizenzdatei unter "Tarif ändern" hoch. |
+| "Die Enterprise-Lizenz ist abgelaufen." | Der Zeitraum für Enterprise-Updates ist beendet. Um Enterprise-Updates zu erhalten, verlängern Sie das Abonnement und installieren Sie eine neue Lizenz unter Tarif ändern. Updates des Okkey-Kerns bleiben verfügbar. |
 | "Das Offline-Paket ist größer als die erlaubte Größe." | Ein Paket, dessen Zip-Archiv größer als 1.000.000 Bytes ist. |
 | "Update fehlgeschlagen. Diese Instanz läuft weiterhin auf der vorherigen Version." | Das Anwenden wurde gestoppt. |
 

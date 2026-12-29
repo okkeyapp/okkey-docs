@@ -25,7 +25,7 @@ Die Zahlen unten stammen aus der self-hosted Tarifmatrix. Der persönliche Treso
 | Wiederherstellungsschlüssel | ja | ja |
 | Vertrauenswürdige Geräte und vertrauenswürdige Kontakte | nein | ja |
 | Geteilte Tresore | 1 | kein Limit |
-| Zusätzliche Mitglieder | 10 | kein Limit |
+| Zusätzliche Mitglieder | 10 | laut Lizenz |
 | Generator, Import und Export | ja | ja |
 | Monitoring | ja | ja |
 | Speicherobergrenze | nein | nein |
@@ -34,9 +34,15 @@ Die Enterprise-Karte in Tarif ändern listet auch "Unbegrenzter Speicher". Self-
 
 ## Wenn die Enterprise-Lizenz endet {#when-the-enterprise-license-ends}
 
-Der Arbeitsbereich wechselt auf den Tarif Free. Ihre Daten bleiben verfügbar. Geteilte Tresore und Mitglieder arbeiten innerhalb der Free-Limits: ein geteilter Tresor und bis zu 10 zusätzliche Mitglieder. Enterprise-Funktionen (erweiterte Kapseleinstellungen, benutzerdefinierte Rollen und Profile, vertrauenswürdige Geräte und Kontakte) erhalten keine Updates mehr. Sie können Enterprise-Funktionen nicht erstellen oder ändern; vorhandenes können Sie weiterhin ansehen und löschen.
+Um Enterprise einzuschalten, benötigen Sie eine gültige, noch nicht abgelaufene Lizenz. Die Lizenz für den eigenen Server wird einmal bezahlt. Das Datum, an dem die Enterprise-Updates enden, steht in der Web-App unter "Einstellungen", "Tarif ändern". Bei bereits ausgestellten Lizenzen ist dieses Datum das Enddatum der Lizenz, eine neue Lizenz ist nicht nötig.
 
-In den letzten 30 Tagen vor Ablauf erscheint eine Erinnerung in Tarif ändern. Die Erinnerungs-E-Mails nach 30, 7 und 1 Tag gehen an den Eigentümer über dieselbe verifizierte Mail, die im Setup-Assistenten und unter Einstellungen, E-Mail konfiguriert ist - derselbe Weg wie Einmalcodes und Einladungen. Der Eigentümer erneuert mit einer neuen Lizenzdatei - siehe [Tarif ändern](./workspace/plan.md) und [Enterprise](./install/enterprise.md).
+Nach dem Einschalten bleibt Enterprise dauerhaft erhalten. Enterprise-Updates kommen bis zum Enddatum der Lizenz, danach nicht mehr. Alle Enterprise-Funktionen bleiben erhalten. Die einzige Einschränkung ist die in der Lizenz angegebene Anzahl an Mitgliedern.
+
+Updates des Okkey-Kerns sind immer verfügbar, unabhängig vom Abonnement für Enterprise-Updates.
+
+Sie können eine Lizenz unter "Tarif ändern" erneut hochladen, genauso wie beim ersten Mal.
+
+30, 7 und 1 Tag vor dem Ende des Abonnements sieht der Eigentümer des Arbeitsbereichs in der Web-App das Banner "Enterprise-Updates" mit dem Datum, an dem die Updates enden. Die Erinnerungs-E-Mails 30, 7 und 1 Tag vorher gehen an den Eigentümer über dieselbe verifizierte Mail, die im Setup-Assistenten und unter Einstellungen, E-Mail eingerichtet ist - derselbe Weg wie Einmalcodes und Einladungen. Der Eigentümer verlängert mit einer neuen Lizenz - siehe [Tarif ändern](./workspace/plan.md) und [Enterprise](./install/enterprise.md).
 
 ## So prüfen Sie
 

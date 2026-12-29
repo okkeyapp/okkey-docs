@@ -25,7 +25,7 @@ Les chiffres ci-dessous viennent de la matrice des forfaits self-hosted. Le coff
 | Clé de récupération | oui | oui |
 | Appareils de confiance et contacts de confiance | non | oui |
 | Coffres partagés | 1 | sans limite |
-| Membres supplémentaires | 10 | sans limite |
+| Membres supplémentaires | 10 | selon la licence |
 | Générateur, importation et exportation | oui | oui |
 | Surveillance | oui | oui |
 | Plafond de stockage | non | non |
@@ -34,9 +34,15 @@ La carte Enterprise dans Changer de forfait liste aussi "Stockage illimité". Le
 
 ## Quand la licence Enterprise se termine {#when-the-enterprise-license-ends}
 
-L'espace de travail passe au forfait Free. Vos données restent disponibles. Les coffres partagés et les membres fonctionnent dans les limites Free : un coffre partagé et jusqu'à 10 membres supplémentaires. Les fonctions Enterprise (paramètres avancés des capsules, rôles et profils personnalisés, appareils et contacts de confiance) ne reçoivent plus de mises à jour. Vous ne pouvez pas créer ni modifier les fonctions Enterprise ; vous pouvez toujours voir et supprimer ce qui est déjà là.
+Pour activer Enterprise, vous avez besoin d'une licence valide, non expirée. La licence pour votre propre serveur se paie une seule fois. La date de fin des mises à jour Enterprise est indiquée dans l'application web : "Paramètres", "Changer de forfait". Pour les licences déjà émises, cette date est la date de fin de la licence, et vous n'avez pas besoin d'une nouvelle licence.
 
-Pendant les 30 derniers jours avant l'expiration, un rappel apparaît dans Changer de forfait. Les e-mails de rappel à 30, 7 et 1 jour vont au propriétaire via le même mail vérifié configuré dans l'assistant de configuration et dans Paramètres, Messagerie - le même chemin que les codes à usage unique et les invitations. Le propriétaire renouvelle avec un nouveau fichier de licence - voir [Changer de forfait](./workspace/plan.md) et [Enterprise](./install/enterprise.md).
+Une fois activé, Enterprise reste disponible définitivement. Les mises à jour Enterprise arrivent jusqu'à la date de fin de la licence, puis cessent d'arriver. Toutes les fonctions Enterprise sont conservées. La seule limite est le nombre de membres indiqué dans la licence.
+
+Les mises à jour du cœur d'Okkey sont toujours disponibles, quel que soit l'abonnement aux mises à jour Enterprise.
+
+Vous pouvez téléverser à nouveau une licence dans "Changer de forfait", de la même manière que la première fois.
+
+30, 7 et 1 jour avant la fin de l'abonnement, le propriétaire de l'espace de travail voit dans l'application web la bannière "Mises à jour Enterprise" avec la date de fin des mises à jour. Les e-mails de rappel à 30, 7 et 1 jour vont au propriétaire via le même mail vérifié configuré dans l'assistant de configuration et dans Paramètres, Messagerie - le même chemin que les codes à usage unique et les invitations. Le propriétaire renouvelle avec une nouvelle licence - voir [Changer de forfait](./workspace/plan.md) et [Enterprise](./install/enterprise.md).
 
 ## Comment vérifier
 

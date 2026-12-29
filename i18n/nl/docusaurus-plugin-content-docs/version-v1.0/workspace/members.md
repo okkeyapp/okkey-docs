@@ -8,7 +8,7 @@ plans: [free, enterprise]
 
 Uitnodigingen en toegang van leden tot kluizen. Het instellingensectie heet "Gebruikers van de werkruimte".
 
-Op self-hosted Free kunt u 10 extra leden uitnodigen, zonder de eigenaar. Die 10 omvatten ook openstaande uitnodigingen: status "Onbevestigd", en de link is niet verlopen. Een ingetrokken of verlopen uitnodiging neemt geen plaats in. Op Enterprise is er geen maximum.
+Op self-hosted Free kunt u 10 extra leden uitnodigen, zonder de eigenaar. Die 10 omvatten ook openstaande uitnodigingen: status "Onbevestigd", en de link is niet verlopen. Een ingetrokken of verlopen uitnodiging neemt geen plaats in. Op Enterprise kunt u extra leden volgens de licentie uitnodigen.
 
 Op self-hosted heeft een eigenaar ook op Enterprise één werkruimte. De eigenaar maakt die werkruimte tijdens de eerste serverinrichting. Een uitgenodigde persoon treedt meteen toe tot de werkruimte van de eigenaar; die krijgt geen aparte persoonlijke werkruimte. Een tweede werkruimte kan niet worden aangemaakt. Iemand uit de werkruimte verwijderen betekent dat die de toegang tot de server verliest. Registratie zonder uitnodiging is op self-hosted niet beschikbaar.
 

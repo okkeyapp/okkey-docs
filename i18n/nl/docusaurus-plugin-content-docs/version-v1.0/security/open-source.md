@@ -14,7 +14,7 @@ Overzichten: [Q-Day ready](./qday.md), [Bescherming](./keys.md).
 
 Een Okkey-medewerker zet Enterprise aan. Het abonnement verandert welke werkruimtefuncties beschikbaar zijn. Het vervangt de versleuteling niet.
 
-Free omvat ingebouwde rollen en ingebouwde profielen. Aangepaste rollen en aangepaste profielen verschijnen op Enterprise. Extra leden en gedeelde kluizen zijn op Free ook: 10 extra leden en 1 gedeelde kluis. Op Enterprise hebben ze geen limiet. Op self-hosted heeft een eigenaar één werkruimte.
+Free omvat ingebouwde rollen en ingebouwde profielen. Aangepaste rollen en aangepaste profielen verschijnen op Enterprise. Extra leden en gedeelde kluizen zijn op Free ook: 10 extra leden en 1 gedeelde kluis. Op Enterprise hebben gedeelde kluizen geen limiet en kunt u extra leden volgens de licentie toevoegen. Op self-hosted heeft een eigenaar één werkruimte.
 
 ## Volgende stappen
 

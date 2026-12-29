@@ -14,9 +14,9 @@ Les commandes ci-dessous partent du répertoire `~/okkey` et du projet `okkey`. 
 
 ## Flux de mise à jour {#update-feeds}
 
-**Okkey (core).** Le flux est publié dans les GitHub Releases du dépôt public [okkeyapp/okkey](https://github.com/okkeyapp/okkey/releases). Une release publique inclut `feed.json` et le package `okkey-<version>.okpkg`. Par défaut la fenêtre lit `https://github.com/okkeyapp/okkey/releases/latest/download/feed.json`. Un `OKKEY_UPDATE_CORE_FEED_URL` vide signifie ce flux. Le nom précédent du même réglage est `OKKEY_UPDATE_FEED_URL`.
+**Okkey (core).** Le flux est publié dans les GitHub Releases du dépôt public [okkeyapp/okkey](https://github.com/okkeyapp/okkey/releases). Une release publique inclut `feed.json` et le package `okkey-<version>.okpkg`. Par défaut la fenêtre lit `https://github.com/okkeyapp/okkey/releases/latest/download/feed.json`. Un `OKKEY_UPDATE_CORE_FEED_URL` vide signifie ce flux. Le nom précédent du même réglage est `OKKEY_UPDATE_FEED_URL`. Les mises à jour du cœur d'Okkey ne dépendent pas d'une licence et restent disponibles après la fin de l'abonnement aux mises à jour Enterprise.
 
-**Enterprise.** La fenêtre lit le flux Enterprise séparément du flux core. Réglez l'adresse dans `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Vide signifie ne pas vérifier le flux Enterprise. La variable est utilisée quand le module Enterprise est installé.
+**Enterprise.** Les mises à jour Enterprise en ligne sont disponibles jusqu'à la date de fin des mises à jour indiquée dans Changer de forfait. Ce qui se passe après la fin de l'abonnement est décrit sur [Forfaits](../plans.md#when-the-enterprise-license-ends). La fenêtre lit le flux Enterprise séparément du flux core. Réglez l'adresse dans `OKKEY_UPDATE_ENTERPRISE_FEED_URL`. Vide signifie ne pas vérifier le flux Enterprise. La variable est utilisée quand le module Enterprise est installé.
 
 Seule une redirection du flux vers la même origine (schéma, hôte et port) est autorisée, et pas de https vers http. Une redirection vers une autre origine arrête la requête. L'URL du package peut pointer vers un autre hôte (par exemple un CDN) : le package est téléchargé depuis là.
 
@@ -168,7 +168,7 @@ Sous un message d'échec, la même phrase ou une plus précise :
 | "Le téléchargement du package a redirigé vers un autre hôte, la requête a donc été arrêtée. Rien n’a été appliqué." | Le téléchargement du package est parti vers un autre hôte et a été arrêté. L'URL du package dans le flux peut déjà pointer vers un autre hôte (CDN) ; une redirection supplémentaire pendant le téléchargement n'est pas autorisée. Pointez l'URL du package vers l'hôte final ou mettez à jour avec Compose ou un package hors ligne. |
 | "Le téléchargement du package a trop redirigé. Rien n’a été appliqué." | La chaîne de redirections lors du téléchargement du package était trop longue. Simplifiez l'URL du package ou mettez à jour avec Compose ou un package hors ligne. |
 | "Le package n’a pas pu être téléchargé depuis son hôte. Rien n’a été appliqué." | Le package n'a pas pu être téléchargé depuis son hôte. Vérifiez que l'hôte du package est joignable, ou mettez à jour avec Compose ou un package hors ligne. |
-| "La licence Enterprise a expiré." | La licence Enterprise a expiré. Contactez Okkey ou téléversez un nouveau fichier de licence dans "Changer de forfait". |
+| "La licence Enterprise a expiré." | La période des mises à jour Enterprise est terminée. Pour recevoir les mises à jour Enterprise, renouvelez l'abonnement et installez une nouvelle licence dans Changer de forfait. Les mises à jour du cœur d'Okkey restent disponibles. |
 | "Le package hors ligne dépasse la taille autorisée." | Un package dont l'archive zip dépasse 1 000 000 octets. |
 | "La mise à jour a échoué. Cette instance est toujours sur la version précédente." | L'application s'est arrêtée. |
 

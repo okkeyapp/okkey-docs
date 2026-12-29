@@ -25,7 +25,7 @@ The numbers below come from the self-hosted plan matrix. The personal vault does
 | Recovery key | yes | yes |
 | Trusted devices and trusted contacts | no | yes |
 | Shared vaults | 1 | no limit |
-| Additional members | 10 | no limit |
+| Additional members | 10 | as specified in the license |
 | Generator, import, and export | yes | yes |
 | Monitoring | yes | yes |
 | Storage ceiling | no | no |
@@ -34,11 +34,13 @@ The Enterprise card in Change plan also lists "Unlimited storage". Self-hosted a
 
 ## When the Enterprise license ends {#when-the-enterprise-license-ends}
 
-The license is paid once: after the subscription ends, all Enterprise features keep working with no time limit. Nothing becomes read-only; data and members stay as they are.
+To turn on Enterprise, you need a valid license that has not expired. You pay once for a self-hosted license. The date when Enterprise updates end is shown in the web app: Settings, Change plan. For previously issued licenses, this date is the license end date, and you do not need a new license.
 
-While the subscription is active, you receive updates of the Enterprise features. Enterprise versions released after the subscription ended do not turn on Enterprise features; the version you already have keeps working. To keep Enterprise features when updating, stay on the last Enterprise version released during the subscription, or renew and then update further.
+Once turned on, Enterprise remains available permanently. Enterprise updates arrive until the license end date and stop after that date. All Enterprise features remain available. The only limit is the number of members specified in the license.
 
-Okkey core updates (the free part) always keep working.
+Okkey core updates are always available, regardless of the Enterprise updates subscription.
+
+You can upload a license again in Change plan, the same way as the first time.
 
 30, 7, and 1 day before the subscription ends, the workspace owner sees an "Enterprise updates" banner with the updates end date in the web app. The 30, 7, and 1 day reminder emails go to the owner through the same verified mail configured in the setup wizard and in Settings, Mail - the same path as one-time codes and invitations. The owner renews with a new license - see [Change plan](./workspace/plan.md) and [Enterprise](./install/enterprise.md).
 

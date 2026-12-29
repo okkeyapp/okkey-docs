@@ -16,7 +16,7 @@ Les chiffres et la liste complète sont sur [Forfaits](../plans.md). En bref, En
 
 | Fonctionnalité | Enterprise |
 | --- | --- |
-| Membres supplémentaires | sans limite |
+| Membres supplémentaires | selon la licence |
 | Coffres partagés | sans limite |
 | Rôles et profils personnalisés | oui |
 | Appareils de confiance et contacts de confiance | oui |
@@ -41,9 +41,9 @@ Seul le propriétaire de l'espace de travail téléverse le fichier, dans la mê
 
 "URL publique de l'application" (définie à l'étape "Serveur" de l'assistant de première exécution ou dans "Paramètres", "Messagerie", la même valeur que `PUBLIC_APP_URL`) doit correspondre à l'adresse pour laquelle la licence a été délivrée. Une licence n'est pas délivrée ni acceptée pour `localhost`.
 
-Le renouvellement est un nouveau fichier, téléversé à nouveau par le propriétaire. Pendant les 30 derniers jours avant l'expiration, un rappel apparaît dans la section forfait. Les e-mails de rappel à 30, 7 et 1 jour vont au propriétaire via le même mail vérifié configuré dans l'assistant et dans Paramètres, Messagerie - le même chemin que les codes à usage unique et les invitations. Tant que le mail est inactif, seul le rappel dans l'application reste.
+Le renouvellement est une nouvelle licence, installée à nouveau par le propriétaire. 30, 7 et 1 jour avant la fin de l'abonnement, le propriétaire de l'espace de travail voit dans l'application web la bannière "Mises à jour Enterprise" avec la date de fin des mises à jour. Les e-mails de rappel à 30, 7 et 1 jour vont au propriétaire via le même mail vérifié configuré dans l'assistant et dans Paramètres, Messagerie - le même chemin que les codes à usage unique et les invitations. Tant que le mail est inactif, seul le rappel dans l'application reste.
 
-Les fonctions Enterprise ne s'activent qu'après que le propriétaire a téléversé un fichier de licence valide. Sans fichier, ou si le fichier n'est pas accepté, les limites Free s'appliquent et ces fonctions restent désactivées. Après qu'un collaborateur Okkey a déjà connecté le forfait, le propriétaire voit le titre "Licence Enterprise" dans Changer de forfait, l'empreinte d'instance, et peut téléverser un fichier même sans licence encore. Si la licence a expiré, vous ne pouvez pas créer ni modifier les fonctions Enterprise ; vous pouvez toujours voir et supprimer ce qui est déjà là. Plus de détail sous [Quand la licence se termine](#when-the-license-ends).
+Les fonctions Enterprise s'activent après que le propriétaire a installé une licence valide, non expirée. Sans fichier, ou si le fichier n'est pas accepté, les limites Free s'appliquent et ces fonctions restent désactivées. Après qu'un collaborateur Okkey a déjà connecté le forfait, le propriétaire voit le titre "Licence Enterprise" dans Changer de forfait, l'empreinte d'instance, et peut téléverser un fichier même sans licence encore. Plus de détail sous [Quand la licence se termine](#when-the-license-ends).
 
 Les détails d'écran sont sur [Changer de forfait](../workspace/plan.md).
 
@@ -55,16 +55,22 @@ Toute personne connectée voit la version en bas de la barre latérale. "Mise à
 
 ## Quand la licence se termine {#when-the-license-ends}
 
-L'espace de travail passe au forfait Free. Vos données restent disponibles. Les coffres partagés et les membres fonctionnent dans les limites Free : un coffre partagé et jusqu'à 10 membres supplémentaires. Les fonctions Enterprise (paramètres avancés des capsules, rôles et profils personnalisés, appareils et contacts de confiance) ne reçoivent plus de mises à jour. Vous ne pouvez pas créer ni modifier les fonctions Enterprise ; vous pouvez toujours voir et supprimer ce qui est déjà là.
+Pour activer Enterprise, vous avez besoin d'une licence valide, non expirée. La licence pour votre propre serveur se paie une seule fois. La date de fin des mises à jour Enterprise est indiquée dans l'application web : "Paramètres", "Changer de forfait". Pour les licences déjà émises, cette date est la date de fin de la licence, et vous n'avez pas besoin d'une nouvelle licence.
+
+Une fois activé, Enterprise reste disponible définitivement. Les mises à jour Enterprise arrivent jusqu'à la date de fin de la licence, puis cessent d'arriver. Toutes les fonctions Enterprise sont conservées. La seule limite est le nombre de membres indiqué dans la licence.
+
+Les mises à jour du cœur d'Okkey sont toujours disponibles, quel que soit l'abonnement aux mises à jour Enterprise.
+
+Vous pouvez téléverser à nouveau une licence dans "Changer de forfait", de la même manière que la première fois.
 
 Le même texte est sur [Forfaits](../plans.md#when-the-enterprise-license-ends).
 
 ## Comment vérifier
 
 1. Sur une installation Free uniquement, Changer de forfait montre la carte "Enterprise" et "Envoyer une demande".
-2. Après qu'un collaborateur Okkey a connecté Enterprise, mais avant un fichier de licence valide (ou si le fichier n'est pas accepté), le propriétaire voit le titre "Licence Enterprise" dans Changer de forfait et le statut "Aucune licence signée pour le moment. Les modules Enterprise restent désactivés jusqu’à l’installation d’un jeton de licence vérifié." ou "La licence signée est invalide — les modules Enterprise restent désactivés jusqu’à l’installation d’un jeton valide." Puis l'empreinte d'instance, l'indication "Copiez l’empreinte et collez-la sur le portail des licences pour émettre un jeton. Ensuite, téléversez le fichier de licence ci-dessous.", et les boutons "Copier l’empreinte" et "Téléverser le fichier de licence". Les fonctions Enterprise sont encore désactivées, les limites Free s'appliquent.
-3. Si la licence a expiré : le même bloc avec le titre "Licence Enterprise" et le statut "La licence signée a expiré — la création et la modification des fonctions Enterprise sont verrouillées en douceur. Les données existantes restent lisibles et suppressibles." Vous ne pouvez pas créer ni modifier les fonctions Enterprise ; vous pouvez toujours voir et supprimer.
-4. Après téléversement d'un fichier valide : Changer de forfait montre "La licence signée est active." et le titre "Forfait actuel : Enterprise".
+2. Après qu'un collaborateur Okkey a connecté Enterprise, mais avant un fichier de licence valide (ou si le fichier n'est pas accepté), le propriétaire voit le titre "Licence Enterprise" dans Changer de forfait et le statut "Aucune licence signée pour le moment. Les modules Enterprise restent désactivés jusqu’à l’installation d’un jeton de licence vérifié." ou "La licence signée est invalide - les modules Enterprise restent désactivés jusqu’à l’installation d’un jeton valide." Puis l'empreinte d'instance, l'indication "Copiez l’empreinte et collez-la sur le portail des licences pour émettre un jeton. Ensuite, téléversez le fichier de licence ci-dessous.", et les boutons "Copier l’empreinte" et "Téléverser le fichier de licence". Les fonctions Enterprise sont encore désactivées, les limites Free s'appliquent.
+3. Si l'abonnement est terminé : les fonctions Enterprise et le nombre de membres payé sont conservés sans limite de durée ; les données et les membres restent inchangés. Les mises à jour Enterprise n'arrivent plus, les mises à jour du cœur d'Okkey arrivent toujours.
+4. Après l'installation d'une licence : Changer de forfait montre "La licence signée est active. Les fonctions Enterprise de cette version fonctionnent indéfiniment." et le titre "Forfait actuel : Enterprise".
 
 ## Étapes suivantes
 

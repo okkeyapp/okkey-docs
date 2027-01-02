@@ -2,11 +2,10 @@ name: deploy-docs
 
 # Одна сборка документации, два хостинга:
 #   RU (docs.ru.okkey.io): Yandex Object Storage, бакет docs.ru.okkey.io, язык по умолчанию ru
-#   EN (docs.okkey.io): Cloudflare Pages, проект okkey-docs, язык по умолчанию en
+#   EN (docs.okkey.io): GitHub Pages, ветка gh-pages этого репозитория (зеркало на GitHub), язык по умолчанию en
 # Публикация RU пропускается без ошибки, пока не заданы секреты
 # DOCS_RU_S3_ACCESS_KEY и DOCS_RU_S3_SECRET_KEY.
-# Публикация EN пропускается без ошибки, пока не заданы секреты
-# CLOUDFLARE_API_TOKEN и CLOUDFLARE_ACCOUNT_ID.
+# Публикация EN идёт в ветку gh-pages токеном задания (GITHUB_TOKEN).
 
 on:
   push:
@@ -14,7 +13,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: deploy-docs
@@ -132,10 +131,14 @@ jobs:
           test -f build/ru/index.html
           grep -q 'lang="en"' build/index.html
           grep -q 'lang="ru"' build/ru/index.html
-          # Старые английские адреса GitHub Pages были с префиксом /en/.
-          printf '%s\n' '/en/* /:splat 301' '/en / 301' '/en/ / 301' > build/_redirects
-          # CNAME нужен только GitHub Pages.
-          find build -name CNAME -type f -delete
+          # Старые английские адреса были с префиксом /en/. GitHub Pages не умеет _redirects,
+          # поэтому редирект /en/... -> /... делает скрипт в корневом 404.html.
+          rm -f build/_redirects
+          printf '%s' 'aW1wb3J0IHN5cwpwID0gJ2J1aWxkLzQwNC5odG1sJwp0ID0gb3BlbihwLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKbWFya2VyID0gJ29ra2V5LWVuLXByZWZpeC1yZWRpcmVjdCcKaWYgbWFya2VyIG5vdCBpbiB0OgogICAgaWYgdC5jb3VudCgnPGhlYWQ+JykgIT0gMToKICAgICAgICBzeXMuZXhpdCgn0L3QtdGCINC10LTQuNC90YHRgtCy0LXQvdC90L7Qs9C+IDxoZWFkPiDQsiBidWlsZC80MDQuaHRtbCcpCiAgICBzY3JpcHQgPSAoJzxoZWFkPjxzY3JpcHQgaWQ9IicgKyBtYXJrZXIgKyAnIj4nCiAgICAgICAgICAgICAgIihmdW5jdGlvbigpe3ZhciBwPWxvY2F0aW9uLnBhdGhuYW1lOyIKICAgICAgICAgICAgICAiaWYocD09PScvZW4nfHxwPT09Jy9lbi8nKXtsb2NhdGlvbi5yZXBsYWNlKCcvJytsb2NhdGlvbi5zZWFyY2grbG9jYXRpb24uaGFzaCk7fSIKICAgICAgICAgICAgICAiZWxzZSBpZihwLmluZGV4T2YoJy9lbi8nKT09PTApe2xvY2F0aW9uLnJlcGxhY2UocC5zbGljZSgzKStsb2NhdGlvbi5zZWFyY2grbG9jYXRpb24uaGFzaCk7fSIKICAgICAgICAgICAgICAifSkoKTs8L3NjcmlwdD4iKQogICAgdCA9IHQucmVwbGFjZSgnPGhlYWQ+Jywgc2NyaXB0LCAxKQogICAgb3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHQpCnByaW50KCfQoNC10LTQuNGA0LXQutGCIC9lbiDQsiBidWlsZC80MDQuaHRtbDonLCBtYXJrZXIgaW4gb3BlbihwLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkpCg==' | base64 -d | python3 -
+          # GitHub Pages: корневой CNAME docs.okkey.io, копии CNAME в каталогах языков не нужны.
+          find build -name CNAME -type f ! -path 'build/CNAME' -delete
+          printf 'docs.okkey.io\n' > build/CNAME
+          touch build/.nojekyll
           cat <<'EOF' > build/robots.txt
           User-agent: *
           Allow: /
@@ -146,22 +149,37 @@ jobs:
           Sitemap: https://docs.okkey.io/fr/sitemap.xml
           Sitemap: https://docs.okkey.io/nl/sitemap.xml
           EOF
-          test -f build/_redirects
-          cat build/_redirects
+          test -f build/CNAME
+          test -f build/.nojekyll
 
-      - name: EN, публикация в Cloudflare Pages
+      - name: EN, публикация в GitHub Pages (ветка gh-pages)
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [ "${GITHUB_REF_NAME}" != "main" ]; then
-            echo "Ветка ${GITHUB_REF_NAME} не main: публикация EN в Cloudflare Pages пропущена."
+            echo "Ветка ${GITHUB_REF_NAME} не main: публикация EN в gh-pages пропущена."
             exit 0
           fi
-          if [ -z "${CLOUDFLARE_API_TOKEN}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID}" ]; then
-            echo "::warning::Секреты CLOUDFLARE_API_TOKEN и CLOUDFLARE_ACCOUNT_ID не заданы: публикация EN в Cloudflare Pages пропущена."
+          PUB="$(mktemp -d)/gh-pages"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch --depth 1 origin gh-pages
+            git worktree add -B gh-pages "${PUB}" FETCH_HEAD
+          else
+            git worktree add --detach "${PUB}"
+            git -C "${PUB}" checkout --orphan gh-pages
+            git -C "${PUB}" rm -rfq . || true
+          fi
+          # Прежнее содержимое убираем, кроме .git, и кладём свежую сборку. История сохраняется.
+          find "${PUB}" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a build/. "${PUB}/"
+          cd "${PUB}"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Изменений нет, публиковать нечего."
             exit 0
           fi
-          npx --yes wrangler pages deploy build --project-name=okkey-docs --branch=main
-          echo "Публикация EN в Cloudflare Pages завершена."
+          git -c user.name='okkey-docs deploy' -c user.email='deploy@okkey.io' \
+            commit -q -m "Публикация docs.okkey.io из main ${GITHUB_SHA}"
+          git -c http.extraheader="Authorization: token ${GH_TOKEN}" push origin HEAD:refs/heads/gh-pages
+          echo "Публикация EN в gh-pages завершена."
